@@ -7,19 +7,25 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                     String   @id @default(uuid())
+  email                  String   @unique
+  password               String
+  postAcceptCancelCount  Int      @default(0)
+  pendingCancelFeeAmount Float    @default(0)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
 
-  userRoles       UserRole[]
-  customerProfile CustomerProfile?
-  providerProfile ProviderProfile?
-  refreshTokens   RefreshToken[]
-  bookings        Booking[]
-  reviews         Review[]
-  notifications   Notification[]
+  userRoles         UserRole[]
+  customerProfile   CustomerProfile?
+  providerProfile   ProviderProfile?
+  refreshTokens     RefreshToken[]
+  bookings          Booking[]
+  reviews           Review[]
+  notifications     Notification[]
+  customerAddresses CustomerAddress[]
+  instantRequests   InstantBookingRequest[]
+  devicePushTokens  DevicePushToken[]
+  bookingEvents     BookingEvent[]
 }
 
 model Role {
@@ -79,62 +85,93 @@ model CustomerProfile {
 }
 
 model ProviderProfile {
-  id             String   @id @default(uuid())
-  userId         String   @unique
-  businessName   String
-  description    String?
-  phone          String?
-  address        String?
-  isVerified     Boolean  @default(false)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  businessName         String
+  description          String?
+  phone                String?
+  address              String?
+  isVerified           Boolean  @default(false)
+  ratingAverage        Float    @default(4.8)
+  ratingCount          Int      @default(0)
+  acceptanceRate       Float    @default(100.0)
+  cancellationCount    Int      @default(0)
+  completedInstantJobs Int      @default(0)
+  avgArrivalMinutes    Float    @default(12.0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
-  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  services Service[]
+  user               User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  services           Service[]
+  availability       ProviderAvailability?
+  location           ProviderLocation?
+  dispatchOffers     ProviderDispatchOffer[]
+  instantAssignments InstantBookingRequest[]
+  locationHistory    ProviderLocationHistory[]
 
   @@index([isVerified])
 }
 
 model Category {
-  id          String   @id @default(uuid())
-  name        String   @unique
-  description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                    String   @id @default(uuid())
+  name                  String   @unique
+  description           String?
+  instantBookingEnabled Boolean  @default(true)
+  dispatchStrategy      String   @default("CONTROLLED_SIMULTANEOUS")
+  radiusStepsKm         Json     @default("[1,3,5,10,20,40]")
+  urgentFeeAmount       Float    @default(50.0)
+  offerTimeoutSeconds   Int      @default(25)
+  maxOfferBatchSize     Int      @default(5)
+  matchDeadlineSeconds  Int      @default(300)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 
   services Service[]
 }
 
 model Service {
-  id          String   @id @default(uuid())
-  providerId  String
-  categoryId  String
-  name        String
-  description String?
-  price       Float
-  duration    Int      // Duration in minutes
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                    String   @id @default(uuid())
+  providerId            String
+  categoryId            String
+  name                  String
+  description           String?
+  price                 Float
+  duration              Int      // Duration in minutes
+  instantBookingEnabled Boolean  @default(true)
+  baseUrgentFee         Float?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 
-  provider ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
-  category Category        @relation(fields: [categoryId], references: [id])
-  bookings Booking[]
+  provider        ProviderProfile         @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  category        Category                @relation(fields: [categoryId], references: [id])
+  bookings        Booking[]
+  instantRequests InstantBookingRequest[]
 }
 
 model Booking {
-  id          String        @id @default(uuid())
-  customerId  String
-  serviceId   String
-  status      BookingStatus @default(PENDING)
-  scheduledAt DateTime
-  completedAt DateTime?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id                     String        @id @default(uuid())
+  customerId             String
+  serviceId              String
+  status                 BookingStatus @default(PENDING)
+  bookingType            String        @default("SCHEDULED") // SCHEDULED | INSTANT
+  paymentMethod          String        @default("ONLINE")    // ONLINE | CASH
+  urgentFee              Float         @default(0)
+  cancellationFeeApplied Float         @default(0)
+  customerLat            Float?
+  customerLng            Float?
+  serviceAddress         String?
+  landmark               String?
+  scheduledAt            DateTime
+  completedAt            DateTime?
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
 
-  customer User    @relation(fields: [customerId], references: [id])
-  service  Service @relation(fields: [serviceId], references: [id])
-  payment  Payment?
-  review   Review?
+  customer       User                   @relation(fields: [customerId], references: [id])
+  service        Service                @relation(fields: [serviceId], references: [id])
+  payment        Payment?
+  review         Review?
+  instantRequest InstantBookingRequest?
+  events         BookingEvent[]
 
   @@index([customerId, status])
   @@index([serviceId, status])
@@ -1797,4 +1834,282 @@ model SelfHealingExecutionAudit {
   @@index([actionType])
   @@index([status])
   @@index([executedAt])
+}
+
+// =========================================================================
+// Phase 31: Instant Booking, Geospatial Discovery & Real-Time Dispatch
+// =========================================================================
+
+enum InstantDispatchStatus {
+  CREATED
+  MATCHING
+  OFFERED
+  ACCEPTED
+  PROVIDER_EN_ROUTE
+  ARRIVED
+  SERVICE_IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  EXPIRED
+  NO_PROVIDER_FOUND
+  PAYMENT_FAILED
+  DISPUTED
+}
+
+enum OfferStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  WITHDRAWN
+}
+
+enum ProviderOnlineStatus {
+  ONLINE
+  OFFLINE
+  BUSY
+  PAUSED
+}
+
+model CustomerAddress {
+  id          String   @id @default(uuid())
+  userId      String
+  label       String   @default("Home")
+  addressLine String
+  landmark    String?
+  city        String?
+  postalCode  String?
+  latitude    Float
+  longitude   Float
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ProviderAvailability {
+  id                    String               @id @default(uuid())
+  providerId            String               @unique
+  onlineStatus          ProviderOnlineStatus @default(OFFLINE)
+  instantBookingEnabled Boolean              @default(true)
+  available24x7         Boolean              @default(false)
+  serviceRadiusKm       Float                @default(10.0)
+  maxConcurrentJobs     Int                  @default(3)
+  activeJobCount        Int                  @default(0)
+  weeklySchedule        Json?
+  breakWindows          Json?
+  pausedUntil           DateTime?
+  supportedCategoryIds  Json?
+  autoDeclineEnabled    Boolean              @default(false)
+  notificationPrefs     Json?
+  updatedAt             DateTime             @updatedAt
+
+  provider ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([onlineStatus, instantBookingEnabled])
+}
+
+model ProviderLocation {
+  id             String   @id @default(uuid())
+  providerId     String   @unique
+  latitude       Float
+  longitude      Float
+  geohash        String
+  accuracyMeters Float?
+  heading        Float?
+  speedKmh       Float?
+  updatedAt      DateTime @updatedAt
+
+  provider ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([latitude, longitude])
+  @@index([geohash])
+  @@index([updatedAt])
+}
+
+model ProviderLocationHistory {
+  id               String   @id @default(uuid())
+  providerId       String
+  bookingRequestId String?
+  latitude         Float
+  longitude        Float
+  speedKmh         Float?
+  heading          Float?
+  recordedAt       DateTime @default(now())
+
+  provider ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([bookingRequestId, recordedAt])
+  @@index([providerId, recordedAt])
+}
+
+model InstantBookingRequest {
+  id                      String                @id @default(uuid())
+  idempotencyKey          String?               @unique
+  customerId              String
+  serviceId               String
+  categoryId              String
+  bookingId               String?               @unique
+  requirements            Json?
+  issueDescription        String
+  photoUrls               Json?
+  quantity                Int                   @default(1)
+  customerAddress         String
+  landmark                String?
+  instructions            String?
+  latitude                Float
+  longitude               Float
+  basePrice               Float
+  urgentFee               Float                 @default(50.0)
+  cancellationSurcharge   Float                 @default(0)
+  estimatedTotal          Float
+  paymentMethod           String                @default("CASH") // CASH | ONLINE
+  status                  InstantDispatchStatus @default(CREATED)
+  dispatchStrategy        String                @default("CONTROLLED_SIMULTANEOUS")
+  currentRadiusKm         Float                 @default(1.0)
+  radiusWaveIndex         Int                   @default(0)
+  maxRadiusKm             Float                 @default(40.0)
+  expiresAt               DateTime
+  nextWaveAt              DateTime?
+  correlationId           String
+  assignedProviderId      String?
+  acceptedAt              DateTime?
+  estimatedWaitMinutes    Int                   @default(0)
+  estimatedArrivalMinutes Int?
+  enRouteAt               DateTime?
+  arrivedAt               DateTime?
+  startedAt               DateTime?
+  completedAt             DateTime?
+  cancelledAt             DateTime?
+  cancellationReason      String?
+  cancelledBy             String?
+  createdAt               DateTime              @default(now())
+  updatedAt               DateTime              @updatedAt
+
+  customer         User                    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  service          Service                 @relation(fields: [serviceId], references: [id])
+  booking          Booking?                @relation(fields: [bookingId], references: [id])
+  assignedProvider ProviderProfile?        @relation(fields: [assignedProviderId], references: [id])
+  offers           ProviderDispatchOffer[]
+  events           BookingEvent[]
+
+  @@index([status, nextWaveAt])
+  @@index([status, expiresAt])
+  @@index([customerId, createdAt])
+  @@index([assignedProviderId, status])
+  @@index([categoryId, status])
+}
+
+model ProviderDispatchOffer {
+  id                     String      @id @default(uuid())
+  requestId              String
+  providerId             String
+  waveIndex              Int         @default(0)
+  radiusKm               Float
+  distanceKm             Float
+  estimatedTravelMinutes Int
+  estimatedWaitMinutes   Int         @default(0)
+  indicativePayout       Float
+  status                 OfferStatus @default(PENDING)
+  expiresAt              DateTime
+  respondedAt            DateTime?
+  declineReason          String?
+  createdAt              DateTime    @default(now())
+
+  request  InstantBookingRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  provider ProviderProfile       @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([requestId, providerId])
+  @@index([providerId, status, expiresAt])
+  @@index([requestId, status])
+}
+
+model BookingEvent {
+  id               String   @id @default(uuid())
+  instantRequestId String?
+  bookingId        String?
+  actorUserId      String?
+  actorRole        String
+  eventType        String
+  fromStatus       String?
+  toStatus         String?
+  metadata         Json?
+  createdAt        DateTime @default(now())
+
+  instantRequest InstantBookingRequest? @relation(fields: [instantRequestId], references: [id], onDelete: Cascade)
+  booking        Booking?               @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actor          User?                  @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([instantRequestId, createdAt])
+  @@index([bookingId, createdAt])
+}
+
+model DevicePushToken {
+  id         String   @id @default(uuid())
+  userId     String
+  token      String   @unique
+  platform   String   // ANDROID | IOS | WEB
+  isActive   Boolean  @default(true)
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+}
+
+model NotificationDeliveryLog {
+  id               String   @id @default(uuid())
+  userId           String
+  bookingRequestId String?
+  offerId          String?
+  channel          String   // WEBSOCKET | FCM | APNS | WEB_PUSH
+  status           String   @default("CREATED") // CREATED | QUEUED | SENT | DELIVERED | OPENED | ACCEPTED | DECLINED | EXPIRED | FAILED
+  idempotencyKey   String?  @unique
+  errorMessage     String?
+  metadata         Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([bookingRequestId, status])
+}
+
+model DispatchOutboxJob {
+  id             String    @id @default(uuid())
+  jobType        String    // DISPATCH_WAVE | EXPIRE_REQUEST | PUSH_NOTIFICATION | LOCATION_PRUNE
+  payload        Json
+  idempotencyKey String    @unique
+  status         String    @default("PENDING") // PENDING | PROCESSING | COMPLETED | FAILED | DLQ
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(5)
+  runAt          DateTime  @default(now())
+  lockedAt       DateTime?
+  lastError      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, runAt])
+}
+
+model DispatchPolicyConfig {
+  id                      String   @id @default(uuid())
+  categoryId              String?  @unique
+  instantEnabled          Boolean  @default(true)
+  dispatchStrategy        String   @default("CONTROLLED_SIMULTANEOUS")
+  radiusStepsKm           Json     @default("[1,3,5,10,20,40]")
+  offerTimeoutSeconds     Int      @default(25)
+  maxOfferBatchSize       Int      @default(5)
+  matchDeadlineSeconds    Int      @default(300)
+  urgentFeeAmount         Float    @default(50.0)
+  distanceWeight          Float    @default(0.65)
+  ratingWeight            Float    @default(0.35)
+  staleLocationMaxSeconds Int      @default(300)
+  maxConcurrentJobs       Int      @default(3)
+  cancelPenaltyThreshold  Int      @default(3)
+  cancelPenaltyFee        Float    @default(50.0)
+  updatedAt               DateTime @updatedAt
 }
