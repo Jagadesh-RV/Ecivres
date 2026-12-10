@@ -18,6 +18,7 @@ describe('BookingsController', () => {
           useValue: {
             create: jest.fn().mockResolvedValue({ id: '1' }),
             findAllForCustomer: jest.fn().mockResolvedValue([]),
+            findAllForProvider: jest.fn().mockResolvedValue([{ id: 'b-prov-1' }]),
             updateStatus: jest.fn().mockResolvedValue({ id: 'b-100', status: 'CONFIRMED' }),
             acceptBooking: jest.fn().mockResolvedValue({ id: 'b-100', status: 'CONFIRMED' }),
             rejectBooking: jest.fn().mockResolvedValue({ id: 'b-100', status: 'CANCELLED' }),
@@ -99,6 +100,12 @@ describe('BookingsController', () => {
     (service as any).findOne = jest.fn().mockResolvedValue({ id: 'b-100' });
     await controller.findOne({ id: 'user1' }, 'b-100');
     expect(service.findOne).toHaveBeenCalledWith('b-100', 'user1');
+  });
+
+  it('should list provider bookings on findAllForProvider endpoint', async () => {
+    const res = await controller.findAllForProvider({ id: 'prov-user-1' });
+    expect(res).toEqual([{ id: 'b-prov-1' }]);
+    expect(service.findAllForProvider).toHaveBeenCalledWith('prov-user-1');
   });
 });
 

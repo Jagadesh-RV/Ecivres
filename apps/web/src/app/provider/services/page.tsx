@@ -77,6 +77,7 @@ export default function ProviderServicesPage() {
       {editingService && (
         <EditServiceModal
           service={editingService}
+          categories={categories}
           isOpen={!!editingService}
           onClose={() => setEditingService(null)}
           onSuccess={fetchData}

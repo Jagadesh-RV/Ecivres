@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { client } from "../../lib/axios";
+import { buildServicePayload, OTHER_CATEGORY_VALUE } from "../../lib/schemas";
 import { Button } from "../ui/button";
 
 interface CreateServiceModalProps {
@@ -22,28 +23,62 @@ export const CreateServiceModal: React.FC<CreateServiceModalProps> = ({
   const [price, setPrice] = useState("");
   const [duration, setDuration] = useState("60");
   const [categoryId, setCategoryId] = useState(categories[0]?.id || "");
+  const [customCategoryName, setCustomCategoryName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (isOpen && !categoryId) {
+      setCategoryId(categories[0]?.id || OTHER_CATEGORY_VALUE);
+    }
+  }, [isOpen, categories, categoryId]);
+
   if (!isOpen) return null;
+
+  const isOtherSelected = categoryId === OTHER_CATEGORY_VALUE;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setError("");
 
+    const selectedCategory = categoryId || categories[0]?.id || "";
+    if (!selectedCategory) {
+      setError("Please select a category or choose Others to create one.");
+      return;
+    }
+
+    if (selectedCategory === OTHER_CATEGORY_VALUE && customCategoryName.trim().length < 2) {
+      setError("Please enter a new category name (at least 2 characters).");
+      return;
+    }
+
+    setIsSubmitting(true);
     try {
-      await client.post("/services", {
+      const payload = buildServicePayload({
         name,
         description,
         price: parseFloat(price),
         duration: parseInt(duration, 10),
-        categoryId: categoryId || categories[0]?.id,
+        categoryId: selectedCategory,
+        customCategoryName,
       });
+
+      await client.post("/services", payload);
+      setName("");
+      setDescription("");
+      setPrice("");
+      setDuration("60");
+      setCategoryId(categories[0]?.id || "");
+      setCustomCategoryName("");
       onSuccess();
       onClose();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to create service offering");
+      if (err.response?.status === 403) {
+        setError("Provider profile required. Please activate your Provider profile at /profile-setup?role=PROVIDER first.");
+      } else {
+        const msg = err.response?.data?.message;
+        setError(Array.isArray(msg) ? msg.join(", ") : (msg || "Failed to create service offering"));
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -78,20 +113,50 @@ export const CreateServiceModal: React.FC<CreateServiceModalProps> = ({
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-gray-700">Category</label>
-            <select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-              required
-            >
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
+          <div className="space-y-2">
+            <div className="space-y-1">
+              <label className="text-xs font-semibold text-gray-700">Category</label>
+              <select
+                value={categoryId}
+                onChange={(e) => {
+                  setCategoryId(e.target.value);
+                  if (e.target.value !== OTHER_CATEGORY_VALUE) {
+                    setCustomCategoryName("");
+                  }
+                }}
+                className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                required
+              >
+                <option value="" disabled>
+                  Select a category
                 </option>
-              ))}
-            </select>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+                <option value={OTHER_CATEGORY_VALUE}>Others (Create new category)</option>
+              </select>
+            </div>
+
+            {isOtherSelected && (
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-gray-700">New Category Name</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Solar Panel Maintenance"
+                  value={customCategoryName}
+                  onChange={(e) => setCustomCategoryName(e.target.value)}
+                  className="w-full px-3.5 py-2 text-xs border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-indigo-50/30"
+                  required
+                  minLength={2}
+                  maxLength={80}
+                />
+                <p className="text-[11px] text-gray-500">
+                  This new category will be added globally for all providers and customers.
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">

@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { serviceSchema, ServiceFormData } from "@/lib/schemas";
+import { serviceSchema, OTHER_CATEGORY_VALUE, normalizeCategoryList, buildServicePayload } from "@/lib/schemas";
 import { client } from "@/lib/axios";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
@@ -16,27 +16,43 @@ import Link from "next/link";
 
 export default function CreateServicePage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [error, setError] = useState("");
 
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(serviceSchema),
+    defaultValues: {
+      categoryId: "",
+      customCategoryName: "",
+    },
   });
+
+  const selectedCategoryId = watch("categoryId");
 
   const { data: categories } = useQuery({
     queryKey: ["categories"],
     queryFn: async () => {
       const { data } = await client.get("/categories");
-      return data.data; 
+      return normalizeCategoryList(data);
     },
   });
 
   const onSubmit = async (data: any) => {
     try {
       setError("");
-      await client.post("/services", data);
+      await client.post("/services", buildServicePayload(data));
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["categories"] }),
+        queryClient.invalidateQueries({ queryKey: ["services"] }),
+      ]);
       router.push("/provider/services");
     } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to create service.");
+      if (err.response?.status === 403) {
+        setError("Provider profile required. Please activate your Provider profile at /profile-setup?role=PROVIDER first.");
+      } else {
+        const msg = err.response?.data?.message;
+        setError(Array.isArray(msg) ? msg.join(", ") : (msg || "Failed to create service."));
+      }
     }
   };
 
@@ -107,19 +123,40 @@ export default function CreateServicePage() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="categoryId">Category</Label>
-              <select
-                id="categoryId"
-                {...register("categoryId")}
-                className={`flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${errors.categoryId ? "border-red-500" : ""}`}
-              >
-                <option value="">Select a category</option>
-                {categories?.map((cat: any) => (
-                  <option key={cat.id} value={cat.id}>{cat.name}</option>
-                ))}
-              </select>
-              {errors.categoryId && <p className="text-sm text-red-500">{errors.categoryId.message}</p>}
+            <div className="space-y-3">
+              <div className="space-y-2">
+                <Label htmlFor="categoryId">Category</Label>
+                <select
+                  id="categoryId"
+                  {...register("categoryId")}
+                  className={`flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${errors.categoryId ? "border-red-500" : ""}`}
+                >
+                  <option value="">Select a category</option>
+                  {categories?.map((cat: any) => (
+                    <option key={cat.id} value={cat.id}>{cat.name}</option>
+                  ))}
+                  <option value={OTHER_CATEGORY_VALUE}>Others (Create new category)</option>
+                </select>
+                {errors.categoryId && <p className="text-sm text-red-500">{errors.categoryId.message as string}</p>}
+              </div>
+
+              {selectedCategoryId === OTHER_CATEGORY_VALUE && (
+                <div className="space-y-2">
+                  <Label htmlFor="customCategoryName">New Category Name</Label>
+                  <Input
+                    id="customCategoryName"
+                    {...register("customCategoryName")}
+                    className={errors.customCategoryName ? "border-red-500" : ""}
+                    placeholder="e.g. Solar Panel Maintenance"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    This category will be added globally for all providers and customers.
+                  </p>
+                  {errors.customCategoryName && (
+                    <p className="text-sm text-red-500">{errors.customCategoryName.message as string}</p>
+                  )}
+                </div>
+              )}
             </div>
           </CardContent>
           <CardFooter>

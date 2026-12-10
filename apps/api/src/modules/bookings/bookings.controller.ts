@@ -31,18 +31,18 @@ export class BookingsController {
     return this.bookingsService.findAllForCustomer(user.id);
   }
 
-  @Get(':id')
-  @ApiOperation({ summary: 'Get single booking by ID' })
-  async findOne(@CurrentUser() user: any, @Param('id') bookingId: string) {
-    return this.bookingsService.findOne(bookingId, user.id);
-  }
-
   @Get('provider')
   @UseGuards(RolesGuard)
   @Roles('PROVIDER')
   @ApiOperation({ summary: 'Get current provider bookings' })
   async findAllForProvider(@CurrentUser() user: any) {
-    return this.bookingsService.findAllForProvider(user.id);
+    return this.bookingsService.findAllForProvider(user.id || user.sub);
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get single booking by ID' })
+  async findOne(@CurrentUser() user: any, @Param('id') bookingId: string) {
+    return this.bookingsService.findOne(bookingId, user.id || user.sub);
   }
 
   @Patch(':id/status')

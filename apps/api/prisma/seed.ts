@@ -1,3 +1,4 @@
+
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
@@ -150,6 +151,86 @@ async function main() {
         roleId: customerRole.id,
         permissionId: perm.id,
       },
+    });
+  }
+
+  // Seed baseline marketplace service categories across all major verticals
+  const defaultCategories = [
+    {
+      name: 'Auto Care & Mobile Mechanic',
+      description: 'Car wash, detailing, oil change, battery service, and mobile diagnostics',
+    },
+    {
+      name: 'Beauty, Wellness & Grooming',
+      description: 'Salon at home, skincare, haircut, makeup, and spa massage therapy',
+    },
+    {
+      name: 'Business, Legal & Accounting',
+      description: 'Bookkeeping, tax filing, consulting, and administrative support',
+    },
+    {
+      name: 'Carpentry & Handyman',
+      description: 'Furniture assembly, door and window fixes, shelving, and general home repairs',
+    },
+    {
+      name: 'Electrical & Wiring',
+      description: 'Switchboard upgrades, lighting installation, fan mounting, and fault troubleshooting',
+    },
+    {
+      name: 'Fitness, Yoga & Coaching',
+      description: 'Personal fitness training, yoga instruction, and nutrition coaching',
+    },
+    {
+      name: 'Gardening & Landscaping',
+      description: 'Lawn mowing, hedge trimming, plant care, and outdoor yard design',
+    },
+    {
+      name: 'Home Cleaning & Housekeeping',
+      description: 'Deep home cleaning, kitchen and bath sanitization, and move-in/move-out cleaning',
+    },
+    {
+      name: 'HVAC & Appliance Repair',
+      description: 'AC servicing, heating maintenance, refrigerator, washer, and microwave repair',
+    },
+    {
+      name: 'IT Support & Tech Repair',
+      description: 'Laptop/PC repair, Wi-Fi setup, smart home installation, and troubleshooting',
+    },
+    {
+      name: 'Moving, Delivery & Logistics',
+      description: 'Packing, home shifting, furniture transport, and local courier delivery',
+    },
+    {
+      name: 'Painting & Renovation',
+      description: 'Interior and exterior wall painting, waterproofing, tiling, and remodeling',
+    },
+    {
+      name: 'Pest Control & Disinfection',
+      description: 'Termite, cockroach, and rodent treatment plus residential/office disinfection',
+    },
+    {
+      name: 'Pet Care & Veterinary',
+      description: 'Pet grooming, dog walking, pet sitting, and at-home veterinary checkups',
+    },
+    {
+      name: 'Photography, Events & Catering',
+      description: 'Event photography, videography, catering, decoration, and event planning',
+    },
+    {
+      name: 'Plumbing & Pipe Repair',
+      description: 'Leak detection, pipe fitting, drain unclogging, and bathroom/kitchen fixtures',
+    },
+    {
+      name: 'Tutoring & Education',
+      description: 'Academic tutoring, exam preparation, language classes, and skill coaching',
+    },
+  ];
+
+  for (const category of defaultCategories) {
+    await prisma.category.upsert({
+      where: { name: category.name },
+      update: {},
+      create: category,
     });
   }
 

@@ -19,7 +19,7 @@ provider "aws" {
       ManagedBy   = "Terraform"
       CostCenter  = var.cost_center
       Owner       = var.owner
-      Release     = "v20.0.0-real-cloud-staging-operations"
+      Release     = "v22.0.0-live-aws-staging-cloud-certified"
     }
   }
 }
@@ -145,9 +145,10 @@ module "eks" {
   private_subnet_ids = module.vpc.private_subnet_ids
   security_group_ids = [aws_security_group.eks_sg.id]
   kubernetes_version = var.kubernetes_version
-  min_size           = 1
-  max_size           = 3
-  desired_size       = 2
+  min_node_count     = 1
+  max_node_count     = 3
+  desired_node_count = 2
+  instance_types     = ["t4g.medium"]
 }
 
 module "s3_cdn" {

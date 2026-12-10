@@ -1,9 +1,32 @@
-import { IsNotEmpty, IsOptional, IsString, IsNumber, IsUUID, Min } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  Min,
+  MinLength,
+  ValidateIf,
+} from 'class-validator';
 
 export class CreateServiceDto {
+  @ValidateIf((o) => !o.customCategoryName)
   @IsUUID()
   @IsNotEmpty()
-  categoryId: string;
+  categoryId?: string;
+
+  @ValidateIf((o) => !o.categoryId)
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(2)
+  @MaxLength(80)
+  customCategoryName?: string;
+
+  @IsString()
+  @IsOptional()
+  @MaxLength(300)
+  customCategoryDescription?: string;
 
   @IsString()
   @IsNotEmpty()

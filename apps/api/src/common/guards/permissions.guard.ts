@@ -21,14 +21,15 @@ export class PermissionsGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest();
     const user = request.user;
+    const userId = user?.id || user?.sub;
 
-    if (!user || !user.id) {
+    if (!userId) {
       return false;
     }
 
     // Fetch user's roles and permissions from DB
     const userWithRoles = await this.prisma.user.findUnique({
-      where: { id: user.id },
+      where: { id: userId },
       include: {
         userRoles: {
           include: {

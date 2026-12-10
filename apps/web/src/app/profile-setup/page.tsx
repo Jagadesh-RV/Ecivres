@@ -31,11 +31,20 @@ function ProfileSetupForm() {
     try {
       setError("");
       const endpoint = role === "CUSTOMER" ? "/users/profiles/customer" : "/users/profiles/provider";
-      const response = await client.post(endpoint, data);
-      
-      // Update user state with new profile and role
-      updateUser(response.data);
-      
+      const payload =
+        role === "PROVIDER"
+          ? {
+              ...data,
+              businessName:
+                data.businessName?.trim() || `${data.firstName} ${data.lastName}`.trim(),
+            }
+          : data;
+      await client.post(endpoint, payload);
+
+      // Refresh complete user state with new profile and role permissions
+      const meRes = await client.get("/users/me");
+      updateUser(meRes.data);
+
       if (role === "PROVIDER") {
         router.push("/provider");
       } else {
@@ -45,7 +54,7 @@ function ProfileSetupForm() {
       // If profile already exists (409), fetch the latest user data and redirect
       if (err.response?.status === 409) {
         try {
-          const meRes = await client.get("/auth/me");
+          const meRes = await client.get("/users/me");
           updateUser(meRes.data);
           router.push(role === "PROVIDER" ? "/provider" : "/customer");
           return;
@@ -53,7 +62,8 @@ function ProfileSetupForm() {
           console.error("Failed to fetch user after 409", meErr);
         }
       }
-      setError(err.response?.data?.message || "Profile setup failed. Please try again.");
+      const msg = err.response?.data?.message;
+      setError(Array.isArray(msg) ? msg.join(", ") : (msg || "Profile setup failed. Please try again."));
     }
   };
 
@@ -72,26 +82,41 @@ function ProfileSetupForm() {
               </div>
             )}
             
-            {!user?.role || user.role === "USER" ? (
+            {(!user?.hasCustomerProfile || !user?.hasProviderProfile) && (
               <div className="flex gap-4 mb-6">
-                <Button 
-                  type="button" 
-                  variant={role === "CUSTOMER" ? "default" : "outline"} 
-                  className="w-full"
-                  onClick={() => setRole("CUSTOMER")}
-                >
-                  Customer
-                </Button>
-                <Button 
-                  type="button" 
-                  variant={role === "PROVIDER" ? "default" : "outline"} 
-                  className="w-full"
-                  onClick={() => setRole("PROVIDER")}
-                >
-                  Provider
-                </Button>
+                {!user?.hasCustomerProfile && (
+                  <Button
+                    type="button"
+                    variant={role === "CUSTOMER" ? "default" : "outline"}
+                    className="w-full"
+                    onClick={() => setRole("CUSTOMER")}
+                  >
+                    Customer
+                  </Button>
+                )}
+                {!user?.hasProviderProfile && (
+                  <Button
+                    type="button"
+                    variant={role === "PROVIDER" ? "default" : "outline"}
+                    className="w-full"
+                    onClick={() => setRole("PROVIDER")}
+                  >
+                    Provider
+                  </Button>
+                )}
               </div>
-            ) : null}
+            )}
+
+            {role === "PROVIDER" && (
+              <div className="space-y-2">
+                <Label htmlFor="businessName">Business Name</Label>
+                <Input
+                  id="businessName"
+                  placeholder="e.g. Swift Packers & Movers"
+                  {...register("businessName")}
+                />
+              </div>
+            )}
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
