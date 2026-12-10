@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { client } from "../../lib/axios";
+import { buildServicePayload, OTHER_CATEGORY_VALUE } from "../../lib/schemas";
 import { Button } from "../ui/button";
 
 interface ServiceData {
@@ -15,6 +16,7 @@ interface ServiceData {
 
 interface EditServiceModalProps {
   service: ServiceData;
+  categories?: Array<{ id: string; name: string }>;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
@@ -22,6 +24,7 @@ interface EditServiceModalProps {
 
 export const EditServiceModal: React.FC<EditServiceModalProps> = ({
   service,
+  categories = [],
   isOpen,
   onClose,
   onSuccess,
@@ -30,27 +33,48 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
   const [description, setDescription] = useState(service.description || "");
   const [price, setPrice] = useState(service.price.toString());
   const [duration, setDuration] = useState(service.duration.toString());
+  const [categoryId, setCategoryId] = useState(service.categoryId || "");
+  const [customCategoryName, setCustomCategoryName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   if (!isOpen) return null;
 
+  const isOtherSelected = categoryId === OTHER_CATEGORY_VALUE;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setError("");
 
+    if (isOtherSelected && customCategoryName.trim().length < 2) {
+      setError("Please enter a new category name (at least 2 characters).");
+      return;
+    }
+
+    setIsSubmitting(true);
     try {
-      await client.patch(`/services/${service.id}`, {
-        name,
-        description,
-        price: parseFloat(price),
-        duration: parseInt(duration, 10),
-      });
+      const payload = categoryId
+        ? buildServicePayload({
+            name,
+            description,
+            price: parseFloat(price),
+            duration: parseInt(duration, 10),
+            categoryId,
+            customCategoryName,
+          })
+        : {
+            name,
+            description,
+            price: parseFloat(price),
+            duration: parseInt(duration, 10),
+          };
+
+      await client.patch(`/services/${service.id}`, payload);
       onSuccess();
       onClose();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to update service details");
+      const msg = err.response?.data?.message;
+      setError(Array.isArray(msg) ? msg.join(", ") : (msg || "Failed to update service details"));
     } finally {
       setIsSubmitting(false);
     }
@@ -111,6 +135,48 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
               />
             </div>
           </div>
+
+          {categories.length > 0 && (
+            <div className="space-y-2">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-gray-700">Category</label>
+                <select
+                  value={categoryId}
+                  onChange={(e) => {
+                    setCategoryId(e.target.value);
+                    if (e.target.value !== OTHER_CATEGORY_VALUE) {
+                      setCustomCategoryName("");
+                    }
+                  }}
+                  className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                >
+                  <option value="">Keep current category</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                  <option value={OTHER_CATEGORY_VALUE}>Others (Create new category)</option>
+                </select>
+              </div>
+
+              {isOtherSelected && (
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-gray-700">New Category Name</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Solar Panel Maintenance"
+                    value={customCategoryName}
+                    onChange={(e) => setCustomCategoryName(e.target.value)}
+                    className="w-full px-3.5 py-2 text-xs border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-indigo-50/30"
+                    required
+                    minLength={2}
+                    maxLength={80}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="space-y-1">
             <label className="text-xs font-semibold text-gray-700">Description</label>

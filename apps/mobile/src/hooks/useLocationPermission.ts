@@ -1,50 +1,81 @@
 import { useState, useCallback } from 'react';
-import { PermissionsAndroid, Platform } from 'react-native';
+import { Platform, PermissionsAndroid, Alert } from 'react-native';
 
-export interface LocationPermissionState {
-  granted: boolean;
-  loading: boolean;
-  error?: string;
+export interface PermissionStatusState {
+  locationGranted: boolean;
+  notificationsGranted: boolean;
+  permissionDenied: boolean;
 }
 
 export const useLocationPermission = () => {
-  const [permissionState, setPermissionState] = useState<LocationPermissionState>({
-    granted: false,
-    loading: false,
-  });
+  const [hasPermission, setHasPermission] = useState<boolean>(false);
+  const [hasNotificationPermission, setHasNotificationPermission] = useState<boolean>(false);
+  const [permissionDenied, setPermissionDenied] = useState<boolean>(false);
 
-  const requestPermission = useCallback(async (): Promise<boolean> => {
-    setPermissionState((prev) => ({ ...prev, loading: true }));
+  const requestPermission = useCallback(async (role: 'CUSTOMER' | 'PROVIDER' = 'CUSTOMER'): Promise<boolean> => {
+    if (Platform.OS === 'ios') {
+      // iOS runtime prompts are triggered by Geolocation.requestAuthorization() / PushNotificationIOS
+      setHasPermission(true);
+      setHasNotificationPermission(true);
+      setPermissionDenied(false);
+      return true;
+    }
 
     try {
-      if (Platform.OS === 'android') {
-        const granted = await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      const rationaleMessage =
+        role === 'PROVIDER'
+          ? 'EcivreS needs precise foreground location to match you with nearby instant service requests and share arrival ETA once you accept.'
+          : 'EcivreS uses your location to show verified nearby professionals and verify your service address.';
+
+      const locationGranted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        {
+          title: 'EcivreS Location Access',
+          message: rationaleMessage,
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Use Manual Address',
+          buttonPositive: 'Allow Location',
+        },
+      );
+
+      let notificationsGranted = true;
+      const apiLevel = typeof Platform.Version === 'number' ? Platform.Version : Number(Platform.Version) || 0;
+      if (apiLevel >= 33 && (PermissionsAndroid.PERMISSIONS as any).POST_NOTIFICATIONS) {
+        const notifResult = await PermissionsAndroid.request(
+          (PermissionsAndroid.PERMISSIONS as any).POST_NOTIFICATIONS,
           {
-            title: 'EcivreS Location Permission',
-            message: 'EcivreS requires access to your location to find nearby providers and track live service arrival.',
-            buttonNeutral: 'Ask Me Later',
-            buttonNegative: 'Cancel',
-            buttonPositive: 'OK',
+            title: 'Urgent Job & Booking Alerts',
+            message: 'Allow high-priority notifications so you never miss incoming dispatch requests or provider arrival updates.',
+            buttonPositive: 'Allow Alerts',
+            buttonNegative: 'Skip',
           },
         );
-
-        const isGranted = granted === PermissionsAndroid.RESULTS.GRANTED;
-        setPermissionState({ granted: isGranted, loading: false });
-        return isGranted;
+        notificationsGranted = notifResult === PermissionsAndroid.RESULTS.GRANTED;
       }
 
-      // iOS permission granted standard fallback
-      setPermissionState({ granted: true, loading: false });
-      return true;
-    } catch (err: any) {
-      setPermissionState({ granted: false, loading: false, error: err.message });
+      const granted = locationGranted === PermissionsAndroid.RESULTS.GRANTED;
+      setHasPermission(granted);
+      setHasNotificationPermission(notificationsGranted);
+      setPermissionDenied(!granted);
+
+      if (!granted) {
+        Alert.alert(
+          'Manual Address Fallback Active',
+          'Location permission was declined. You can search, drop a map pin, or pick a saved address instead.',
+        );
+      }
+      return granted;
+    } catch {
+      setHasPermission(false);
+      setPermissionDenied(true);
       return false;
     }
   }, []);
 
   return {
-    ...permissionState,
+    hasPermission,
+    hasNotificationPermission,
+    permissionDenied,
     requestPermission,
   };
 };

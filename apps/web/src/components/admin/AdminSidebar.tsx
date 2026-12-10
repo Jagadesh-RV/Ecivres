@@ -26,6 +26,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
   const navItems: AdminNavItem[] = [
     { label: "Dashboard", href: "/admin", icon: "📊" },
+    { label: "Instant Dispatch Monitor", href: "/admin/dispatch", icon: "⚡" },
     { label: "User Accounts", href: "/admin/users", icon: "👥" },
     {
       label: "Provider Verification",

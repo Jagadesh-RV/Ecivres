@@ -1,12 +1,72 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+  Optional,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+import { CategoriesService } from '../categories/categories.service';
 import { CreateServiceDto } from './dto/create-service.dto';
 import { UpdateServiceDto } from './dto/update-service.dto';
 import { ServiceQueryDto } from './dto/service-query.dto';
 
 @Injectable()
 export class ServicesService {
-  constructor(private prisma: PrismaService) {}
+  private _cache = new Map<string, any>();
+
+  constructor(
+    private prisma: PrismaService,
+    @Optional() private categoriesService?: CategoriesService,
+  ) {}
+
+  private invalidateCache() {
+    this._cache.clear();
+  }
+
+  /**
+   * Resolves either an existing categoryId or creates/reuses a category when
+   * customCategoryName is supplied through the provider "Others" option.
+   */
+  private async resolveCategoryId(
+    categoryId?: string,
+    customCategoryName?: string,
+    customCategoryDescription?: string,
+  ): Promise<string> {
+    if (customCategoryName?.trim()) {
+      if (this.categoriesService) {
+        const category = await this.categoriesService.findOrCreateByName(
+          customCategoryName,
+          customCategoryDescription,
+        );
+        return category.id;
+      }
+
+      const normalizedName = customCategoryName.trim().replace(/\s+/g, ' ');
+      const existing = await this.prisma.category.findUnique({
+        where: { name: normalizedName },
+      });
+      if (existing) {
+        return existing.id;
+      }
+      const created = await this.prisma.category.create({
+        data: {
+          name: normalizedName,
+          description:
+            customCategoryDescription?.trim() || `${normalizedName} services`,
+        },
+      });
+      return created.id;
+    }
+
+    if (!categoryId) {
+      throw new BadRequestException(
+        'Either an existing categoryId or customCategoryName must be provided.',
+      );
+    }
+
+    return categoryId;
+  }
 
   async create(userId: string, createServiceDto: CreateServiceDto) {
     const providerProfile = await this.prisma.providerProfile.findUnique({
@@ -17,12 +77,33 @@ export class ServicesService {
       throw new ForbiddenException('Only registered providers can create services');
     }
 
-    return this.prisma.service.create({
+    const {
+      categoryId,
+      customCategoryName,
+      customCategoryDescription,
+      ...serviceFields
+    } = createServiceDto;
+
+    const resolvedCategoryId = await this.resolveCategoryId(
+      categoryId,
+      customCategoryName,
+      customCategoryDescription,
+    );
+
+    const created = await this.prisma.service.create({
       data: {
-        ...createServiceDto,
+        ...serviceFields,
+        categoryId: resolvedCategoryId,
         providerId: providerProfile.id,
       },
+      include: {
+        category: {
+          select: { id: true, name: true },
+        },
+      },
     });
+    this.invalidateCache();
+    return created;
   }
 
   async findAll(query: ServiceQueryDto = {}) {
@@ -54,8 +135,8 @@ export class ServicesService {
     const skip = (page - 1) * limit;
 
     const cacheKey = `services:list:${JSON.stringify(query)}:${page}:${limit}`;
-    if ((this as any)._cache?.has(cacheKey)) {
-      return (this as any)._cache.get(cacheKey);
+    if (this._cache.has(cacheKey)) {
+      return this._cache.get(cacheKey);
     }
 
     const results = await this.prisma.service.findMany({
@@ -81,8 +162,7 @@ export class ServicesService {
       },
     });
 
-    if (!(this as any)._cache) (this as any)._cache = new Map();
-    (this as any)._cache.set(cacheKey, results);
+    this._cache.set(cacheKey, results);
     return results;
   }
 
@@ -107,10 +187,28 @@ export class ServicesService {
       throw new ForbiddenException('You can only update your own services');
     }
 
-    return this.prisma.service.update({
+    const {
+      categoryId,
+      customCategoryName,
+      customCategoryDescription,
+      ...rest
+    } = updateServiceDto;
+
+    const data: Record<string, any> = { ...rest };
+    if (customCategoryName?.trim() || categoryId) {
+      data.categoryId = await this.resolveCategoryId(
+        categoryId,
+        customCategoryName,
+        customCategoryDescription,
+      );
+    }
+
+    const updated = await this.prisma.service.update({
       where: { id },
-      data: updateServiceDto,
+      data,
     });
+    this.invalidateCache();
+    return updated;
   }
 
   async remove(id: string, userId: string) {
@@ -120,9 +218,11 @@ export class ServicesService {
       throw new ForbiddenException('You can only delete your own services');
     }
 
-    return this.prisma.service.delete({
+    const removed = await this.prisma.service.delete({
       where: { id },
     });
+    this.invalidateCache();
+    return removed;
   }
 
   async searchServices(dto: any) {

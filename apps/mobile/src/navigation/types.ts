@@ -1,5 +1,6 @@
 export type CustomerStackParamList = {
   CustomerDashboard: undefined;
+  CustomerInstantBooking: undefined;
   CategoryList: undefined;
   ServiceList: { categoryId?: string };
   ServiceDetails: { serviceId: string };
@@ -10,6 +11,7 @@ export type CustomerStackParamList = {
 
 export type ProviderStackParamList = {
   ProviderDashboard: undefined;
+  ProviderInstantDispatch: undefined;
   ProviderProfileSetup: undefined;
   ProviderBookings: undefined;
   ProviderServices: undefined;

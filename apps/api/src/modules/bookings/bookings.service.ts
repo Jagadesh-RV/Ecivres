@@ -201,7 +201,7 @@ export class BookingsService {
 
     const validTransitions: Record<string, string[]> = {
       PENDING: ['CONFIRMED', 'CANCELLED'],
-      CONFIRMED: ['IN_PROGRESS', 'CANCELLED'],
+      CONFIRMED: ['IN_PROGRESS', 'COMPLETED', 'CANCELLED'],
       IN_PROGRESS: ['COMPLETED', 'CANCELLED'],
       COMPLETED: [],
       CANCELLED: [],

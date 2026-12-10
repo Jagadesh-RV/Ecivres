@@ -18,7 +18,7 @@ export class ServicesController {
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Permissions('manage:services')
   create(@CurrentUser() user: any, @Body() createServiceDto: CreateServiceDto) {
-    return this.servicesService.create(user.sub, createServiceDto);
+    return this.servicesService.create(user.id || user.sub, createServiceDto);
   }
 
   @Get()
@@ -44,13 +44,13 @@ export class ServicesController {
     @CurrentUser() user: any,
     @Body() updateServiceDto: UpdateServiceDto,
   ) {
-    return this.servicesService.update(id, user.sub, updateServiceDto);
+    return this.servicesService.update(id, user.id || user.sub, updateServiceDto);
   }
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @Permissions('manage:services')
   remove(@Param('id') id: string, @CurrentUser() user: any) {
-    return this.servicesService.remove(id, user.sub);
+    return this.servicesService.remove(id, user.id || user.sub);
   }
 }

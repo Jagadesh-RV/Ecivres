@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "../../stores/auth-store";
 import { ProviderSidebar } from "../../components/provider/ProviderSidebar";
 import { ProviderHeader } from "../../components/provider/ProviderHeader";
+import { Button } from "@/components/ui/button";
 
 export default function ProviderLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -27,6 +29,11 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
     );
   }
 
+  const hasProviderAccess =
+    Boolean(user?.hasProviderProfile) ||
+    Boolean(user?.roles?.includes("PROVIDER")) ||
+    user?.role === "PROVIDER";
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <ProviderHeader onToggleMobileMenu={() => setMobileOpen(!mobileOpen)} />
@@ -36,7 +43,21 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
           onCloseMobile={() => setMobileOpen(false)}
         />
         <main className="flex-1 p-4 sm:p-6 max-w-7xl mx-auto w-full min-w-0 overflow-x-hidden">
-          {children}
+          {isAuthenticated && user && !hasProviderAccess ? (
+            <div className="max-w-lg mx-auto mt-10 bg-white border border-amber-200 rounded-xl p-6 shadow-sm space-y-4">
+              <h2 className="text-lg font-bold text-gray-900">Provider Profile Required</h2>
+              <p className="text-sm text-gray-600">
+                Your current account (<span className="font-medium">{user.email}</span>) does not
+                have an active Provider profile yet. Complete Provider onboarding to publish and
+                manage services.
+              </p>
+              <Link href="/profile-setup?role=PROVIDER" className="inline-block">
+                <Button>Activate Provider Profile</Button>
+              </Link>
+            </div>
+          ) : (
+            children
+          )}
         </main>
       </div>
     </div>
