@@ -1,68 +1,100 @@
 import { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 import { io, Socket } from 'socket.io-client';
+import * as Keychain from 'react-native-keychain';
 
-const API_SOCKET_URL = 'http://10.0.2.2:5001'; // Default Android emulator host loopback to NestJS API
+const BASE_API = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:5001/api/v1' : 'http://localhost:5001/api/v1');
+const SOCKET_BASE = BASE_API.replace(/\/api\/v1\/?$/, '');
 
-export interface MobileBookingStatus {
-  id: string;
-  status: string;
-  scheduledAt?: string;
-  updatedAt?: string;
-  [key: string]: any;
+export interface RealtimeDispatchEventMap {
+  'instant.offer.received'?: (payload: any) => void;
+  'instant.offer.withdrawn'?: (payload: any) => void;
+  'instant.booking.updated'?: (payload: any) => void;
+  'instant.location.updated'?: (payload: any) => void;
+  bookingStatusUpdate?: (payload: any) => void;
 }
 
-export function useRealtimeBooking(bookingId: string | null, userId?: string) {
-  const [bookingStatus, setBookingStatus] = useState<MobileBookingStatus | null>(null);
+export const useRealtimeBooking = (
+  userId?: string,
+  bookingId?: string,
+  handlers?: RealtimeDispatchEventMap,
+  requestId?: string,
+) => {
+  const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    if (!bookingId) return;
+    if (!userId && !bookingId && !requestId) return;
 
-    const socket: Socket = io(`${API_SOCKET_URL}/realtime`, {
-      transports: ['websocket', 'polling'],
-      autoConnect: true,
-    });
+    let mounted = true;
+    let activeSocket: Socket | null = null;
 
-    socket.on('connect', () => {
-      setIsConnected(true);
-      socket.emit('joinBookingRoom', { bookingId });
-      if (userId) {
-        socket.emit('joinUserRoom', { userId });
+    const connectSocket = async () => {
+      let token: string | undefined;
+      try {
+        const credentials = await Keychain.getGenericPassword();
+        if (credentials) {
+          const parsed = JSON.parse(credentials.password);
+          token = parsed.access_token;
+        }
+      } catch {
+        token = undefined;
       }
-    });
 
-    socket.on('disconnect', () => {
-      setIsConnected(false);
-    });
+      if (!mounted) return;
 
-    socket.on('bookingUpdated', (updated: MobileBookingStatus) => {
-      if (updated.id === bookingId) setBookingStatus(updated);
-    });
+      activeSocket = io(`${SOCKET_BASE}/realtime`, {
+        transports: ['websocket', 'polling'],
+        auth: token ? { token } : undefined,
+        reconnection: true,
+        reconnectionAttempts: 10,
+        reconnectionDelay: 1500,
+      });
 
-    socket.on('booking.created', (updated: MobileBookingStatus) => {
-      if (updated.id === bookingId) setBookingStatus(updated);
-    });
+      activeSocket.on('connect', () => {
+        if (!mounted) return;
+        setIsConnected(true);
+        if (userId) {
+          activeSocket?.emit('joinUserRoom', { userId });
+        }
+        if (bookingId) {
+          activeSocket?.emit('joinBookingRoom', { bookingId });
+        }
+        if (requestId) {
+          activeSocket?.emit('joinInstantRequestRoom', { requestId });
+        }
+      });
 
-    socket.on('booking.accepted', (updated: MobileBookingStatus) => {
-      if (updated.id === bookingId) setBookingStatus(updated);
-    });
+      activeSocket.on('disconnect', () => {
+        if (mounted) setIsConnected(false);
+      });
 
-    socket.on('booking.started', (updated: MobileBookingStatus) => {
-      if (updated.id === bookingId) setBookingStatus(updated);
-    });
+      if (handlers?.['instant.offer.received']) {
+        activeSocket.on('instant.offer.received', handlers['instant.offer.received']);
+      }
+      if (handlers?.['instant.offer.withdrawn']) {
+        activeSocket.on('instant.offer.withdrawn', handlers['instant.offer.withdrawn']);
+      }
+      if (handlers?.['instant.booking.updated']) {
+        activeSocket.on('instant.booking.updated', handlers['instant.booking.updated']);
+      }
+      if (handlers?.['instant.location.updated']) {
+        activeSocket.on('instant.location.updated', handlers['instant.location.updated']);
+      }
+      if (handlers?.bookingStatusUpdate) {
+        activeSocket.on('bookingStatusUpdate', handlers.bookingStatusUpdate);
+      }
 
-    socket.on('booking.completed', (updated: MobileBookingStatus) => {
-      if (updated.id === bookingId) setBookingStatus(updated);
-    });
+      setSocket(activeSocket);
+    };
 
-    socket.on('booking.rejected', (updated: MobileBookingStatus) => {
-      if (updated.id === bookingId) setBookingStatus(updated);
-    });
+    connectSocket().catch(() => {});
 
     return () => {
-      socket.disconnect();
+      mounted = false;
+      activeSocket?.disconnect();
     };
-  }, [bookingId, userId]);
+  }, [userId, bookingId, requestId]);
 
-  return { bookingStatus, isConnected };
-}
+  return { socket, isConnected };
+};
