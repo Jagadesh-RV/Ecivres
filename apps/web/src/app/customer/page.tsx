@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { client } from "../../lib/axios";
 import { CustomerStatsGrid, CustomerStats } from "../../components/customer/CustomerStatsGrid";
 import { UpcomingAppointments } from "../../components/customer/UpcomingAppointments";
 import { CustomerBookingsTable, BookingItem } from "../../components/customer/CustomerBookingsTable";
+import { Button } from "../../components/ui/button";
 
 export default function CustomerDashboardPage() {
   const [stats, setStats] = useState<CustomerStats>({
@@ -59,9 +61,25 @@ export default function CustomerDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-900">Dashboard Overview</h2>
-        <p className="text-xs text-gray-500 mt-1">Track your upcoming appointments, service history, and activity.</p>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div>
+          <h2 className="text-xl font-bold text-gray-900">Dashboard Overview</h2>
+          <p className="text-xs text-gray-500 mt-1">
+            Need help right now or planning ahead? Choose instant on-demand dispatch or schedule a time slot.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/customer/services">
+            <Button variant="outline" size="sm">
+              📅 Schedule a Service
+            </Button>
+          </Link>
+          <Link href="/customer/instant-booking">
+            <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 text-white">
+              ⚡ Book Instantly
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <CustomerStatsGrid stats={stats} />

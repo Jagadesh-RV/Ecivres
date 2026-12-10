@@ -26,6 +26,8 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
 
   const navItems: NavItem[] = [
     { label: "Overview", href: "/customer", icon: "📊" },
+    { label: "Book Instantly", href: "/customer/instant-booking", icon: "⚡" },
+    { label: "Schedule a Service", href: "/customer/services", icon: "🛠️" },
     { label: "My Bookings", href: "/customer/bookings", icon: "📅" },
     {
       label: "Notifications",

@@ -75,9 +75,17 @@ export default function CustomerServicesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-900">Services Marketplace</h2>
-        <p className="text-xs text-gray-500 mt-1">Search and book verified professionals for your home & business.</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-gray-900">Services Marketplace</h2>
+          <p className="text-xs text-gray-500 mt-1">Search and book verified professionals for your home & business.</p>
+        </div>
+        <Link
+          href="/customer/instant-booking"
+          className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm"
+        >
+          ⚡ Book Instantly Instead
+        </Link>
       </div>
 
       <div className="flex items-center justify-between gap-4">
