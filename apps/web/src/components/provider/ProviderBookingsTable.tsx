@@ -5,13 +5,19 @@ import { Badge } from "../ui/badge";
 
 export interface ProviderBookingItem {
   id: string;
-  status: "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
+  status: "PENDING" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
   scheduledAt: string;
   service?: {
     name: string;
     price: number;
   };
   customer?: {
+    email?: string;
+    customerProfile?: {
+      firstName?: string;
+      lastName?: string;
+      phone?: string;
+    };
     user?: {
       email: string;
     };
@@ -96,13 +102,26 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              {filtered.map((b) => (
+              {filtered.map((b) => {
+                const customerName = b.customer?.customerProfile?.firstName
+                  ? `${b.customer.customerProfile.firstName} ${b.customer.customerProfile.lastName || ""}`.trim()
+                  : null;
+                const customerEmail = b.customer?.email || b.customer?.user?.email;
+
+                return (
                 <tr key={b.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-4 sm:px-6 py-4 font-semibold text-gray-900">
                     {b.service?.name || "Service Listing"}
                   </td>
                   <td className="px-4 sm:px-6 py-4 text-gray-600">
-                    {b.customer?.user?.email || "Customer"}
+                    {customerName ? (
+                      <div>
+                        <p className="font-medium text-gray-900">{customerName}</p>
+                        {customerEmail && <p className="text-xs text-gray-500">{customerEmail}</p>}
+                      </div>
+                    ) : (
+                      customerEmail || "Customer"
+                    )}
                   </td>
                   <td className="px-4 sm:px-6 py-4 text-gray-600">
                     {new Date(b.scheduledAt).toLocaleDateString("en-US", {
@@ -157,7 +176,8 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                     )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

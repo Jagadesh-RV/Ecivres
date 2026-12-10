@@ -70,4 +70,38 @@ describe('CategoriesService', () => {
       await expect(service.findOne('invalid-id')).rejects.toThrow();
     });
   });
+
+  describe('findOrCreateByName', () => {
+    it('should create a new category and clear cached list when absent', async () => {
+      (prisma.category as any).findFirst = jest.fn().mockResolvedValue(null);
+      (prisma.category as any).create = jest
+        .fn()
+        .mockResolvedValue({ id: 'cat-new', name: 'Solar Cleaning' });
+
+      await service.findAll();
+      const created = await service.findOrCreateByName('  Solar   Cleaning ');
+
+      expect(created).toEqual({ id: 'cat-new', name: 'Solar Cleaning' });
+      expect((prisma.category as any).create).toHaveBeenCalledWith({
+        data: {
+          name: 'Solar Cleaning',
+          description: 'Solar Cleaning services',
+        },
+      });
+
+      // Cache should be cleared so findAll queries database again
+      await service.findAll();
+      expect(prisma.category.findMany).toHaveBeenCalledTimes(2);
+    });
+
+    it('should reuse existing category when matching case-insensitively', async () => {
+      const existing = { id: 'cat-1', name: 'Plumbing & Pipe Repair' };
+      (prisma.category as any).findFirst = jest.fn().mockResolvedValue(existing);
+      (prisma.category as any).create = jest.fn();
+
+      const result = await service.findOrCreateByName('plumbing & pipe repair');
+      expect(result).toEqual(existing);
+      expect((prisma.category as any).create).not.toHaveBeenCalled();
+    });
+  });
 });

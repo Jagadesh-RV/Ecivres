@@ -109,4 +109,40 @@ describe('ServicesService', () => {
     expect(res.page).toBe(1);
     expect(res.items.length).toBe(2);
   });
+
+  it('should create custom category when customCategoryName is provided and clear services cache', async () => {
+    (prisma as any).category = {
+      findUnique: jest.fn().mockResolvedValue(null),
+      create: jest.fn().mockResolvedValue({ id: 'cat-custom', name: 'Drone Inspection' }),
+    };
+
+    await service.findAll();
+    const created = await service.create('user1', {
+      name: 'Roof Drone Survey',
+      price: 150,
+      duration: 45,
+      customCategoryName: 'Drone Inspection',
+    });
+
+    expect(created).toBeDefined();
+    expect((prisma as any).category.create).toHaveBeenCalledWith({
+      data: {
+        name: 'Drone Inspection',
+        description: 'Drone Inspection services',
+      },
+    });
+    expect(prisma.service.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          name: 'Roof Drone Survey',
+          categoryId: 'cat-custom',
+          providerId: 'prov1',
+        }),
+      }),
+    );
+
+    // Cache should have been invalidated by create()
+    await service.findAll();
+    expect(prisma.service.findMany).toHaveBeenCalledTimes(2);
+  });
 });

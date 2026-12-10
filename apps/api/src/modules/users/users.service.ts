@@ -23,9 +23,17 @@ export class UsersService {
     const { password, ...result } = user;
 
     // Map roles for easier access on frontend
+    const roles = result.userRoles.filter((ur) => ur.role).map((ur) => ur.role.name);
+    const primaryRole = roles.includes('ADMIN')
+      ? 'ADMIN'
+      : roles.includes('PROVIDER')
+        ? 'PROVIDER'
+        : roles[0] || 'USER';
+
     const mappedResult = {
       ...result,
-      roles: result.userRoles.filter((ur) => ur.role).map((ur) => ur.role.name),
+      roles,
+      role: primaryRole,
       hasCustomerProfile: !!result.customerProfile,
       hasProviderProfile: !!result.providerProfile,
     };
@@ -135,7 +143,9 @@ export class UsersService {
   async createProviderProfile(
     userId: string,
     data: {
-      businessName: string;
+      businessName?: string;
+      firstName?: string;
+      lastName?: string;
       description?: string;
       phone?: string;
       address?: string;
@@ -148,6 +158,11 @@ export class UsersService {
       throw new ConflictException('Provider profile already exists');
     }
 
+    const resolvedBusinessName =
+      data.businessName?.trim() ||
+      [data.firstName, data.lastName].filter(Boolean).join(' ').trim() ||
+      'Service Provider';
+
     const role = await this.prisma.role.findUnique({
       where: { name: 'PROVIDER' },
     });
@@ -159,7 +174,7 @@ export class UsersService {
       const profile = await prisma.providerProfile.create({
         data: {
           userId,
-          businessName: data.businessName,
+          businessName: resolvedBusinessName,
           description: data.description,
           phone: data.phone,
           address: data.address,
