@@ -16,13 +16,21 @@ export const CustomerDashboard = ({ navigation }: Props) => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Customer Dashboard</Text>
+
+      <TouchableOpacity
+        style={[styles.card, { borderLeftWidth: 4, borderLeftColor: '#2563eb' }]}
+        onPress={() => navigation.navigate('CustomerInstantBooking')}
+      >
+        <Text style={styles.cardTitle}>⚡ Book Instantly</Text>
+        <Text style={styles.cardDescription}>Immediate on-demand matching & live dispatch.</Text>
+      </TouchableOpacity>
       
       <TouchableOpacity 
         style={styles.card}
         onPress={() => navigation.navigate('CategoryList')}
       >
-        <Text style={styles.cardTitle}>Browse Services</Text>
-        <Text style={styles.cardDescription}>Explore available categories and services.</Text>
+        <Text style={styles.cardTitle}>🛠️ Schedule a Service</Text>
+        <Text style={styles.cardDescription}>Explore categories and pick a preferred time slot.</Text>
       </TouchableOpacity>
 
       <TouchableOpacity 

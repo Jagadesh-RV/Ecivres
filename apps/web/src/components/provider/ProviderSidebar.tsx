@@ -26,6 +26,7 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
 
   const navItems: ProviderNavItem[] = [
     { label: "Dashboard", href: "/provider", icon: "📈" },
+    { label: "Instant Dispatch", href: "/provider/instant-dispatch", icon: "⚡" },
     {
       label: "Client Bookings",
       href: "/provider/bookings",

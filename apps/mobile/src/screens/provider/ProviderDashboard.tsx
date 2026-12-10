@@ -85,6 +85,14 @@ export const ProviderDashboard = () => {
       </View>
 
       <TouchableOpacity 
+        style={[styles.card, { borderLeftWidth: 4, borderLeftColor: '#f59e0b' }]}
+        onPress={() => navigation.navigate('ProviderInstantDispatch')}
+      >
+        <Text style={styles.cardTitle}>⚡ Instant Dispatch Console</Text>
+        <Text style={styles.cardDescription}>Go online, broadcast GPS, and accept urgent requests (max 3 queued).</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity 
         style={styles.card}
         onPress={() => navigation.navigate('ProviderBookings')}
       >
