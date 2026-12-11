@@ -1,5 +1,6 @@
 import axios, { InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
 import { useAuthStore } from '../stores/auth-store';
+import { detectPortalScope, getStoredAuth, setStoredAuth } from './auth-storage';
 
 const baseURL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5001/api/v1';
 
@@ -12,16 +13,9 @@ export const client = axios.create({
 
 client.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const tokens = typeof window !== 'undefined' ? localStorage.getItem('auth') : null;
-    if (tokens) {
-      try {
-        const { access_token } = JSON.parse(tokens);
-        if (access_token) {
-          config.headers.set('Authorization', `Bearer ${access_token}`);
-        }
-      } catch (e) {
-        // ignore JSON parse error
-      }
+    const tokens = getStoredAuth();
+    if (tokens?.access_token) {
+      config.headers.set('Authorization', `Bearer ${tokens.access_token}`);
     }
     return config;
   },
@@ -47,7 +41,7 @@ client.interceptors.response.use(
   async (error: any) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -64,17 +58,11 @@ client.interceptors.response.use(
       originalRequest._retry = true;
       isRefreshing = true;
 
-      let refreshToken = null;
-      const tokensRaw = typeof window !== 'undefined' ? localStorage.getItem('auth') : null;
-      if (tokensRaw) {
-        try {
-          const parsed = JSON.parse(tokensRaw);
-          refreshToken = parsed.refresh_token;
-        } catch (e) {}
-      }
-      
+      const tokens = getStoredAuth();
+      const refreshToken = tokens?.refresh_token || null;
+
       if (!refreshToken) {
-        useAuthStore.getState().logout();
+        isRefreshing = false;
         return Promise.reject(error);
       }
 
@@ -85,14 +73,17 @@ client.interceptors.response.use(
 
         const newAccessToken = response.data.access_token;
         const newRefreshToken = response.data.refresh_token || refreshToken;
-        
-        localStorage.setItem('auth', JSON.stringify({ access_token: newAccessToken, refresh_token: newRefreshToken }));
-        
+
+        setStoredAuth(
+          { access_token: newAccessToken, refresh_token: newRefreshToken },
+          detectPortalScope(),
+        );
+
         client.defaults.headers.common['Authorization'] = 'Bearer ' + newAccessToken;
         if (originalRequest.headers) {
           originalRequest.headers.set('Authorization', 'Bearer ' + newAccessToken);
         }
-        
+
         processQueue(null, newAccessToken);
         return client(originalRequest);
       } catch (refreshError) {
