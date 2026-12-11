@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { Zap, ArrowRight } from "lucide-react";
 import { client } from "../../lib/axios";
 import { AdminStatsGrid, AdminStats } from "../../components/admin/AdminStatsGrid";
 import { ProviderApplicationsTable, PendingProviderItem } from "../../components/admin/ProviderApplicationsTable";
+import { Button } from "../../components/ui/button";
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<AdminStats>({
@@ -55,17 +58,36 @@ export default function AdminDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-red-600"></div>
+      <div className="space-y-6 animate-pulse">
+        <div className="h-24 rounded-2xl bg-slate-200/80" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-28 rounded-2xl bg-slate-200/70" />
+          ))}
+        </div>
+        <div className="h-64 rounded-2xl bg-slate-200/70" />
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-900">Platform Governance & Metrics</h2>
-        <p className="text-xs text-gray-500 mt-1">Monitor system performance, user activity, and pending provider onboarding applications.</p>
+      <div className="rounded-3xl bg-slate-950 text-white p-6 shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Platform Governance & Telemetry
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            Monitor marketplace volume, verify pending partner applications, and tune real-time dispatch policies.
+          </p>
+        </div>
+        <Link href="/admin/dispatch">
+          <Button size="sm" className="bg-rose-600 hover:bg-rose-500 text-white">
+            <Zap className="h-4 w-4" />
+            Dispatch Monitor
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </Link>
       </div>
 
       <AdminStatsGrid stats={stats} />

@@ -336,26 +336,37 @@ export default function CustomerInstantBookingPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-3xl bg-white border border-slate-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">⚡ Instant On-Demand Booking</h1>
-          <p className="text-xs text-gray-500 mt-1">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+            ⚡ On-Demand Dispatch
+          </span>
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-1.5">
+            Instant Service Booking
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
             Real-time nearby provider dispatch (1 km → 40 km expansion) with live arrival tracking.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs">
-          {[1, 2, 3, 4].map((s) => (
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          {[
+            { num: 1, label: "Service" },
+            { num: 2, label: "Location" },
+            { num: 3, label: "Nearby Pros" },
+            { num: 4, label: "Confirm" },
+            { num: 5, label: "Live Radar" },
+          ].map((item) => (
             <span
-              key={s}
-              className={`px-2.5 py-1 rounded-full font-semibold ${
-                step === s
-                  ? "bg-indigo-600 text-white"
-                  : step > s
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-gray-100 text-gray-500"
+              key={item.num}
+              className={`px-3 py-1.5 rounded-xl font-semibold transition-colors ${
+                step === item.num
+                  ? "bg-indigo-600 text-white shadow-xs shadow-indigo-600/20"
+                  : step > item.num
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : "bg-slate-100 text-slate-500"
               }`}
             >
-              Step {s}
+              {item.num}. {item.label}
             </span>
           ))}
         </div>

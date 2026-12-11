@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { Calendar, ArrowRight, Zap } from "lucide-react";
 import { client } from "../../lib/axios";
 import { CustomerStatsGrid, CustomerStats } from "../../components/customer/CustomerStatsGrid";
 import { UpcomingAppointments } from "../../components/customer/UpcomingAppointments";
@@ -53,30 +54,51 @@ export default function CustomerDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
+      <div className="space-y-6 animate-pulse">
+        <div className="h-32 rounded-2xl bg-slate-200/80" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-28 rounded-2xl bg-slate-200/70" />
+          ))}
+        </div>
+        <div className="h-72 rounded-2xl bg-slate-200/70" />
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-        <div>
-          <h2 className="text-xl font-bold text-gray-900">Dashboard Overview</h2>
-          <p className="text-xs text-gray-500 mt-1">
-            Need help right now or planning ahead? Choose instant on-demand dispatch or schedule a time slot.
+      {/* Dual-Path Command Hero */}
+      <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Ready When You Are
+          </span>
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Need help right now or planning ahead?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Launch real-time 1 → 40 km instant matching to get a verified specialist fast, or browse full listings to reserve a preferred date and time.
           </p>
         </div>
+
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/customer/services">
-            <Button variant="outline" size="sm">
-              📅 Schedule a Service
+          <Link href="/customer/instant-booking">
+            <Button size="lg" className="bg-indigo-500 hover:bg-indigo-400 text-white shadow-md shadow-indigo-500/30">
+              <Zap className="h-4 w-4 text-amber-300" />
+              Book Instantly
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
-          <Link href="/customer/instant-booking">
-            <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 text-white">
-              ⚡ Book Instantly
+          <Link href="/customer/services">
+            <Button
+              size="lg"
+              variant="outline"
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
+            >
+              <Calendar className="h-4 w-4" />
+              Schedule a Service
             </Button>
           </Link>
         </div>
