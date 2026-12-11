@@ -10,7 +10,7 @@ import { Button } from "../../../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
 
 export default function CustomerInstantBookingPage() {
-  const { user } = useAuthStore();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuthStore();
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [categories, setCategories] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
@@ -52,6 +52,7 @@ export default function CustomerInstantBookingPage() {
 
   const loadInitialData = useCallback(async () => {
     try {
+      setError("");
       const [catRes, svcRes, addrRes, reqRes] = await Promise.all([
         client.get("/categories"),
         client.get("/services"),
@@ -74,14 +75,23 @@ export default function CustomerInstantBookingPage() {
         setCustomerAddress(def.addressLine);
         setLandmark(def.landmark || "");
       }
-    } catch (err) {
-      console.error("Failed loading instant booking prerequisites", err);
+    } catch (err: any) {
+      const status = err?.response?.status;
+      if (status === 401) {
+        setError("Your Customer session expired. Please sign in at /login/customer.");
+      } else {
+        setError(
+          "Marketplace catalog could not load (API/PostgreSQL returned an error). Ensure Docker PostgreSQL is running (`docker compose up -d`).",
+        );
+      }
     }
   }, [selectedCategoryId, customerAddress]);
 
   useEffect(() => {
-    loadInitialData();
-  }, [loadInitialData]);
+    if (!authLoading && isAuthenticated) {
+      loadInitialData();
+    }
+  }, [authLoading, isAuthenticated, loadInitialData]);
 
   const filteredServices = useMemo(() => {
     if (!selectedCategoryId) return services;
@@ -373,8 +383,11 @@ export default function CustomerInstantBookingPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
-          {error}
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
+          <span>{error}</span>
+          <Button size="xs" variant="outline" onClick={loadInitialData}>
+            Retry
+          </Button>
         </div>
       )}
 
