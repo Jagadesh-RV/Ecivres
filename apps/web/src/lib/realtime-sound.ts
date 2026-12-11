@@ -1,18 +1,11 @@
 import { io, Socket } from "socket.io-client";
+import { getStoredAuth } from "./auth-storage";
 
 const SOCKET_BASE_URL =
   (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api/v1").replace(/\/api\/v1\/?$/, "");
 
 export function createRealtimeSocket(): Socket {
-  let token: string | undefined;
-  if (typeof window !== "undefined") {
-    try {
-      const raw = localStorage.getItem("auth");
-      if (raw) token = JSON.parse(raw)?.access_token;
-    } catch {
-      // ignore
-    }
-  }
+  const token = getStoredAuth()?.access_token;
 
   return io(`${SOCKET_BASE_URL}/realtime`, {
     transports: ["websocket", "polling"],
