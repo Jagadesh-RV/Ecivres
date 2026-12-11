@@ -77,9 +77,14 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Link href="/login">
+              <Link href="/login/customer">
                 <Button variant="ghost" size="sm">
-                  Sign in
+                  Customer Login
+                </Button>
+              </Link>
+              <Link href="/login/provider">
+                <Button variant="outline" size="sm">
+                  Provider Login
                 </Button>
               </Link>
               <Link href="/register">

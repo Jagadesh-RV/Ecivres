@@ -16,7 +16,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
   useEffect(() => {
     if (!isLoading) {
       if (!isAuthenticated) {
-        router.push("/login");
+        router.push("/login/customer");
         return;
       }
 

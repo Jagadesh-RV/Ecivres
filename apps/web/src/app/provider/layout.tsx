@@ -16,7 +16,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
   useEffect(() => {
     if (!isLoading) {
       if (!isAuthenticated) {
-        router.push("/login");
+        router.push("/login/provider");
       }
     }
   }, [isLoading, isAuthenticated, router]);
