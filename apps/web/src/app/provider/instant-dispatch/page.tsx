@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { instantBookingApi } from "../../../lib/api/instant-booking";
 import {
   createRealtimeSocket,
@@ -22,23 +22,32 @@ export default function ProviderInstantDispatchPage() {
   const [available24x7, setAvailable24x7] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
   const [actionMsg, setActionMsg] = useState("");
+  const initializedRef = useRef(false);
+  const lastAlertedOfferRef = useRef<string | null>(null);
 
   const refreshDashboard = useCallback(async () => {
     try {
       const data = await instantBookingApi.getProviderDashboard();
       setDashboard(data);
-      if (data?.availability) {
-        setRadiusKm(data.availability.serviceRadiusKm ?? 10);
-        setAvailable24x7(Boolean(data.availability.available24x7));
-      }
-      if (data?.location) {
-        setLat(String(data.location.latitude));
-        setLng(String(data.location.longitude));
+      if (!initializedRef.current) {
+        if (data?.availability) {
+          setRadiusKm(data.availability.serviceRadiusKm ?? 10);
+          setAvailable24x7(Boolean(data.availability.available24x7));
+        }
+        if (data?.location) {
+          setLat(String(data.location.latitude));
+          setLng(String(data.location.longitude));
+        }
+        initializedRef.current = true;
       }
       if (data?.pendingOffers?.length > 0) {
         const top = data.pendingOffers[0];
         setIncomingOffer(top);
         setCountdown(top.expiresInSeconds || 20);
+        if (lastAlertedOfferRef.current !== top.offerId) {
+          lastAlertedOfferRef.current = top.offerId;
+          playUrgentDispatchAlert();
+        }
       }
     } catch (err) {
       console.error("Failed loading provider instant dispatch dashboard", err);
@@ -49,7 +58,27 @@ export default function ProviderInstantDispatchPage() {
 
   useEffect(() => {
     refreshDashboard();
+    const pollTimer = setInterval(() => {
+      refreshDashboard();
+    }, 4000);
+    return () => clearInterval(pollTimer);
   }, [refreshDashboard]);
+
+  // Keep provider GPS location fresh (< 300s stale cutoff) while online
+  const currentOnlineStatus = dashboard?.availability?.onlineStatus;
+  useEffect(() => {
+    if (currentOnlineStatus !== "ONLINE" && currentOnlineStatus !== "BUSY") return;
+    const heartbeat = setInterval(() => {
+      const parsedLat = parseFloat(lat);
+      const parsedLng = parseFloat(lng);
+      if (Number.isFinite(parsedLat) && Number.isFinite(parsedLng)) {
+        instantBookingApi
+          .updateProviderLocation({ latitude: parsedLat, longitude: parsedLng })
+          .catch(() => {});
+      }
+    }, 60000);
+    return () => clearInterval(heartbeat);
+  }, [currentOnlineStatus, lat, lng]);
 
   // Countdown tick for incoming urgent request
   useEffect(() => {
@@ -246,6 +275,12 @@ export default function ProviderInstantDispatchPage() {
         </div>
       </div>
 
+      {dashboard?.provider && dashboard.provider.isVerified === false && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-300 text-red-900 text-xs font-medium">
+          Verification Pending: Your provider account is not yet verified by an Admin (`isVerified = false`). Only verified providers receive Instant Dispatch requests — approve this account in Admin → Providers.
+        </div>
+      )}
+
       {actionMsg && (
         <div className="p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-medium">
           {actionMsg}
@@ -355,7 +390,7 @@ export default function ProviderInstantDispatchPage() {
                 min={1}
                 max={40}
                 value={radiusKm}
-                onChange={(e) => setRadiusKm(Number(e.target.value) || 10)}
+                onChange={(e) => setRadiusKm(Math.min(40, Math.max(1, Number(e.target.value) || 10)))}
                 className="w-20 h-8 px-2 rounded border border-gray-300"
               />
             </div>
@@ -367,6 +402,13 @@ export default function ProviderInstantDispatchPage() {
               />
               Available 24/7 for Instant Requests (override weekly schedule)
             </label>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => handleToggleStatus((onlineStatus === "OFFLINE" ? "ONLINE" : onlineStatus) as any)}
+            >
+              Save Dispatch Preferences
+            </Button>
             <div className="grid grid-cols-3 gap-2 pt-2 border-t text-center">
               <div>
                 <span className="text-gray-500 block">Acceptance</span>
