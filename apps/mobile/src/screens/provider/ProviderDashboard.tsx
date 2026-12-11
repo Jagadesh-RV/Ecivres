@@ -68,29 +68,29 @@ export const ProviderDashboard = () => {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.header}>
+      <View style={styles.headerCard}>
+        <Text style={styles.headerBadge}>PARTNER COMMAND CONSOLE</Text>
         <Text style={styles.welcomeText}>Welcome back!</Text>
         <Text style={styles.emailText}>{user?.email}</Text>
+        <TouchableOpacity
+          activeOpacity={0.85}
+          style={styles.dispatchHeroBtn}
+          onPress={() => navigation.navigate('ProviderInstantDispatch')}
+        >
+          <Text style={styles.dispatchHeroBtnText}>⚡ Open Instant Dispatch Console</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.statsContainer}>
         <View style={styles.statBox}>
-          {loading ? <ActivityIndicator /> : <Text style={styles.statValue}>{stats.averageRating.toFixed(1)}</Text>}
+          {loading ? <ActivityIndicator color="#4F46E5" /> : <Text style={styles.statValue}>{stats.averageRating.toFixed(1)}</Text>}
           <Text style={styles.statLabel}>Avg Rating</Text>
         </View>
         <View style={styles.statBox}>
-          {loading ? <ActivityIndicator /> : <Text style={styles.statValue}>{stats.totalReviews}</Text>}
+          {loading ? <ActivityIndicator color="#4F46E5" /> : <Text style={styles.statValue}>{stats.totalReviews}</Text>}
           <Text style={styles.statLabel}>Total Reviews</Text>
         </View>
       </View>
-
-      <TouchableOpacity 
-        style={[styles.card, { borderLeftWidth: 4, borderLeftColor: '#f59e0b' }]}
-        onPress={() => navigation.navigate('ProviderInstantDispatch')}
-      >
-        <Text style={styles.cardTitle}>⚡ Instant Dispatch Console</Text>
-        <Text style={styles.cardDescription}>Go online, broadcast GPS, and accept urgent requests (max 3 queued).</Text>
-      </TouchableOpacity>
 
       <TouchableOpacity 
         style={styles.card}
@@ -176,19 +176,37 @@ export const ProviderDashboard = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: 24, backgroundColor: '#f9fafb' },
-  header: { marginBottom: 32 },
-  welcomeText: { fontSize: 28, fontWeight: 'bold', color: '#111827', marginBottom: 4 },
-  emailText: { fontSize: 16, color: '#6b7280' },
-  statsContainer: { flexDirection: 'row', gap: 16, marginBottom: 32 },
-  statBox: { flex: 1, backgroundColor: '#fff', padding: 20, borderRadius: 12, alignItems: 'center', elevation: 2, shadowColor: '#000', shadowOpacity: 0.1, shadowOffset: { width: 0, height: 2 }, shadowRadius: 4 },
-  statValue: { fontSize: 24, fontWeight: 'bold', color: '#111827', marginBottom: 4 },
-  statLabel: { fontSize: 14, color: '#6b7280' },
-  card: { backgroundColor: '#fff', padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: '#e5e7eb', elevation: 1 },
-  cardTitle: { fontSize: 18, fontWeight: 'bold', color: '#111827', marginBottom: 8 },
-  cardDescription: { fontSize: 14, color: '#4b5563', lineHeight: 20 },
-  logoutButton: { marginTop: 24, backgroundColor: '#fee2e2', padding: 16, borderRadius: 12, alignItems: 'center' },
-  logoutText: { color: '#b91c1c', fontWeight: 'bold', fontSize: 16 },
+  container: { flexGrow: 1, padding: 18, backgroundColor: '#F8FAFC' },
+  headerCard: {
+    backgroundColor: '#0F172A',
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 18,
+    shadowColor: '#0F172A',
+    shadowOpacity: 0.16,
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 14,
+    elevation: 5,
+  },
+  headerBadge: { color: '#FBBF24', fontSize: 10, fontWeight: '800', letterSpacing: 1, marginBottom: 6 },
+  welcomeText: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', marginBottom: 4 },
+  emailText: { fontSize: 13, color: '#94A3B8', marginBottom: 14 },
+  dispatchHeroBtn: {
+    backgroundColor: '#F59E0B',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  dispatchHeroBtnText: { color: '#0F172A', fontSize: 14, fontWeight: '800' },
+  statsContainer: { flexDirection: 'row', gap: 12, marginBottom: 18 },
+  statBox: { flex: 1, backgroundColor: '#FFFFFF', padding: 16, borderRadius: 16, alignItems: 'center', borderWidth: 1, borderColor: '#E2E8F0', elevation: 2, shadowColor: '#0F172A', shadowOpacity: 0.04, shadowOffset: { width: 0, height: 2 }, shadowRadius: 8 },
+  statValue: { fontSize: 24, fontWeight: '800', color: '#0F172A', marginBottom: 2 },
+  statLabel: { fontSize: 12, fontWeight: '600', color: '#64748B' },
+  card: { backgroundColor: '#FFFFFF', padding: 18, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: '#E2E8F0', elevation: 1 },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: '#0F172A', marginBottom: 4 },
+  cardDescription: { fontSize: 13, color: '#64748B', lineHeight: 18 },
+  logoutButton: { marginTop: 18, backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA', padding: 14, borderRadius: 12, alignItems: 'center' },
+  logoutText: { color: '#DC2626', fontWeight: '700', fontSize: 14 },
   section: { marginTop: 24, backgroundColor: '#fff', padding: 20, borderRadius: 12, borderWidth: 1, borderColor: '#e5e7eb', elevation: 1 },
   sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#111827', marginBottom: 16 },
   emptyText: { fontSize: 14, color: '#6b7280', fontStyle: 'italic' },

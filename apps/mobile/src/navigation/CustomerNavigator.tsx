@@ -14,7 +14,15 @@ const Stack = createNativeStackNavigator<CustomerStackParamList>();
 
 export const CustomerNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: true }}>
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: true,
+        headerStyle: { backgroundColor: '#FFFFFF' },
+        headerTitleStyle: { fontWeight: '800', color: '#0F172A' },
+        headerTintColor: '#4F46E5',
+        headerShadowVisible: false,
+      }}
+    >
       <Stack.Screen name="CustomerDashboard" component={CustomerDashboard} options={{ title: 'Dashboard' }} />
       <Stack.Screen name="CustomerInstantBooking" component={CustomerInstantBookingScreen} options={{ title: 'Book Instantly' }} />
       <Stack.Screen name="CategoryList" component={CategoryListScreen} options={{ title: 'Categories' }} />
