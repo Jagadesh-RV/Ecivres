@@ -9,24 +9,23 @@ interface ButtonProps extends TouchableOpacityProps {
   isLoading?: boolean;
 }
 
-export const Button: React.FC<ButtonProps> = ({ 
-  title, 
-  variant = 'primary', 
-  isLoading = false, 
-  style, 
+export const Button: React.FC<ButtonProps> = ({
+  title,
+  variant = 'primary',
+  isLoading = false,
+  style,
   disabled,
-  ...props 
+  ...props
 }) => {
   const isPrimary = variant === 'primary';
   const isSecondary = variant === 'secondary';
   const isOutline = variant === 'outline';
-  
+
   const getBackgroundColor = () => {
     if (disabled) return colors.border;
     if (isPrimary) return colors.primary;
     if (isSecondary) return colors.secondary;
-    if (isOutline) return 'transparent';
-    return 'transparent'; // ghost
+    return 'transparent';
   };
 
   const getTextColor = () => {
@@ -40,19 +39,18 @@ export const Button: React.FC<ButtonProps> = ({
       style={[
         styles.container,
         { backgroundColor: getBackgroundColor() },
+        isPrimary && !disabled && styles.primaryShadow,
         isOutline && styles.outlineBorder,
         style,
       ]}
       disabled={disabled || isLoading}
-      activeOpacity={0.8}
+      activeOpacity={0.82}
       {...props}
     >
       {isLoading ? (
         <ActivityIndicator color={getTextColor()} />
       ) : (
-        <Text style={[styles.text, { color: getTextColor() }]}>
-          {title}
-        </Text>
+        <Text style={[styles.text, { color: getTextColor() }]}>{title}</Text>
       )}
     </TouchableOpacity>
   );
@@ -60,19 +58,27 @@ export const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl,
-    borderRadius: radius.md,
+    paddingVertical: 14,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
   },
+  primaryShadow: {
+    shadowColor: '#4F46E5',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 4,
+  },
   text: {
-    fontFamily: typography.fontFamily.medium,
+    fontFamily: typography.fontFamily.semibold,
     fontSize: typography.fontSize.md,
+    fontWeight: '700',
   },
   outlineBorder: {
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.primary,
   },
 });
