@@ -12,7 +12,14 @@ const Stack = createNativeStackNavigator<ProviderStackParamList>();
 
 export const ProviderNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: true }}>
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: true,
+        headerStyle: { backgroundColor: '#0F172A' },
+        headerTitleStyle: { fontWeight: '800', color: '#FFFFFF' },
+        headerTintColor: '#F59E0B',
+      }}
+    >
       <Stack.Screen name="ProviderDashboard" component={ProviderDashboard} options={{ title: 'Provider Dashboard' }} />
       <Stack.Screen name="ProviderInstantDispatch" component={ProviderInstantDispatchScreen} options={{ title: 'Instant Dispatch' }} />
       <Stack.Screen name="ProviderBookings" component={ProviderBookingsScreen} options={{ title: 'Manage Bookings' }} />
