@@ -19,27 +19,27 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
   return (
     <div
-      className={`rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border ${
+      className={`rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 border ${
         isDark
-          ? "bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white border-slate-800 shadow-lg"
-          : "bg-white text-slate-900 border-slate-200/90 shadow-xs"
+          ? "obsidian-panel text-[#FAF8F4] border-[#26282E] shadow-xl shadow-black/15"
+          : "bg-white text-[#141416] border-[#E5DFD3] shadow-[0_2px_12px_-4px_rgba(20,20,22,0.05)]"
       }`}
     >
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         {badge && (
           <span
-            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+            className={`inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] ${
               isDark
-                ? "bg-indigo-500/20 text-indigo-300 border border-indigo-400/25"
-                : "bg-indigo-50 text-indigo-700 border border-indigo-200/70"
+                ? "bg-[#E14D2A]/15 text-[#FF8A6B] border border-[#E14D2A]/30"
+                : "bg-[#F4EFE6] text-[#141416] border border-[#E5DFD3]"
             }`}
           >
             {badge}
           </span>
         )}
-        <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">{title}</h2>
+        <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.025em]">{title}</h2>
         {description && (
-          <p className={`text-xs sm:text-sm ${isDark ? "text-slate-300" : "text-slate-500"}`}>
+          <p className={`text-xs sm:text-sm ${isDark ? "text-[#A19E95]" : "text-[#66635B]"}`}>
             {description}
           </p>
         )}
@@ -51,12 +51,12 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
 export const PageSkeleton: React.FC<{ rows?: number }> = ({ rows = 3 }) => (
   <div className="space-y-5 animate-pulse">
-    <div className="h-24 rounded-3xl bg-slate-200/80" />
+    <div className="h-24 rounded-3xl bg-[#EAE4D7]" />
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-36 rounded-2xl bg-slate-200/70" />
+        <div key={i} className="h-36 rounded-2xl bg-[#EFEAE0]" />
       ))}
     </div>
-    <div className="h-64 rounded-2xl bg-slate-200/60" />
+    <div className="h-64 rounded-2xl bg-[#EFEAE0]" />
   </div>
 );
