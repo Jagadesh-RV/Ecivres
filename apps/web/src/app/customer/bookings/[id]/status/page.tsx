@@ -2,7 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { client } from "../../../../../lib/axios";
+import { Button } from "../../../../../components/ui/button";
+import { PageHeader, PageSkeleton } from "../../../../../components/ui/page-header";
 import { BookingTimeline, BookingLifecycleStatus } from "../../../../../components/bookings/BookingTimeline";
 
 export default function CustomerBookingStatusPage() {
@@ -32,69 +35,70 @@ export default function CustomerBookingStatusPage() {
   }, [bookingId]);
 
   if (loading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-slate-900"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   if (!booking) {
     return (
-      <div className="p-8 text-center text-gray-500">
-        <p>Booking not found.</p>
-        <button
-          onClick={() => router.push("/customer/bookings")}
-          className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-lg"
-        >
+      <div className="p-8 text-center text-[#66635B] bg-white rounded-3xl border border-[#E5DFD3] space-y-4">
+        <p className="text-sm font-medium">Booking not found.</p>
+        <Button size="sm" onClick={() => router.push("/customer/bookings")}>
           Back to Bookings
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <button
-            onClick={() => router.push("/customer/bookings")}
-            className="text-xs text-gray-500 hover:text-gray-900 mb-2 block"
-          >
-            ← Back to My Bookings
-          </button>
-          <h1 className="text-2xl font-bold text-gray-900">Booking Status Tracker</h1>
-          <p className="text-xs text-gray-500">ID: {booking.id}</p>
-        </div>
-      </div>
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => router.push("/customer/bookings")}
+        className="-ml-2"
+      >
+        <ArrowLeft className="h-4 w-4" /> Back to My Bookings
+      </Button>
+
+      <PageHeader
+        badge="Reservation Telemetry"
+        title="Booking Status Tracker"
+        description={`Booking Reference: ${booking.id}`}
+      />
 
       <BookingTimeline currentStatus={booking.status as BookingLifecycleStatus} />
 
-      <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-4">
-        <h3 className="text-sm font-bold text-gray-900">Booking Overview</h3>
+      <div className="bg-white border border-[#E5DFD3] rounded-3xl p-6 shadow-xs space-y-4">
+        <h3 className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#66635B]">
+          Booking Overview
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-            <span className="text-gray-500 block">Service</span>
-            <span className="font-bold text-gray-900 text-sm">{booking.service?.name || "Service"}</span>
+          <div className="bg-[#FAF8F4] p-4 rounded-2xl border border-[#E5DFD3]">
+            <span className="text-[#8A857B] block">Service</span>
+            <span className="font-bold text-[#141416] text-sm mt-1 block">
+              {booking.service?.name || "Service"}
+            </span>
           </div>
 
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-            <span className="text-gray-500 block">Scheduled Time</span>
-            <span className="font-bold text-gray-900 text-sm">
+          <div className="bg-[#FAF8F4] p-4 rounded-2xl border border-[#E5DFD3]">
+            <span className="text-[#8A857B] block">Scheduled Time</span>
+            <span className="font-bold text-[#141416] text-sm mt-1 block tabular-nums">
               {new Date(booking.scheduledAt).toLocaleString()}
             </span>
           </div>
 
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-            <span className="text-gray-500 block">Total Amount</span>
-            <span className="font-bold text-emerald-700 text-sm">
-              ${booking.service?.price?.toFixed(2) || "0.00"}
+          <div className="bg-[#FAF8F4] p-4 rounded-2xl border border-[#E5DFD3]">
+            <span className="text-[#8A857B] block">Total Amount</span>
+            <span className="font-extrabold text-teal-700 text-sm mt-1 block tabular-nums">
+              ₹{booking.service?.price?.toFixed(2) || "0.00"}
             </span>
           </div>
 
-          <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-            <span className="text-gray-500 block">Current Status</span>
-            <span className="font-bold uppercase text-indigo-600 text-sm">{booking.status}</span>
+          <div className="obsidian-panel text-[#FAF8F4] p-4 rounded-2xl border border-[#26282E]">
+            <span className="text-[#A19E95] block">Current Status</span>
+            <span className="font-extrabold uppercase text-[#FF8A6B] text-sm mt-1 block">
+              {booking.status}
+            </span>
           </div>
         </div>
       </div>

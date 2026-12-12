@@ -97,26 +97,26 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE4]">
               {filteredBookings.map((b) => (
-                <tr key={b.id} className="hover:bg-slate-50/80 transition-colors">
+                <tr key={b.id} className="hover:bg-[#FAF8F4] transition-colors">
                   <td className="px-5 py-4">
-                    <div className="font-bold text-slate-900">{b.service?.name || "Service"}</div>
+                    <div className="font-bold text-[#141416]">{b.service?.name || "Service"}</div>
                     {b.bookingType === "INSTANT" && (
                       <span className="text-[10px] font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                         ⚡ Instant
                       </span>
                     )}
                   </td>
-                  <td className="px-5 py-4 text-slate-600">
+                  <td className="px-5 py-4 text-[#57534E]">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium">
-                      <Building2 className="h-3.5 w-3.5 text-slate-400" />
+                      <Building2 className="h-3.5 w-3.5 text-[#8A857B]" />
                       {b.service?.provider?.businessName || "Service Provider"}
                     </span>
                   </td>
-                  <td className="px-5 py-4 text-xs text-slate-600">
+                  <td className="px-5 py-4 text-xs text-[#57534E]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                      <Calendar className="h-3.5 w-3.5 text-[#8A857B]" />
                       {new Date(b.scheduledAt).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
@@ -126,7 +126,7 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
                       })}
                     </span>
                   </td>
-                  <td className="px-5 py-4 font-extrabold text-slate-900 tabular-nums">
+                  <td className="px-5 py-4 font-extrabold text-[#141416] tabular-nums">
                     ${b.service?.price?.toFixed(2) || "0.00"}
                   </td>
                   <td className="px-5 py-4">
@@ -138,7 +138,7 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
                         {onRescheduleBooking && (
                           <button
                             onClick={() => onRescheduleBooking(b)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#C93F1E] bg-[#FFF1ED] hover:bg-[#FFE4DC] rounded-lg transition-colors cursor-pointer"
                           >
                             <Clock className="h-3 w-3" /> Reschedule
                           </button>

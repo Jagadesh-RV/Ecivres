@@ -91,7 +91,7 @@ export default function ProviderBookingsPage() {
         description="Review incoming booking requests, confirm appointments, reschedule, and credit payouts upon completion."
         action={
           <Link href="/provider/instant-dispatch">
-            <Button size="sm" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
+            <Button size="sm" className="bg-amber-500 hover:bg-amber-400 text-[#141416] font-bold">
               <Zap className="h-3.5 w-3.5" />
               Open Instant Dispatch
             </Button>
@@ -111,17 +111,17 @@ export default function ProviderBookingsPage() {
       />
 
       {rejectingId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4">
-            <h3 className="text-lg font-extrabold text-slate-900">Reject Booking Request</h3>
-            <p className="text-xs text-slate-500">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141416]/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#E5DFD3] p-6 shadow-2xl space-y-4">
+            <h3 className="text-lg font-extrabold text-[#141416]">Reject Booking Request</h3>
+            <p className="text-xs text-[#66635B]">
               Optionally share why this time slot isn&apos;t available so the customer can rebook smoothly.
             </p>
             <textarea
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
               placeholder="Reason for declining (optional)..."
-              className="w-full min-h-[88px] p-3 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full min-h-[88px] p-3 text-sm rounded-xl border border-[#E5DFD3] focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/20"
             />
             <div className="flex justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => setRejectingId(null)}>

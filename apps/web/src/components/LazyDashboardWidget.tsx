@@ -6,7 +6,7 @@ import React from 'react';
 const DynamicChartWidget = dynamic(() => import('./RevenueChartWidget'), {
   ssr: false,
   loading: () => (
-    <div className="h-64 w-full animate-pulse rounded-2xl bg-slate-900 flex items-center justify-center text-sm text-slate-400">
+    <div className="h-64 w-full animate-pulse rounded-2xl bg-[#141416] flex items-center justify-center text-sm text-[#8A857B]">
       Loading Analytics Dashboard...
     </div>
   ),
@@ -17,7 +17,7 @@ export const DynamicTrackingMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-80 w-full animate-pulse rounded-2xl bg-slate-950 flex items-center justify-center text-sm text-slate-500">
+      <div className="h-80 w-full animate-pulse rounded-2xl bg-[#141416] flex items-center justify-center text-sm text-[#66635B]">
         Initializing Live Tracking Map...
       </div>
     ),

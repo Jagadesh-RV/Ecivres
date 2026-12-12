@@ -90,24 +90,78 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
   }
+
+  ::selection {
+    background-color: #E14D2A;
+    color: #FFFFFF;
+  }
+
+  input,
+  select,
+  textarea {
+    accent-color: #E14D2A;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #141416;
+    -webkit-box-shadow: 0 0 0 1000px #FAF8F4 inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(20, 20, 22, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .hero-mesh {
   background-color: #F6F3EC;
   background-image:
-    radial-gradient(at 12% 18%, rgba(225, 77, 42, 0.11) 0px, transparent 48%),
-    radial-gradient(at 88% 15%, rgba(13, 148, 136, 0.09) 0px, transparent 44%),
-    radial-gradient(at 52% 90%, rgba(20, 20, 22, 0.05) 0px, transparent 55%);
+    radial-gradient(at 12% 18%, rgba(225, 77, 42, 0.12) 0px, transparent 48%),
+    radial-gradient(at 88% 15%, rgba(13, 148, 136, 0.1) 0px, transparent 44%),
+    radial-gradient(at 52% 90%, rgba(20, 20, 22, 0.06) 0px, transparent 55%);
 }
 
 .glass-panel {
-  background: rgba(246, 243, 236, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(246, 243, 236, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .obsidian-panel {
   background: linear-gradient(145deg, #17181C 0%, #0F1013 100%);
+}
+
+.elevated-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.elevated-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(20, 20, 22, 0.14);
+  border-color: #141416;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F3EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5CEBE;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #141416;
 }
 
 .dark {

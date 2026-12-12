@@ -20,7 +20,7 @@ export function RadiusFilterSlider({ radiusKm, onChange }: RadiusFilterSliderPro
           max={50}
           value={radiusKm}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="w-24 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary"
+          className="w-24 h-1.5 bg-[#EAE4D7] rounded-lg appearance-none cursor-pointer accent-primary"
         />
       </div>
     </div>

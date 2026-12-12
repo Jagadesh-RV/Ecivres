@@ -37,15 +37,15 @@ export const ServiceCompletionDialog: React.FC<ServiceCompletionDialogProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex justify-between items-center pb-4 border-b border-gray-100">
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#EFECE4] animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex justify-between items-center pb-4 border-b border-[#EFECE4]">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">Confirm Service Completion</h3>
-            <p className="text-xs text-gray-500">{serviceName || `Booking ID: ${bookingId}`}</p>
+            <h3 className="text-lg font-bold text-[#141416]">Confirm Service Completion</h3>
+            <p className="text-xs text-[#66635B]">{serviceName || `Booking ID: ${bookingId}`}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-lg font-bold p-1 rounded-lg hover:bg-gray-100"
+            className="text-[#8A857B] hover:text-[#57534E] text-lg font-bold p-1 rounded-lg hover:bg-[#EFECE4]"
           >
             &times;
           </button>
@@ -58,7 +58,7 @@ export const ServiceCompletionDialog: React.FC<ServiceCompletionDialogProps> = (
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="block text-xs font-semibold text-[#3F3C36] mb-1">
               Completion Notes / Comments (Optional)
             </label>
             <textarea
@@ -66,15 +66,15 @@ export const ServiceCompletionDialog: React.FC<ServiceCompletionDialogProps> = (
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Completed all requested repair tasks and verified operational status."
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-slate-900 focus:border-slate-900"
+              className="w-full px-3 py-2 border border-[#DDD6C8] rounded-lg text-xs focus:ring-2 focus:ring-[#141416]/20 focus:border-[#141416]"
             />
           </div>
 
-          <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#EFECE4] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+              className="px-4 py-2 text-xs font-semibold text-[#57534E] hover:bg-[#EFECE4] rounded-lg transition-colors"
             >
               Cancel
             </button>

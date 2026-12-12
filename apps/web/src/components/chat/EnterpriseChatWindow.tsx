@@ -55,11 +55,11 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
   };
 
   return (
-    <div className="w-full h-[600px] flex flex-col rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-white">
+    <div className="w-full h-[600px] flex flex-col rounded-3xl bg-[#141416] border border-[#26282E] shadow-2xl overflow-hidden text-white">
       {/* Header */}
-      <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+      <div className="p-4 bg-[#141416] border-b border-[#26282E] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-sm">
+          <div className="w-10 h-10 rounded-full bg-[#141416] flex items-center justify-center font-bold text-sm">
             {recipientName[0]}
           </div>
           <div>
@@ -72,13 +72,13 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <button className="p-2 rounded-xl bg-[#1F2127] hover:bg-[#2C2E35] text-[#C5C1B8]">
             <Phone className="w-4 h-4" />
           </button>
-          <button className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <button className="p-2 rounded-xl bg-[#1F2127] hover:bg-[#2C2E35] text-[#C5C1B8]">
             <Video className="w-4 h-4" />
           </button>
-          <button className="p-2 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center gap-1.5 text-xs font-semibold px-3">
+          <button className="p-2 rounded-xl bg-[#E14D2A]/15 text-[#E14D2A] border border-[#E14D2A]/30 flex items-center gap-1.5 text-xs font-semibold px-3">
             <Navigation className="w-3.5 h-3.5" />
             <span>Track Live</span>
           </button>
@@ -86,7 +86,7 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
       </div>
 
       {/* Messages List */}
-      <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-900/50">
+      <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#141416]/50">
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -95,30 +95,30 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
             <div
               className={`max-w-[75%] p-3.5 rounded-2xl text-xs ${
                 msg.isSelf
-                  ? 'bg-indigo-600 text-white rounded-br-none'
-                  : 'bg-slate-800 text-slate-200 rounded-bl-none border border-slate-700'
+                  ? 'bg-[#141416] text-white rounded-br-none'
+                  : 'bg-[#1F2127] text-[#E5DFD3] rounded-bl-none border border-[#2C2E35]'
               }`}
             >
               {msg.type === 'VOICE' ? (
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-full bg-indigo-500 text-white">▶</div>
+                  <div className="p-2 rounded-full bg-[#E14D2A] text-white">▶</div>
                   <span>🎤 Voice Note (0:14)</span>
                 </div>
               ) : (
                 <span>{msg.content}</span>
               )}
             </div>
-            <span className="text-[10px] text-slate-500 mt-1 px-1">{msg.timestamp}</span>
+            <span className="text-[10px] text-[#66635B] mt-1 px-1">{msg.timestamp}</span>
           </div>
         ))}
       </div>
 
       {/* Input Bar */}
-      <form onSubmit={handleSend} className="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
-        <button type="button" className="p-2 text-slate-400 hover:text-white">
+      <form onSubmit={handleSend} className="p-3 bg-[#141416] border-t border-[#26282E] flex items-center gap-2">
+        <button type="button" className="p-2 text-[#8A857B] hover:text-white">
           <Paperclip className="w-4 h-4" />
         </button>
-        <button type="button" className="p-2 text-slate-400 hover:text-white">
+        <button type="button" className="p-2 text-[#8A857B] hover:text-white">
           <Mic className="w-4 h-4" />
         </button>
         <input
@@ -126,11 +126,11 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Write a message..."
-          className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+          className="flex-1 bg-[#141416] border border-[#26282E] rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#141416]"
         />
         <button
           type="submit"
-          className="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md"
+          className="p-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white transition-all shadow-md"
         >
           <Send className="w-4 h-4" />
         </button>

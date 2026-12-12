@@ -64,7 +64,7 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
   return (
     <div className="w-full space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between p-6 rounded-3xl bg-slate-900 border border-slate-800 text-white shadow-xl">
+      <div className="flex items-center justify-between p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
             <Trophy className="w-4 h-4 text-amber-400" />
@@ -87,30 +87,30 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
           return (
             <div
               key={m.id}
-              className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 flex flex-col justify-between"
+              className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] uppercase font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1F2127] text-[#C5C1B8] text-[10px] uppercase font-bold">
                     {m.type}
                   </span>
                   <span className="text-xs font-extrabold text-amber-400">+{m.rewardPoints} Pts</span>
                 </div>
                 <h3 className="text-base font-bold text-white">{m.title}</h3>
-                <p className="text-xs text-slate-400">{m.description}</p>
+                <p className="text-xs text-[#8A857B]">{m.description}</p>
               </div>
 
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] text-slate-400 font-semibold">
+                  <div className="flex justify-between text-[11px] text-[#8A857B] font-semibold">
                     <span>Progress</span>
                     <span>
                       {m.currentCount} / {m.targetCount}
                     </span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-[#1F2127] overflow-hidden">
                     <div
-                      className={`h-full ${m.isCompleted ? 'bg-emerald-500' : 'bg-indigo-500'}`}
+                      className={`h-full ${m.isCompleted ? 'bg-emerald-500' : 'bg-[#E14D2A]'}`}
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -122,7 +122,7 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
                     disabled={isClaimed}
                     className={`w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                       isClaimed
-                        ? 'bg-slate-800 text-slate-500'
+                        ? 'bg-[#1F2127] text-[#66635B]'
                         : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20'
                     }`}
                   >
@@ -130,7 +130,7 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
                     <span>{isClaimed ? 'Reward Claimed' : 'Claim Reward Points'}</span>
                   </button>
                 ) : (
-                  <div className="w-full py-2.5 text-center text-xs text-slate-500 font-semibold bg-slate-950 rounded-xl">
+                  <div className="w-full py-2.5 text-center text-xs text-[#66635B] font-semibold bg-[#141416] rounded-xl">
                     In Progress
                   </div>
                 )}

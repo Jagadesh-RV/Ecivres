@@ -37,7 +37,7 @@ export function MaintenanceModeToggleCard({ initialMaintenanceMode, onToggle }: 
           <AlertTriangle className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="font-bold text-gray-900">System Maintenance Mode</h3>
+          <h3 className="font-bold text-[#141416]">System Maintenance Mode</h3>
           <p className="text-xs text-muted-foreground">
             {maintenanceMode
               ? "Platform is currently in MAINTENANCE mode. New bookings are paused."

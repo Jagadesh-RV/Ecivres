@@ -30,7 +30,7 @@ export const FavoriteButton: React.FC<FavoriteButtonProps> = ({
       className={`p-2 rounded-full transition-all duration-200 shadow-sm ${
         isFavorite
           ? "bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 scale-110"
-          : "bg-white/80 text-gray-400 border border-gray-200 hover:text-red-500 hover:bg-white"
+          : "bg-white/80 text-[#8A857B] border border-[#E5DFD3] hover:text-red-500 hover:bg-white"
       }`}
     >
       <span className="text-base">{isFavorite ? "❤️" : "🤍"}</span>

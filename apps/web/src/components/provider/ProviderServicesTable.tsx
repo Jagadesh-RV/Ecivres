@@ -61,46 +61,46 @@ export const ProviderServicesTable: React.FC<ProviderServicesTableProps> = ({
                 <th className="px-6 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE4]">
               {services.map((s) => (
-                <tr key={s.id} className="hover:bg-slate-50/80 transition-colors">
+                <tr key={s.id} className="hover:bg-[#FAF8F4] transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <p className="font-bold text-slate-900">{s.name}</p>
+                      <p className="font-bold text-[#141416]">{s.name}</p>
                       {s.instantBookingEnabled !== false && (
                         <span className="inline-flex items-center gap-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
                           <Zap className="h-2.5 w-2.5" /> Instant
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{s.description}</p>
+                    <p className="text-xs text-[#66635B] line-clamp-1 mt-0.5">{s.description}</p>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold px-2.5 py-1 rounded-full">
+                    <span className="bg-[#FFF1ED] text-[#C93F1E] border border-[#FAD4C8] text-xs font-semibold px-2.5 py-1 rounded-full">
                       {s.category?.name || "General"}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-600">
+                  <td className="px-6 py-4 text-xs text-[#57534E]">
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-slate-400" />
+                      <Clock className="h-3.5 w-3.5 text-[#8A857B]" />
                       {s.duration} mins
                     </span>
                   </td>
-                  <td className="px-6 py-4 font-extrabold text-slate-900 tabular-nums">
+                  <td className="px-6 py-4 font-extrabold text-[#141416] tabular-nums">
                     ${s.price.toFixed(2)}
                   </td>
                   <td className="px-6 py-4 text-right space-x-2">
                     {onEditService ? (
                       <button
                         onClick={() => onEditService(s)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#C93F1E] bg-[#FFF1ED] hover:bg-[#FFE4DC] rounded-lg transition-colors cursor-pointer"
                       >
                         <Pencil className="h-3 w-3" /> Edit
                       </button>
                     ) : (
                       <Link
                         href={`/provider/services/${s.id}/edit`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#C93F1E] bg-[#FFF1ED] hover:bg-[#FFE4DC] rounded-lg transition-colors"
                       >
                         <Pencil className="h-3 w-3" /> Edit
                       </Link>

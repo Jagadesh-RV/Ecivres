@@ -60,22 +60,22 @@ export default function CustomerCategoriesPage() {
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="group bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:shadow-lg hover:border-indigo-200 transition-all duration-200 flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-[#E5DFD3] p-6 shadow-xs hover:shadow-lg hover:border-[#FAD4C8] transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-[#FFF1ED] border border-[#FAD4C8] text-[#E14D2A] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <Tags className="h-5 w-5" />
                 </div>
-                <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                <h3 className="text-base font-extrabold text-[#141416] group-hover:text-[#C93F1E] transition-colors">
                   {cat.name}
                 </h3>
-                <p className="text-xs text-slate-500 mt-1.5 line-clamp-3 leading-relaxed">
+                <p className="text-xs text-[#66635B] mt-1.5 line-clamp-3 leading-relaxed">
                   {cat.description || "Top-rated verified professionals available in this category."}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-400 tabular-nums">
+              <div className="mt-6 pt-4 border-t border-[#EFECE4] flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#8A857B] tabular-nums">
                   {cat._count?.services || 0} Services Listed
                 </span>
                 <Link href={`/customer/services?categoryId=${cat.id}`}>

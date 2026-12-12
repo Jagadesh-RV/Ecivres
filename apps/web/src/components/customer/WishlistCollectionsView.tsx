@@ -62,12 +62,12 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
             <Heart className="w-6 h-6 text-rose-500 fill-rose-500/20" />
             <span>Saved Collections & Wishlists</span>
           </h2>
-          <p className="text-xs text-slate-400">Manage saved providers, services, and share custom lists.</p>
+          <p className="text-xs text-[#8A857B]">Manage saved providers, services, and share custom lists.</p>
         </div>
 
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition-all"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-semibold shadow-lg shadow-[#141416]/15 transition-all"
         >
           <FolderPlus className="w-4 h-4" />
           <span>New Collection</span>
@@ -75,15 +75,15 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
       </div>
 
       {/* Collection Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-800">
+      <div className="flex gap-2 overflow-x-auto pb-2 border-b border-[#26282E]">
         {collections.map((col) => (
           <button
             key={col.id}
             onClick={() => setActiveTab(col.id)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
               activeTab === col.id
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                ? 'bg-[#141416] text-white shadow-md'
+                : 'bg-[#141416] border border-[#26282E] text-[#8A857B] hover:text-white'
             }`}
           >
             {col.name} ({col.items.length})
@@ -94,24 +94,24 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
       {/* Active Collection Content */}
       {activeCollection ? (
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-[#1C1D22]/60 border border-[#26282E]">
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <span>{activeCollection.name}</span>
                 {activeCollection.isPublic && (
-                  <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px]">
+                  <span className="px-2 py-0.5 rounded-full bg-[#E14D2A]/15 text-[#E14D2A] text-[10px]">
                     Public Shareable
                   </span>
                 )}
               </h3>
               {activeCollection.description && (
-                <p className="text-xs text-slate-400 mt-1">{activeCollection.description}</p>
+                <p className="text-xs text-[#8A857B] mt-1">{activeCollection.description}</p>
               )}
             </div>
             {activeCollection.shareCode && (
               <button
                 onClick={() => onShareCollection?.(activeCollection.id)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-400 text-xs font-medium"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F2127] hover:bg-[#2C2E35] text-[#E14D2A] text-xs font-medium"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Share Code: {activeCollection.shareCode}</span>
@@ -123,22 +123,22 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
             {activeCollection.items.map((item) => (
               <div
                 key={item.id}
-                className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between"
+                className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] hover:border-[#2C2E35] transition-all flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between">
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] uppercase font-semibold">
+                    <span className="px-2 py-0.5 rounded bg-[#1F2127] text-[#8A857B] text-[10px] uppercase font-semibold">
                       {item.type}
                     </span>
                     <button
                       onClick={() => onRemoveItem?.(activeCollection.id, item.id)}
-                      className="text-slate-500 hover:text-rose-400 transition-colors"
+                      className="text-[#66635B] hover:text-rose-400 transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-white">{item.name}</h4>
-                  <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <div className="flex items-center gap-3 text-xs text-[#8A857B]">
                     <span className="flex items-center gap-1 text-amber-400">
                       <Star className="w-3.5 h-3.5 fill-amber-400" />
                       {item.rating}
@@ -148,8 +148,8 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
                 </div>
 
                 {item.price && (
-                  <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-xs text-slate-400">Starting at</span>
+                  <div className="mt-4 pt-3 border-t border-[#26282E] flex items-center justify-between">
+                    <span className="text-xs text-[#8A857B]">Starting at</span>
                     <span className="text-sm font-bold text-emerald-400">${item.price}</span>
                   </div>
                 )}
@@ -158,7 +158,7 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
           </div>
         </div>
       ) : (
-        <div className="p-8 text-center rounded-2xl bg-slate-900 border border-slate-800 text-slate-400">
+        <div className="p-8 text-center rounded-2xl bg-[#141416] border border-[#26282E] text-[#8A857B]">
           No collections created yet.
         </div>
       )}
@@ -168,27 +168,27 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleCreate}
-            className="w-full max-w-md p-6 rounded-3xl bg-slate-900 border border-slate-800 text-white space-y-4 shadow-2xl"
+            className="w-full max-w-md p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white space-y-4 shadow-2xl"
           >
             <h3 className="text-lg font-bold">Create Collection</h3>
             <div>
-              <label className="text-xs text-slate-400 block mb-1">Collection Name</label>
+              <label className="text-xs text-[#8A857B] block mb-1">Collection Name</label>
               <input
                 type="text"
                 value={newColName}
                 onChange={(e) => setNewColName(e.target.value)}
                 placeholder="e.g. Dream Home Renovators"
-                className="w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
                 required
               />
             </div>
             <div>
-              <label className="text-xs text-slate-400 block mb-1">Description</label>
+              <label className="text-xs text-[#8A857B] block mb-1">Description</label>
               <textarea
                 value={newColDesc}
                 onChange={(e) => setNewColDesc(e.target.value)}
                 placeholder="Saved providers for upcoming kitchen remodel"
-                className="w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500 h-20"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416] h-20"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -197,9 +197,9 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
                 id="isPublic"
                 checked={newColPublic}
                 onChange={(e) => setNewColPublic(e.target.checked)}
-                className="rounded border-slate-700 bg-slate-800 text-indigo-600 focus:ring-0"
+                className="rounded border-[#2C2E35] bg-[#1F2127] text-[#E14D2A] focus:ring-0"
               />
-              <label htmlFor="isPublic" className="text-xs text-slate-300">
+              <label htmlFor="isPublic" className="text-xs text-[#C5C1B8]">
                 Allow sharing with friends/family
               </label>
             </div>
@@ -207,13 +207,13 @@ export const WishlistCollectionsView: React.FC<WishlistCollectionsViewProps> = (
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold"
+                className="flex-1 py-2 rounded-xl bg-[#1F2127] hover:bg-[#2C2E35] text-xs font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold"
+                className="flex-1 py-2 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-xs font-semibold"
               >
                 Save Collection
               </button>

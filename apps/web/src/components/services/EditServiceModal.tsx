@@ -83,11 +83,11 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-4">
       <div className="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4">
-        <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-          <h3 className="text-base font-bold text-gray-900">Edit Service Details</h3>
+        <div className="flex items-center justify-between border-b border-[#EFECE4] pb-3">
+          <h3 className="text-base font-bold text-[#141416]">Edit Service Details</h3>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-lg leading-none"
+            className="text-[#8A857B] hover:text-[#57534E] text-lg leading-none"
           >
             ✕
           </button>
@@ -101,36 +101,36 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-gray-700">Service Name</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Service Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Price ($)</label>
+              <label className="text-xs font-semibold text-[#3F3C36]">Price ($)</label>
               <input
                 type="number"
                 step="0.01"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
                 required
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Duration (Mins)</label>
+              <label className="text-xs font-semibold text-[#3F3C36]">Duration (Mins)</label>
               <input
                 type="number"
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
                 required
               />
             </div>
@@ -139,7 +139,7 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
           {categories.length > 0 && (
             <div className="space-y-2">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-gray-700">Category</label>
+                <label className="text-xs font-semibold text-[#3F3C36]">Category</label>
                 <select
                   value={categoryId}
                   onChange={(e) => {
@@ -148,7 +148,7 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
                       setCustomCategoryName("");
                     }
                   }}
-                  className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                  className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-white"
                 >
                   <option value="">Keep current category</option>
                   {categories.map((c) => (
@@ -162,13 +162,13 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
 
               {isOtherSelected && (
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-gray-700">New Category Name</label>
+                  <label className="text-xs font-semibold text-[#3F3C36]">New Category Name</label>
                   <input
                     type="text"
                     placeholder="e.g. Solar Panel Maintenance"
                     value={customCategoryName}
                     onChange={(e) => setCustomCategoryName(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-indigo-50/30"
+                    className="w-full px-3.5 py-2 text-xs border border-[#FAD4C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-[#FFF1ED]/30"
                     required
                     minLength={2}
                     maxLength={80}
@@ -179,12 +179,12 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
           )}
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-gray-700">Description</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Description</label>
             <textarea
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
             />
           </div>
 
@@ -192,7 +192,7 @@ export const EditServiceModal: React.FC<EditServiceModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg"
+              className="px-4 py-2 text-xs font-semibold text-[#57534E] hover:text-[#1C1D22] border border-[#DDD6C8] rounded-lg"
             >
               Cancel
             </button>

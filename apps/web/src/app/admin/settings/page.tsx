@@ -46,8 +46,8 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-gray-900">System Platform Configuration</h2>
-        <p className="text-xs text-gray-500 mt-1">Manage global commission rules, withdrawal limits, banners, and emergency maintenance controls.</p>
+        <h2 className="text-xl font-bold tracking-tight text-[#141416]">System Platform Configuration</h2>
+        <p className="text-xs text-[#66635B] mt-1">Manage global commission rules, withdrawal limits, banners, and emergency maintenance controls.</p>
       </div>
 
       <MaintenanceModeToggleCard

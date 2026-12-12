@@ -25,7 +25,7 @@ export const ProviderEarningsGrid: React.FC<ProviderEarningsGridProps> = ({ summ
       title: "Net Earnings (Payouts)",
       value: `$${summary.netEarnings.toFixed(2)}`,
       icon: "💰",
-      color: "bg-indigo-50 text-indigo-700 border-indigo-100",
+      color: "bg-[#FFF1ED] text-[#C93F1E] border-[#FAD4C8]",
       description: "Available for instant bank payout",
     },
     {
@@ -49,15 +49,15 @@ export const ProviderEarningsGrid: React.FC<ProviderEarningsGridProps> = ({ summ
       {cards.map((card, index) => (
         <div
           key={index}
-          className="p-5 rounded-xl border border-gray-200 bg-white shadow-sm flex flex-col justify-between"
+          className="p-5 rounded-xl border border-[#E5DFD3] bg-white shadow-sm flex flex-col justify-between"
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-gray-500">{card.title}</span>
+            <span className="text-sm font-semibold text-[#66635B]">{card.title}</span>
             <span className={`p-2 rounded-lg text-lg ${card.color}`}>{card.icon}</span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-900">{card.value}</p>
-            <p className="text-xs text-gray-400 mt-1">{card.description}</p>
+            <p className="text-2xl font-bold text-[#141416]">{card.value}</p>
+            <p className="text-xs text-[#8A857B] mt-1">{card.description}</p>
           </div>
         </div>
       ))}

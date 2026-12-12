@@ -5,7 +5,7 @@ export function TicketStatusBadge({ status }: { status: "OPEN" | "IN_PROGRESS" |
     OPEN: "bg-amber-50 text-amber-700 border-amber-200",
     IN_PROGRESS: "bg-blue-50 text-blue-700 border-blue-200",
     RESOLVED: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    CLOSED: "bg-gray-50 text-gray-700 border-gray-200",
+    CLOSED: "bg-[#FAF8F4] text-[#3F3C36] border-[#E5DFD3]",
   };
 
   return (

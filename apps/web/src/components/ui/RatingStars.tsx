@@ -31,7 +31,7 @@ export const RatingStars: React.FC<RatingStarsProps> = ({
         })}
       </div>
       {showNumeric && (
-        <span className="text-xs font-semibold text-gray-500 ml-1">
+        <span className="text-xs font-semibold text-[#66635B] ml-1">
           {roundedRating.toFixed(1)}
         </span>
       )}

@@ -32,10 +32,10 @@ export const PlacesAutocompleteInput: React.FC<PlacesAutocompleteInputProps> = (
         value={query}
         onChange={handleChange}
         placeholder={placeholder}
-        className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        className="w-full px-4 py-2 border border-[#DDD6C8] rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
       />
       {suggestions.length > 0 && (
-        <ul className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden">
+        <ul className="absolute z-10 w-full mt-1 bg-white border border-[#E5DFD3] rounded-lg shadow-lg overflow-hidden">
           {suggestions.map(s => (
             <li
               key={s.placeId}
@@ -44,7 +44,7 @@ export const PlacesAutocompleteInput: React.FC<PlacesAutocompleteInputProps> = (
                 setSuggestions([]);
                 if (onSelectPlace) onSelectPlace(s);
               }}
-              className="px-4 py-2 hover:bg-blue-50 cursor-pointer text-sm text-slate-700"
+              className="px-4 py-2 hover:bg-blue-50 cursor-pointer text-sm text-[#3F3C36]"
             >
               {s.description}
             </li>
