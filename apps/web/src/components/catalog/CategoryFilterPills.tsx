@@ -19,13 +19,13 @@ export const CategoryFilterPills: React.FC<CategoryFilterPillsProps> = ({
   onSelectCategory,
 }) => {
   return (
-    <div className="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none">
+    <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
       <button
         onClick={() => onSelectCategory("all")}
-        className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+        className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
           selectedCategoryId === "all"
-            ? "bg-indigo-600 text-white shadow-sm"
-            : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-xs shadow-indigo-600/20"
+            : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
         }`}
       >
         All Categories
@@ -36,10 +36,10 @@ export const CategoryFilterPills: React.FC<CategoryFilterPillsProps> = ({
           <button
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
               isSelected
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                ? "bg-indigo-600 text-white border-indigo-600 shadow-xs shadow-indigo-600/20"
+                : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
             }`}
           >
             {cat.name}

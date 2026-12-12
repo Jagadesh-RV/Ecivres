@@ -2,11 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
+import { Zap, ShieldCheck, Clock, ArrowRight } from "lucide-react";
 import { client } from "../../../lib/axios";
 import { RatingStars } from "../../../components/ui/RatingStars";
 import { FavoriteButton } from "../../../components/ui/FavoriteButton";
 import { ServiceFilterBar } from "../../../components/services/ServiceFilterBar";
 import { CategoryFilterPills } from "../../../components/catalog/CategoryFilterPills";
+import { PageHeader } from "../../../components/ui/page-header";
+import { EmptyState } from "../../../components/ui/EmptyState";
+import { Button } from "../../../components/ui/button";
 
 export interface ServiceItem {
   id: string;
@@ -14,8 +19,12 @@ export interface ServiceItem {
   description: string;
   price: number;
   duration: number;
+  category?: {
+    name: string;
+  };
   provider?: {
     businessName: string;
+    isVerified?: boolean;
   };
 }
 
@@ -51,7 +60,7 @@ export default function CustomerServicesPage() {
       const res = await client.get("/services", { params });
       setServices(res.data || []);
     } catch (err) {
-      console.error("Failed to load services", err);
+      toast.error("Could not load marketplace services. Check database connectivity.");
     } finally {
       setIsLoading(false);
     }
@@ -75,26 +84,25 @@ export default function CustomerServicesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold text-gray-900">Services Marketplace</h2>
-          <p className="text-xs text-gray-500 mt-1">Search and book verified professionals for your home & business.</p>
-        </div>
-        <Link
-          href="/customer/instant-booking"
-          className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm"
-        >
-          ⚡ Book Instantly Instead
-        </Link>
-      </div>
+      <PageHeader
+        badge="Scheduled & Instant Catalog"
+        title="Services Marketplace"
+        description="Explore verified professionals across all 17+ categories or switch to live instant dispatch."
+        action={
+          <Link href="/customer/instant-booking">
+            <Button size="sm">
+              <Zap className="h-3.5 w-3.5 text-amber-300" />
+              Book Instantly Instead
+            </Button>
+          </Link>
+        }
+      />
 
-      <div className="flex items-center justify-between gap-4">
-        <CategoryFilterPills
-          categories={categories}
-          selectedCategoryId={selectedCategoryId}
-          onSelectCategory={setSelectedCategoryId}
-        />
-      </div>
+      <CategoryFilterPills
+        categories={categories}
+        selectedCategoryId={selectedCategoryId}
+        onSelectCategory={setSelectedCategoryId}
+      />
 
       <ServiceFilterBar
         search={search}
@@ -109,62 +117,84 @@ export default function CustomerServicesPage() {
       />
 
       {isLoading ? (
-        <div className="py-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-                <div className="h-4 bg-gray-200 rounded w-1/3"></div>
-                <div className="h-6 bg-gray-200 rounded w-3/4"></div>
-                <div className="h-10 bg-gray-200 rounded w-full"></div>
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-pulse">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+              <div className="h-5 bg-slate-200 rounded-full w-1/2" />
+              <div className="h-6 bg-slate-200 rounded-lg w-3/4" />
+              <div className="h-12 bg-slate-100 rounded-xl w-full" />
+              <div className="h-9 bg-slate-200 rounded-xl w-full" />
+            </div>
+          ))}
         </div>
       ) : services.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-          No services match your filters. Try adjusting price range or category selection!
-        </div>
+        <EmptyState
+          title="No services match your filters"
+          description="Try resetting your price range or category selection, or launch instant dispatch to match nearby verified specialists."
+          actionLabel="Reset All Filters"
+          onAction={handleReset}
+        />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:shadow-lg hover:border-indigo-200 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
-                    {item.provider?.businessName || "Verified Provider"}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full truncate">
+                    {item.provider?.isVerified && (
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                    )}
+                    <span className="truncate">{item.provider?.businessName || "Verified Provider"}</span>
                   </span>
                   <FavoriteButton
                     serviceId={item.id}
                     onToggle={(isFav) =>
-                      alert(
+                      toast.success(
                         isFav
-                          ? `Saved "${item.name}" to your Favorites!`
-                          : `Removed "${item.name}" from Favorites.`
+                          ? `Saved "${item.name}" to Favorites`
+                          : `Removed "${item.name}" from Favorites`,
                       )
                     }
                   />
                 </div>
 
-                <h3 className="text-base font-bold text-gray-900 mt-3">{item.name}</h3>
-                <p className="text-xs text-gray-500 mt-1 line-clamp-2">{item.description}</p>
-                <div className="mt-3">
+                {item.category?.name && (
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mt-3">
+                    {item.category.name}
+                  </p>
+                )}
+
+                <h3 className="text-base font-extrabold text-slate-900 mt-1 group-hover:text-indigo-700 transition-colors">
+                  {item.name}
+                </h3>
+                <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                  {item.description}
+                </p>
+
+                <div className="mt-3.5 flex items-center justify-between">
                   <RatingStars rating={4.8} />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/70 px-2 py-0.5 rounded-full">
+                    <Zap className="h-3 w-3" /> Instant Eligible
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <div>
-                  <span className="text-lg font-bold text-gray-900">${item.price.toFixed(2)}</span>
-                  <span className="text-xs text-gray-400 ml-1">/ {item.duration} mins</span>
+                  <span className="text-xl font-extrabold text-slate-900 tabular-nums">
+                    ${item.price.toFixed(2)}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-400 ml-1.5">
+                    <Clock className="h-3 w-3" /> {item.duration}m
+                  </span>
                 </div>
-                <Link
-                  href={`/customer/services/${item.id}`}
-                  className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors shadow-sm"
-                >
-                  Book Service
+                <Link href={`/customer/services/${item.id}`}>
+                  <Button size="sm">
+                    Schedule <ArrowRight className="h-3.5 w-3.5" />
+                  </Button>
                 </Link>
               </div>
             </div>

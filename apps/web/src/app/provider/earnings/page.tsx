@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
 import { ProviderEarningsGrid, EarningsSummary } from "../../../components/payments/ProviderEarningsGrid";
 import { TransactionHistoryTable, TransactionRecord } from "../../../components/payments/TransactionHistoryTable";
 import { PayoutSummaryCards } from "../../../components/provider/PayoutSummaryCards";
 import { PayoutRequestModal } from "../../../components/provider/PayoutRequestModal";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 
 export default function ProviderEarningsPage() {
   const [summary, setSummary] = useState<EarningsSummary>({
@@ -39,7 +41,7 @@ export default function ProviderEarningsPage() {
       setTransactions(earningsRes.data.recentPayments || []);
       setPayoutSummary(payoutsRes.data);
     } catch (err) {
-      console.error("Failed to load provider earnings", err);
+      toast.error("Failed to load earnings ledger.");
     } finally {
       setIsLoading(false);
     }
@@ -50,21 +52,17 @@ export default function ProviderEarningsPage() {
   }, []);
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-bold text-gray-900">Revenue & Instant Payouts</h2>
-          <p className="text-xs text-gray-500 mt-1">Track net earnings, commission fees, and payout statements.</p>
-        </div>
-      </div>
+      <PageHeader
+        variant="dark"
+        badge="Partner Ledger"
+        title="Revenue & Instant Payouts"
+        description="Track gross earnings, 10% platform commission splits, cash collections, and bank settlements."
+      />
 
       <PayoutSummaryCards
         availableBalance={payoutSummary.availableBalance}
@@ -81,7 +79,10 @@ export default function ProviderEarningsPage() {
         isOpen={isModalOpen}
         maxAmount={payoutSummary.availableBalance}
         onClose={() => setIsModalOpen(false)}
-        onSuccess={fetchEarningsAndPayouts}
+        onSuccess={() => {
+          toast.success("Payout request submitted!");
+          fetchEarningsAndPayouts();
+        }}
       />
     </div>
   );

@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
 import { CategoryManagementGrid, CategoryItem } from "../../../components/admin/CategoryManagementGrid";
 import { CreateCategoryModal } from "../../../components/admin/CreateCategoryModal";
 import { Button } from "../../../components/ui/button";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<CategoryItem[]>([]);
@@ -17,7 +20,7 @@ export default function AdminCategoriesPage() {
       const res = await client.get("/categories");
       setCategories(res.data || []);
     } catch (err) {
-      console.error("Failed to load categories", err);
+      toast.error("Failed to load categories.");
     } finally {
       setIsLoading(false);
     }
@@ -30,41 +33,41 @@ export default function AdminCategoriesPage() {
   const handleCreateCategory = async (name: string, description: string) => {
     try {
       await client.post("/categories", { name, description });
+      toast.success(`Category "${name}" created.`);
       fetchCategories();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to create category");
+      toast.error(err.response?.data?.message || "Failed to create category");
     }
   };
 
   const handleDeleteCategory = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this category?")) return;
     try {
       await client.delete(`/categories/${id}`);
+      toast.success("Category deleted.");
       fetchCategories();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to delete category");
+      toast.error(err.response?.data?.message || "Failed to delete category");
     }
   };
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-red-600"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold text-gray-900">Category Catalog Management</h2>
-          <p className="text-xs text-gray-500 mt-1">Publish new marketplace categories or modify existing listings.</p>
-        </div>
-        <Button onClick={() => setIsModalOpen(true)} size="sm">
-          + Add New Category
-        </Button>
-      </div>
+      <PageHeader
+        variant="dark"
+        badge="Marketplace Taxonomy"
+        title="Category Catalog Management"
+        description="Manage global service verticals; new categories become instant-booking eligible automatically."
+        action={
+          <Button onClick={() => setIsModalOpen(true)} size="sm" className="bg-rose-600 hover:bg-rose-500">
+            <Plus className="h-3.5 w-3.5" />
+            Add New Category
+          </Button>
+        }
+      />
 
       <CategoryManagementGrid
         categories={categories}
@@ -75,7 +78,10 @@ export default function AdminCategoriesPage() {
       <CreateCategoryModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onSuccess={fetchCategories}
+        onSuccess={() => {
+          toast.success("Category saved!");
+          fetchCategories();
+        }}
       />
     </div>
   );

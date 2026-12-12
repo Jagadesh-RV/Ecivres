@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
 import { ProviderServicesTable, ProviderServiceItem } from "../../../components/provider/ProviderServicesTable";
 import { CreateServiceModal } from "../../../components/provider/CreateServiceModal";
 import { EditServiceModal } from "../../../components/services/EditServiceModal";
 import { DeleteServiceModal } from "../../../components/services/DeleteServiceModal";
 import { Button } from "../../../components/ui/button";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 
 export default function ProviderServicesPage() {
   const [services, setServices] = useState<ProviderServiceItem[]>([]);
@@ -27,7 +30,7 @@ export default function ProviderServicesPage() {
       setServices(svcRes.data || []);
       setCategories(catRes.data || []);
     } catch (err) {
-      console.error("Failed to load provider services", err);
+      toast.error("Failed to load service listings.");
     } finally {
       setIsLoading(false);
     }
@@ -37,41 +40,39 @@ export default function ProviderServicesPage() {
     fetchData();
   }, []);
 
-  const handleStartDelete = (id: string, name: string) => {
-    setDeletingService({ id, name });
-  };
-
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold text-gray-900">My Service Offerings</h2>
-          <p className="text-xs text-gray-500 mt-1">Manage your active service catalog, pricing, and duration.</p>
-        </div>
-        <Button onClick={() => setIsCreateModalOpen(true)} size="sm">
-          + Add New Service
-        </Button>
-      </div>
+      <PageHeader
+        variant="dark"
+        badge="Partner Service Catalog"
+        title="My Service Offerings"
+        description="Manage pricing, durations, and instant-eligible services visible to marketplace customers."
+        action={
+          <Button onClick={() => setIsCreateModalOpen(true)} size="sm">
+            <Plus className="h-3.5 w-3.5" />
+            Add New Service
+          </Button>
+        }
+      />
 
       <ProviderServicesTable
         services={services}
         onEditService={(svc) => setEditingService(svc)}
-        onDeleteService={handleStartDelete}
+        onDeleteService={(id, name) => setDeletingService({ id, name })}
       />
 
       <CreateServiceModal
         isOpen={isCreateModalOpen}
         categories={categories}
         onClose={() => setIsCreateModalOpen(false)}
-        onSuccess={fetchData}
+        onSuccess={() => {
+          toast.success("Service published to marketplace!");
+          fetchData();
+        }}
       />
 
       {editingService && (
@@ -80,7 +81,10 @@ export default function ProviderServicesPage() {
           categories={categories}
           isOpen={!!editingService}
           onClose={() => setEditingService(null)}
-          onSuccess={fetchData}
+          onSuccess={() => {
+            toast.success("Service updated!");
+            fetchData();
+          }}
         />
       )}
 
@@ -90,7 +94,10 @@ export default function ProviderServicesPage() {
           serviceName={deletingService.name}
           isOpen={!!deletingService}
           onClose={() => setDeletingService(null)}
-          onSuccess={fetchData}
+          onSuccess={() => {
+            toast.success("Service removed.");
+            fetchData();
+          }}
         />
       )}
     </div>

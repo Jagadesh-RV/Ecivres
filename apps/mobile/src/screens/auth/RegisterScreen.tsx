@@ -51,9 +51,10 @@ export const RegisterScreen = () => {
   return (
     <ScreenContainer>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
+        <View style={styles.brandBanner}>
+          <Text style={styles.brandBadge}>JOIN ECIVRES</Text>
           <Text style={styles.title}>Create Account</Text>
-          <Text style={styles.subtitle}>Sign up to get started</Text>
+          <Text style={styles.subtitle}>Book instant dispatch or grow your partner business</Text>
         </View>
 
         <View style={styles.form}>
@@ -144,20 +145,32 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
   },
-  header: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.xxl,
+  brandBanner: {
+    marginTop: spacing.md,
+    marginBottom: spacing.xl,
+    backgroundColor: '#0F172A',
+    borderRadius: 20,
+    padding: 20,
+  },
+  brandBadge: {
+    color: '#6EE7B7',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.1,
+    marginBottom: 8,
   },
   title: {
     fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.xxxl,
-    color: colors.primary,
+    fontSize: 26,
+    fontWeight: '800',
+    color: '#FFFFFF',
     marginBottom: spacing.xs,
   },
   subtitle: {
     fontFamily: typography.fontFamily.medium,
-    fontSize: typography.fontSize.md,
-    color: colors.textMuted,
+    fontSize: typography.fontSize.sm,
+    color: '#CBD5E1',
+    lineHeight: 20,
   },
   form: {
     flex: 1,
