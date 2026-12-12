@@ -39,7 +39,7 @@ export function FavoriteButton({ serviceId, initialIsFavorite = false, onToggle 
       className={`p-2.5 rounded-full transition-all border ${
         isFavorite
           ? "bg-red-50 text-red-500 border-red-200"
-          : "bg-white/80 text-gray-400 border-gray-200 hover:text-red-500 hover:bg-white"
+          : "bg-white/80 text-[#8A857B] border-[#E5DFD3] hover:text-red-500 hover:bg-white"
       }`}
     >
       <Heart className={`h-4 w-4 ${isFavorite ? "fill-red-500" : ""}`} />

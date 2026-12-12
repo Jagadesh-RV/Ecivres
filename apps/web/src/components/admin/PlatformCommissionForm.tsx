@@ -38,7 +38,7 @@ export function PlatformCommissionForm({ initialFee, initialMinPayout, initialAn
   return (
     <form onSubmit={handleSubmit} className="bg-card border rounded-2xl p-6 space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-gray-900">Platform Financial & Banner Configuration</h3>
+        <h3 className="text-lg font-bold text-[#141416]">Platform Financial & Banner Configuration</h3>
         <p className="text-xs text-muted-foreground mt-1">Configure global service fees, provider withdrawal rules, and platform banner alerts.</p>
       </div>
 

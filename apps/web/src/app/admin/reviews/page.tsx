@@ -38,8 +38,8 @@ export default function AdminReviewsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Review Moderation Queue</h1>
-        <p className="text-xs text-gray-500 mt-1">
+        <h1 className="text-2xl font-bold text-[#141416]">Review Moderation Queue</h1>
+        <p className="text-xs text-[#66635B] mt-1">
           Review and audit user feedback flagged for policy violations or inappropriate content.
         </p>
       </div>
@@ -51,13 +51,13 @@ export default function AdminReviewsPage() {
       )}
 
       {isLoading ? (
-        <div className="py-12 text-center text-xs text-gray-500">
+        <div className="py-12 text-center text-xs text-[#66635B]">
           Loading flagged reviews queue...
         </div>
       ) : reviews.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center space-y-2">
-          <p className="text-sm font-bold text-gray-800">Queue is Clear! 🎉</p>
-          <p className="text-xs text-gray-500">No pending flagged reviews require moderation.</p>
+        <div className="bg-white rounded-xl border border-[#E5DFD3] p-8 text-center space-y-2">
+          <p className="text-sm font-bold text-[#1C1D22]">Queue is Clear! 🎉</p>
+          <p className="text-xs text-[#66635B]">No pending flagged reviews require moderation.</p>
         </div>
       ) : (
         <ReviewModerationTable reviews={reviews} onModerate={handleModerate} />

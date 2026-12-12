@@ -27,7 +27,7 @@ export function BookingConfirmationSummary({
       </div>
 
       <div>
-        <h2 className="text-2xl font-extrabold text-gray-900">Booking Confirmed!</h2>
+        <h2 className="text-2xl font-extrabold text-[#141416]">Booking Confirmed!</h2>
         <p className="text-xs text-muted-foreground mt-1">Your reservation request has been dispatched to {providerName}.</p>
       </div>
 

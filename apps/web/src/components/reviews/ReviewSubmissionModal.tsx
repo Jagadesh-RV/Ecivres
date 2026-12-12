@@ -49,15 +49,15 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-gray-200 max-w-md w-full p-6 shadow-xl space-y-5">
-        <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+      <div className="bg-white rounded-2xl border border-[#E5DFD3] max-w-md w-full p-6 shadow-xl space-y-5">
+        <div className="flex items-center justify-between border-b border-[#EFECE4] pb-3">
           <div>
-            <h3 className="text-base font-bold text-gray-900">Rate & Review Service</h3>
-            <p className="text-xs text-gray-500">{serviceName}</p>
+            <h3 className="text-base font-bold text-[#141416]">Rate & Review Service</h3>
+            <p className="text-xs text-[#66635B]">{serviceName}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 font-bold text-lg"
+            className="text-[#8A857B] hover:text-[#57534E] font-bold text-lg"
           >
             ✕
           </button>
@@ -71,7 +71,7 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
           )}
 
           <div className="text-center py-2 space-y-2">
-            <span className="text-xs font-semibold text-gray-600">Your Rating</span>
+            <span className="text-xs font-semibold text-[#57534E]">Your Rating</span>
             <div className="flex justify-center space-x-2 text-2xl">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -79,7 +79,7 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
                   key={star}
                   onClick={() => setRating(star)}
                   className={`transition-transform hover:scale-110 ${
-                    star <= rating ? "text-amber-400" : "text-gray-300"
+                    star <= rating ? "text-amber-400" : "text-[#C5C1B8]"
                   }`}
                 >
                   ★
@@ -92,13 +92,13 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-gray-700">Write Your Feedback</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Write Your Feedback</label>
             <textarea
               placeholder="Share details about your experience with this service provider..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={3}
-              className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
               required
             />
           </div>

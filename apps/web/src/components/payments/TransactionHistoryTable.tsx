@@ -35,20 +35,20 @@ export const TransactionHistoryTable: React.FC<TransactionHistoryTableProps> = (
   showProviderName = true,
 }) => {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="p-4 border-b border-gray-200">
-        <h3 className="text-base font-bold text-gray-900">Payment Audit Ledger</h3>
-        <p className="text-xs text-gray-500">History of customer payments, receipts, and platform settlement status.</p>
+    <div className="bg-white rounded-xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+      <div className="p-4 border-b border-[#E5DFD3]">
+        <h3 className="text-base font-bold text-[#141416]">Payment Audit Ledger</h3>
+        <p className="text-xs text-[#66635B]">History of customer payments, receipts, and platform settlement status.</p>
       </div>
 
       {transactions.length === 0 ? (
-        <div className="p-8 text-center text-gray-500 text-sm">
+        <div className="p-8 text-center text-[#66635B] text-sm">
           No payment transactions recorded yet.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm min-w-[640px]">
-            <thead className="bg-gray-50 border-b border-gray-200 text-xs text-gray-500 uppercase">
+            <thead className="bg-[#FAF8F4] border-b border-[#E5DFD3] text-xs text-[#66635B] uppercase">
               <tr>
                 <th className="px-6 py-3 font-semibold">Transaction ID</th>
                 <th className="px-6 py-3 font-semibold">Service</th>
@@ -58,28 +58,28 @@ export const TransactionHistoryTable: React.FC<TransactionHistoryTableProps> = (
                 <th className="px-6 py-3 font-semibold text-right">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-[#E5DFD3]">
               {transactions.map((tx) => (
-                <tr key={tx.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-mono text-xs font-semibold text-gray-700">
+                <tr key={tx.id} className="hover:bg-[#FAF8F4] transition-colors">
+                  <td className="px-6 py-4 font-mono text-xs font-semibold text-[#3F3C36]">
                     {tx.transactionId || tx.id.substring(0, 12)}
                   </td>
-                  <td className="px-6 py-4 font-semibold text-gray-900">
+                  <td className="px-6 py-4 font-semibold text-[#141416]">
                     {tx.booking?.service?.name || "Service Payment"}
                   </td>
                   {showProviderName && (
-                    <td className="px-6 py-4 text-xs text-gray-600">
+                    <td className="px-6 py-4 text-xs text-[#57534E]">
                       <div>
-                        <p className="font-semibold text-gray-800">
+                        <p className="font-semibold text-[#1C1D22]">
                           {tx.booking?.service?.provider?.businessName || "Provider"}
                         </p>
-                        <p className="text-gray-400">
+                        <p className="text-[#8A857B]">
                           {tx.booking?.customer?.user?.email || "Customer"}
                         </p>
                       </div>
                     </td>
                   )}
-                  <td className="px-6 py-4 font-bold text-gray-900">
+                  <td className="px-6 py-4 font-bold text-[#141416]">
                     ${tx.amount.toFixed(2)}
                   </td>
                   <td className="px-6 py-4">
@@ -94,7 +94,7 @@ export const TransactionHistoryTable: React.FC<TransactionHistoryTableProps> = (
                       }
                     />
                   </td>
-                  <td className="px-6 py-4 text-right text-xs text-gray-500">
+                  <td className="px-6 py-4 text-right text-xs text-[#66635B]">
                     {new Date(tx.createdAt).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",

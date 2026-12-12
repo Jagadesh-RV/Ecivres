@@ -52,8 +52,8 @@ export default function CustomerPaymentMethodsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Saved Payment Methods</h1>
-          <p className="text-xs text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-[#141416]">Saved Payment Methods</h1>
+          <p className="text-xs text-[#66635B] mt-1">
             Manage your tokenized credit cards for instant 1-click booking checkout.
           </p>
         </div>
@@ -69,12 +69,12 @@ export default function CustomerPaymentMethodsPage() {
       )}
 
       {isLoading ? (
-        <div className="py-12 text-center text-xs text-gray-500">
+        <div className="py-12 text-center text-xs text-[#66635B]">
           Loading payment methods...
         </div>
       ) : methods.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center space-y-3">
-          <p className="text-xs text-gray-500">No saved payment methods found.</p>
+        <div className="bg-white rounded-xl border border-[#E5DFD3] p-8 text-center space-y-3">
+          <p className="text-xs text-[#66635B]">No saved payment methods found.</p>
           <Button onClick={() => setIsModalOpen(true)} size="sm">
             Add Your First Payment Card
           </Button>

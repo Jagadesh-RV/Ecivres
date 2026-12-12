@@ -20,10 +20,10 @@ export const CountrySelectorWidget: React.FC = () => {
 
   return (
     <div className="relative inline-block text-left">
-      <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-semibold text-slate-200 cursor-pointer hover:bg-slate-800 transition">
+      <div className="flex items-center gap-2 px-3 py-1.5 bg-[#141416] border border-[#2C2E35] rounded-lg text-xs font-semibold text-[#E5DFD3] cursor-pointer hover:bg-[#1F2127] transition">
         <span>{selectedCountry.flag}</span>
         <span>{selectedCountry.name}</span>
-        <span className="text-slate-400 font-mono">({selectedCountry.currency})</span>
+        <span className="text-[#8A857B] font-mono">({selectedCountry.currency})</span>
       </div>
     </div>
   );

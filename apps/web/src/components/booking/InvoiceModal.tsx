@@ -53,7 +53,7 @@ export function InvoiceModal({ isOpen, onClose, booking }: InvoiceModalProps) {
               <span className="text-muted-foreground">Service Fee (5%)</span>
               <span>${platformFee.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between pt-2 border-t font-bold text-base text-gray-900">
+            <div className="flex justify-between pt-2 border-t font-bold text-base text-[#141416]">
               <span>Total Paid</span>
               <span className="text-primary">${total.toFixed(2)}</span>
             </div>

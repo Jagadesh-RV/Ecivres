@@ -124,11 +124,11 @@ function ProfileSetupForm() {
 
           {role === "PROVIDER" && (
             <div className="space-y-1.5">
-              <Label htmlFor="businessName" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="businessName" className="text-xs font-semibold text-[#3F3C36]">
                 Business / Brand Name
               </Label>
               <div className="relative">
-                <Building2 className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Building2 className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="businessName"
                   placeholder="e.g. Swift Packers & Movers"
@@ -141,7 +141,7 @@ function ProfileSetupForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="firstName" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="firstName" className="text-xs font-semibold text-[#3F3C36]">
                 First Name
               </Label>
               <Input
@@ -152,7 +152,7 @@ function ProfileSetupForm() {
               {errors.firstName && <p className="text-xs text-red-600">{errors.firstName.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="lastName" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="lastName" className="text-xs font-semibold text-[#3F3C36]">
                 Last Name
               </Label>
               <Input
@@ -165,11 +165,11 @@ function ProfileSetupForm() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="phone" className="text-xs font-semibold text-slate-700">
+            <Label htmlFor="phone" className="text-xs font-semibold text-[#3F3C36]">
               Phone Number
             </Label>
             <div className="relative">
-              <Phone className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Phone className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 id="phone"
                 placeholder="+91 98765 43210"
@@ -181,11 +181,11 @@ function ProfileSetupForm() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="address" className="text-xs font-semibold text-slate-700">
+            <Label htmlFor="address" className="text-xs font-semibold text-[#3F3C36]">
               City / Primary Address (Optional)
             </Label>
             <div className="relative">
-              <MapPin className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MapPin className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 id="address"
                 placeholder="Street, Area, City"
@@ -210,7 +210,7 @@ export default function ProfileSetupPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[calc(100vh-140px)] items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#141416]" />
         </div>
       }
     >

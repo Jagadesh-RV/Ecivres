@@ -48,9 +48,9 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-4">
       <div className="bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4">
-        <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-          <h3 className="text-base font-bold text-gray-900">Create New Promo Code</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-lg leading-none">
+        <div className="flex items-center justify-between border-b border-[#EFECE4] pb-3">
+          <h3 className="text-base font-bold text-[#141416]">Create New Promo Code</h3>
+          <button onClick={onClose} className="text-[#8A857B] hover:text-[#57534E] text-lg leading-none">
             ✕
           </button>
         </div>
@@ -63,24 +63,24 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-gray-700">Coupon Code</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Coupon Code</label>
             <input
               type="text"
               placeholder="e.g. SUMMER25"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 uppercase font-mono font-bold"
+              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 uppercase font-mono font-bold"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Discount Type</label>
+              <label className="text-xs font-semibold text-[#3F3C36]">Discount Type</label>
               <select
                 value={discountType}
                 onChange={(e) => setDiscountType(e.target.value as "PERCENTAGE" | "FIXED")}
-                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                className="w-full px-3 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-white"
               >
                 <option value="PERCENTAGE">Percentage (%)</option>
                 <option value="FIXED">Fixed Amount ($)</option>
@@ -88,28 +88,28 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Discount Value</label>
+              <label className="text-xs font-semibold text-[#3F3C36]">Discount Value</label>
               <input
                 type="number"
                 step="0.01"
                 placeholder={discountType === "PERCENTAGE" ? "20" : "15.00"}
                 value={discountValue}
                 onChange={(e) => setDiscountValue(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
                 required
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-gray-700">Minimum Order Amount ($ optional)</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Minimum Order Amount ($ optional)</label>
             <input
               type="number"
               step="0.01"
               placeholder="e.g. 50.00"
               value={minBookingAmount}
               onChange={(e) => setMinBookingAmount(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
             />
           </div>
 
@@ -117,7 +117,7 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg"
+              className="px-4 py-2 text-xs font-semibold text-[#57534E] hover:text-[#1C1D22] border border-[#DDD6C8] rounded-lg"
             >
               Cancel
             </button>

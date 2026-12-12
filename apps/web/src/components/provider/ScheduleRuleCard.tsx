@@ -24,7 +24,7 @@ export function ScheduleRuleCard({ dayRule, onChange }: ScheduleRuleCardProps) {
           type="checkbox"
           checked={dayRule.isOpen}
           onChange={(e) => onChange({ ...dayRule, isOpen: e.target.checked })}
-          className="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+          className="h-5 w-5 rounded border-[#DDD6C8] text-[#E14D2A] focus:ring-[#E14D2A]/25"
         />
         <span className="font-bold text-sm w-28 uppercase">{dayRule.day}</span>
       </div>

@@ -25,16 +25,16 @@ export const CustomerNotificationsList: React.FC<CustomerNotificationsListProps>
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+    <div className="bg-white rounded-xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+      <div className="p-4 border-b border-[#E5DFD3] flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <h3 className="text-base font-bold text-gray-900">Notification Center</h3>
+          <h3 className="text-base font-bold text-[#141416]">Notification Center</h3>
           {unreadCount > 0 && <Badge label={`${unreadCount} Unread`} variant="warning" size="sm" />}
         </div>
         {unreadCount > 0 && onMarkAllAsRead && (
           <button
             onClick={onMarkAllAsRead}
-            className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline"
+            className="text-xs font-semibold text-[#E14D2A] hover:text-[#141416] hover:underline"
           >
             Mark All as Read
           </button>
@@ -42,30 +42,30 @@ export const CustomerNotificationsList: React.FC<CustomerNotificationsListProps>
       </div>
 
       {notifications.length === 0 ? (
-        <div className="p-8 text-center text-gray-500 text-sm">
+        <div className="p-8 text-center text-[#66635B] text-sm">
           No notifications yet. You will be notified when your bookings change status.
         </div>
       ) : (
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-[#EFECE4]">
           {notifications.map((item) => (
             <div
               key={item.id}
               className={`p-4 flex items-start justify-between transition-colors ${
-                !item.isRead ? "bg-indigo-50/40" : "hover:bg-gray-50"
+                !item.isRead ? "bg-[#FFF1ED]" : "hover:bg-[#FAF8F4]"
               }`}
             >
               <div className="flex items-start space-x-3">
                 <div
                   className={`mt-0.5 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                    !item.isRead ? "bg-indigo-600 text-white" : "bg-gray-100 text-gray-400"
+                    !item.isRead ? "bg-[#141416] text-white" : "bg-[#EFECE4] text-[#8A857B]"
                   }`}
                 >
                   🔔
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">{item.title}</h4>
-                  <p className="text-xs text-gray-600 mt-0.5">{item.message}</p>
-                  <p className="text-[11px] text-gray-400 mt-1">
+                  <h4 className="text-sm font-bold text-[#141416]">{item.title}</h4>
+                  <p className="text-xs text-[#57534E] mt-0.5">{item.message}</p>
+                  <p className="text-[11px] text-[#8A857B] mt-1">
                     {new Date(item.createdAt).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
@@ -79,7 +79,7 @@ export const CustomerNotificationsList: React.FC<CustomerNotificationsListProps>
               {!item.isRead && onMarkAsRead && (
                 <button
                   onClick={() => onMarkAsRead(item.id)}
-                  className="text-xs font-semibold text-indigo-600 hover:underline"
+                  className="text-xs font-semibold text-[#E14D2A] hover:underline"
                 >
                   Mark Read
                 </button>

@@ -119,11 +119,11 @@ export default function CustomerServicesPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-pulse">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-              <div className="h-5 bg-slate-200 rounded-full w-1/2" />
-              <div className="h-6 bg-slate-200 rounded-lg w-3/4" />
-              <div className="h-12 bg-slate-100 rounded-xl w-full" />
-              <div className="h-9 bg-slate-200 rounded-xl w-full" />
+            <div key={i} className="bg-white rounded-2xl border border-[#E5DFD3] p-6 space-y-4">
+              <div className="h-5 bg-[#EAE4D7] rounded-full w-1/2" />
+              <div className="h-6 bg-[#EAE4D7] rounded-lg w-3/4" />
+              <div className="h-12 bg-[#EFECE4] rounded-xl w-full" />
+              <div className="h-9 bg-[#EAE4D7] rounded-xl w-full" />
             </div>
           ))}
         </div>

@@ -29,9 +29,9 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
   return (
     <div className="w-full space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between p-6 rounded-3xl bg-slate-900 border border-slate-800 text-white shadow-xl">
+      <div className="flex items-center justify-between p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white shadow-xl">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-indigo-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#E14D2A]">
             <PieChart className="w-4 h-4" />
             <span>Corporate Financial Reports</span>
           </div>
@@ -39,7 +39,7 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
         </div>
         <button
           onClick={onDownloadCsv}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-md"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-md"
         >
           <Download className="w-4 h-4" />
           <span>Export CSV Report</span>
@@ -47,14 +47,14 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
       </div>
 
       {/* Overview Card */}
-      <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
-        <div className="flex justify-between items-center text-slate-300 text-xs">
+      <div className="p-6 rounded-3xl bg-[#141416] border border-[#26282E] space-y-4">
+        <div className="flex justify-between items-center text-[#C5C1B8] text-xs">
           <span>Consolidated Monthly Budget Spend</span>
           <span className="font-bold text-white">${totalSpend.toLocaleString()} / ${totalLimit.toLocaleString()}</span>
         </div>
-        <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+        <div className="w-full h-3 rounded-full bg-[#1F2127] overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400"
+            className="h-full bg-gradient-to-r from-[#E14D2A] to-emerald-400"
             style={{ width: `${Math.min(100, (totalSpend / totalLimit) * 100)}%` }}
           />
         </div>
@@ -63,19 +63,19 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
       {/* Department Breakdown List */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {departments.map((d, idx) => (
-          <div key={idx} className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div key={idx} className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-3">
             <h3 className="text-sm font-bold text-white">{d.departmentName}</h3>
-            <div className="text-xl font-extrabold text-indigo-400">
+            <div className="text-xl font-extrabold text-[#E14D2A]">
               ${d.currentSpend.toLocaleString()}{' '}
-              <span className="text-xs text-slate-500 font-normal">/ ${d.monthlyLimit.toLocaleString()}</span>
+              <span className="text-xs text-[#66635B] font-normal">/ ${d.monthlyLimit.toLocaleString()}</span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-[#1F2127] overflow-hidden">
               <div
-                className={`h-full ${d.percentageUsed > 85 ? 'bg-amber-400' : 'bg-indigo-500'}`}
+                className={`h-full ${d.percentageUsed > 85 ? 'bg-amber-400' : 'bg-[#E14D2A]'}`}
                 style={{ width: `${d.percentageUsed}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-400 block">{d.percentageUsed}% of monthly limit utilized</span>
+            <span className="text-[10px] text-[#8A857B] block">{d.percentageUsed}% of monthly limit utilized</span>
           </div>
         ))}
       </div>

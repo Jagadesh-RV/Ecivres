@@ -29,8 +29,8 @@ export default function AdminAuditPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Platform Security & Operational Audit Log</h1>
-        <p className="text-xs text-gray-500 mt-1">
+        <h1 className="text-2xl font-bold text-[#141416]">Platform Security & Operational Audit Log</h1>
+        <p className="text-xs text-[#66635B] mt-1">
           Immutable audit trail for compliance, role actions, and verification events.
         </p>
       </div>
@@ -42,11 +42,11 @@ export default function AdminAuditPage() {
       )}
 
       {isLoading ? (
-        <div className="py-12 text-center text-xs text-gray-500">
+        <div className="py-12 text-center text-xs text-[#66635B]">
           Loading audit logs...
         </div>
       ) : logs.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-xs text-gray-500">
+        <div className="bg-white rounded-xl border border-[#E5DFD3] p-8 text-center text-xs text-[#66635B]">
           No operational audit logs recorded yet.
         </div>
       ) : (

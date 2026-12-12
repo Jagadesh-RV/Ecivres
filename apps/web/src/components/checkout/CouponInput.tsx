@@ -95,7 +95,7 @@ export const CouponInput: React.FC<CouponInputProps> = ({
           placeholder="Promo code (e.g. WELCOME10)"
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          className="flex-1 px-3.5 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 uppercase"
+          className="flex-1 px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 uppercase"
         />
         <Button type="submit" disabled={isValidating || !code.trim()} size="sm">
           {isValidating ? "Validating..." : "Apply"}
