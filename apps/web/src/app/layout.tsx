@@ -28,7 +28,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <Footer />
             <ApiHealthIndicator />
-            <Toaster />
+            <Toaster position="top-right" richColors closeButton />
           </AuthProvider>
         </QueryProvider>
       </body>

@@ -16,27 +16,27 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
 }) => {
   const variantStyles = {
-    primary: 'bg-indigo-100 text-indigo-700',
-    default: 'bg-indigo-100 text-indigo-700',
-    secondary: 'bg-gray-100 text-gray-700',
-    success: 'bg-green-100 text-green-700',
-    warning: 'bg-amber-100 text-amber-700',
-    danger: 'bg-red-100 text-red-700',
-    destructive: 'bg-red-100 text-red-700',
-    info: 'bg-sky-100 text-sky-700',
-    outline: 'border border-gray-200 text-gray-700',
+    primary: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80',
+    default: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80',
+    secondary: 'bg-slate-100 text-slate-700 border border-slate-200/80',
+    success: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80',
+    warning: 'bg-amber-50 text-amber-800 border border-amber-200/80',
+    danger: 'bg-red-50 text-red-700 border border-red-200/80',
+    destructive: 'bg-red-50 text-red-700 border border-red-200/80',
+    info: 'bg-sky-50 text-sky-700 border border-sky-200/80',
+    outline: 'border border-slate-200 text-slate-700 bg-white',
   };
 
   const sizeStyles = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-2.5 py-1 text-sm',
+    sm: 'px-2.5 py-0.5 text-[11px]',
+    md: 'px-2.5 py-0.5 text-xs',
   };
 
   const activeVariant = variantStyles[variant] || variantStyles.primary;
 
   return (
     <span
-      className={`inline-flex items-center font-medium rounded-full ${activeVariant} ${sizeStyles[size]} ${className}`}
+      className={`inline-flex items-center font-semibold rounded-full whitespace-nowrap ${activeVariant} ${sizeStyles[size]} ${className}`}
     >
       {children || label}
     </span>
