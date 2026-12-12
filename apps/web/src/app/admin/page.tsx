@@ -62,30 +62,30 @@ export default function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-24 rounded-2xl bg-slate-200/80" />
+        <div className="h-24 rounded-3xl bg-[#EAE4D7]" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-2xl bg-slate-200/70" />
+            <div key={i} className="h-28 rounded-2xl bg-[#EFEAE0]" />
           ))}
         </div>
-        <div className="h-64 rounded-2xl bg-slate-200/70" />
+        <div className="h-64 rounded-2xl bg-[#EFEAE0]" />
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-slate-950 text-white p-6 shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-3xl obsidian-panel text-[#FAF8F4] p-6 shadow-xl border border-[#26282E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
             Platform Governance & Telemetry
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-[#A19E95] mt-1">
             Monitor marketplace volume, verify pending partner applications, and tune real-time dispatch policies.
           </p>
         </div>
         <Link href="/admin/dispatch">
-          <Button size="sm" className="bg-rose-600 hover:bg-rose-500 text-white">
+          <Button size="sm" className="bg-rose-600 hover:bg-rose-500 text-white rounded-full">
             <Zap className="h-4 w-4" />
             Dispatch Monitor
             <ArrowRight className="h-4 w-4" />

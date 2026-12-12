@@ -22,22 +22,22 @@ export const CustomerHeader: React.FC<CustomerHeaderProps> = ({
     : user?.email || "Customer";
 
   return (
-    <header className="glass-panel border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between sticky top-0 z-40">
+    <header className="glass-panel border-b border-[#E5DFD3] px-4 sm:px-6 py-3 flex items-center justify-between sticky top-0 z-40">
       <div className="flex items-center gap-3">
         {onToggleMobileMenu && (
           <button
             onClick={onToggleMobileMenu}
-            className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            className="md:hidden p-2 rounded-xl text-[#141416] hover:bg-[#EFECE4] transition-colors"
             aria-label="Toggle Navigation Menu"
           >
             <Menu className="h-5 w-5" />
           </button>
         )}
         <div>
-          <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate max-w-[180px] sm:max-w-none">
+          <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-[#141416] truncate max-w-[180px] sm:max-w-none">
             {title}
           </h1>
-          <p className="text-[11px] text-slate-500 hidden sm:block font-medium">
+          <p className="text-[11px] text-[#66635B] hidden sm:block font-medium">
             Signed in as {fullName}
           </p>
         </div>
@@ -48,19 +48,19 @@ export const CustomerHeader: React.FC<CustomerHeaderProps> = ({
 
         <Link
           href="/customer/instant-booking"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-xs shadow-indigo-600/20 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-full text-white bg-[#E14D2A] hover:bg-[#C93F1E] transition-colors shadow-xs shadow-[#E14D2A]/25 whitespace-nowrap"
         >
-          <Zap className="h-3.5 w-3.5 text-amber-300" />
+          <Zap className="h-3.5 w-3.5" />
           Book Instantly
         </Link>
 
-        <div className="flex items-center gap-2.5 border-l pl-3 border-slate-200">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-bold text-xs uppercase shrink-0 shadow-xs">
+        <div className="flex items-center gap-2.5 border-l pl-3 border-[#E5DFD3]">
+          <div className="w-8 h-8 rounded-full bg-[#141416] text-[#FAF8F4] flex items-center justify-center font-bold text-xs uppercase shrink-0">
             {fullName.substring(0, 2)}
           </div>
           <button
             onClick={() => logout()}
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-red-600 transition-colors hidden sm:inline-flex cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#66635B] hover:text-red-600 transition-colors hidden sm:inline-flex cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
             Logout

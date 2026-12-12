@@ -22,10 +22,10 @@ export const CategoryFilterPills: React.FC<CategoryFilterPillsProps> = ({
     <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
       <button
         onClick={() => onSelectCategory("all")}
-        className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+        className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
           selectedCategoryId === "all"
-            ? "bg-indigo-600 text-white border-indigo-600 shadow-xs shadow-indigo-600/20"
-            : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
+            ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
+            : "bg-white text-[#66635B] border-[#E5DFD3] hover:border-[#141416]/30 hover:text-[#141416]"
         }`}
       >
         All Categories
@@ -36,10 +36,10 @@ export const CategoryFilterPills: React.FC<CategoryFilterPillsProps> = ({
           <button
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
               isSelected
-                ? "bg-indigo-600 text-white border-indigo-600 shadow-xs shadow-indigo-600/20"
-                : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
+                ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
+                : "bg-white text-[#66635B] border-[#E5DFD3] hover:border-[#141416]/30 hover:text-[#141416]"
             }`}
           >
             {cat.name}

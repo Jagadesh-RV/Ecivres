@@ -90,8 +90,8 @@ export default function CustomerServicesPage() {
         description="Explore verified professionals across all 17+ categories or switch to live instant dispatch."
         action={
           <Link href="/customer/instant-booking">
-            <Button size="sm">
-              <Zap className="h-3.5 w-3.5 text-amber-300" />
+            <Button variant="accent" size="sm" className="rounded-full">
+              <Zap className="h-3.5 w-3.5" />
               Book Instantly Instead
             </Button>
           </Link>
@@ -139,13 +139,13 @@ export default function CustomerServicesPage() {
           {services.map((item) => (
             <div
               key={item.id}
-              className="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:shadow-lg hover:border-indigo-200 transition-all duration-200 flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-[#E5DFD3] p-5 shadow-2xs hover:shadow-lg hover:border-[#141416] transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full truncate">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#141416] bg-[#FAF8F4] border border-[#E5DFD3] px-2.5 py-1 rounded-full truncate">
                     {item.provider?.isVerified && (
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-teal-600 shrink-0" />
                     )}
                     <span className="truncate">{item.provider?.businessName || "Verified Provider"}</span>
                   </span>
@@ -162,37 +162,37 @@ export default function CustomerServicesPage() {
                 </div>
 
                 {item.category?.name && (
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mt-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8A857B] mt-3">
                     {item.category.name}
                   </p>
                 )}
 
-                <h3 className="text-base font-extrabold text-slate-900 mt-1 group-hover:text-indigo-700 transition-colors">
+                <h3 className="text-base font-extrabold text-[#141416] mt-1 group-hover:text-[#E14D2A] transition-colors">
                   {item.name}
                 </h3>
-                <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#66635B] mt-1.5 line-clamp-2 leading-relaxed">
                   {item.description}
                 </p>
 
                 <div className="mt-3.5 flex items-center justify-between">
                   <RatingStars rating={4.8} />
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/70 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#C93F1E] bg-[#FFF1ED] border border-[#FAD4C8] px-2.5 py-0.5 rounded-full">
                     <Zap className="h-3 w-3" /> Instant Eligible
                   </span>
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="mt-5 pt-4 border-t border-[#EFECE4] flex items-center justify-between">
                 <div>
-                  <span className="text-xl font-extrabold text-slate-900 tabular-nums">
+                  <span className="text-xl font-extrabold text-[#141416] tabular-nums">
                     ${item.price.toFixed(2)}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-slate-400 ml-1.5">
+                  <span className="inline-flex items-center gap-1 text-xs text-[#8A857B] ml-1.5">
                     <Clock className="h-3 w-3" /> {item.duration}m
                   </span>
                 </div>
                 <Link href={`/customer/services/${item.id}`}>
-                  <Button size="sm">
+                  <Button size="sm" className="rounded-full">
                     Schedule <ArrowRight className="h-3.5 w-3.5" />
                   </Button>
                 </Link>

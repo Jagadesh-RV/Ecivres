@@ -30,14 +30,14 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
+      <div className="flex min-h-screen items-center justify-center bg-[#F6F3EC]">
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#E14D2A]"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-[#F6F3EC] flex flex-col">
       <CustomerHeader onToggleMobileMenu={() => setMobileOpen(!mobileOpen)} />
       <div className="flex flex-1 relative">
         <CustomerSidebar
