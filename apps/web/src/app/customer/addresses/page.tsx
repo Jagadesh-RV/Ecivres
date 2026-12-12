@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
 import { AddressCard } from "../../../components/customer/AddressCard";
 import { AddAddressModal } from "../../../components/customer/AddAddressModal";
 import { Button } from "../../../components/ui/button";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
+import { EmptyState } from "../../../components/ui/EmptyState";
 
 export default function CustomerAddressesPage() {
   const [addresses, setAddresses] = useState<any[]>([]);
@@ -30,54 +34,50 @@ export default function CustomerAddressesPage() {
   }, []);
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to remove this address?")) return;
     try {
       await client.delete(`/users/addresses/${id}`);
+      toast.success("Address removed.");
       fetchAddresses();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to delete address");
+      toast.error(err.response?.data?.message || "Failed to delete address");
     }
   };
 
+  if (isLoading) {
+    return <PageSkeleton rows={2} />;
+  }
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Saved Addresses</h1>
-          <p className="text-xs text-gray-500 mt-1">
-            Manage your service locations and delivery addresses.
-          </p>
-        </div>
-        <Button onClick={() => setIsModalOpen(true)} size="sm">
-          + Add New Address
-        </Button>
-      </div>
+      <PageHeader
+        badge="Locations & Pinpoints"
+        title="Saved Service Addresses"
+        description="Save home, office, or family addresses for one-tap instant booking dispatch."
+        action={
+          <Button onClick={() => setIsModalOpen(true)} size="sm">
+            <Plus className="h-3.5 w-3.5" />
+            Add New Address
+          </Button>
+        }
+      />
 
       {error && (
-        <div className="p-3 text-xs bg-red-50 text-red-800 rounded-lg border border-red-200">
+        <div className="p-3.5 text-xs font-medium bg-red-50 text-red-700 rounded-xl border border-red-200">
           {error}
         </div>
       )}
 
-      {isLoading ? (
-        <div className="py-12 text-center text-xs text-gray-500">
-          Loading saved addresses...
-        </div>
-      ) : addresses.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center space-y-3">
-          <p className="text-xs text-gray-500">No saved addresses found.</p>
-          <Button onClick={() => setIsModalOpen(true)} size="sm">
-            Add Your First Location
-          </Button>
-        </div>
+      {addresses.length === 0 ? (
+        <EmptyState
+          title="No saved addresses yet"
+          description="Save your primary service location so Book Instantly auto-fills coordinates and landmarks."
+          actionLabel="Add Your First Location"
+          onAction={() => setIsModalOpen(true)}
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {addresses.map((address) => (
-            <AddressCard
-              key={address.id}
-              address={address}
-              onDelete={handleDelete}
-            />
+            <AddressCard key={address.id} address={address} onDelete={handleDelete} />
           ))}
         </div>
       )}
@@ -85,7 +85,10 @@ export default function CustomerAddressesPage() {
       <AddAddressModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onSuccess={fetchAddresses}
+        onSuccess={() => {
+          toast.success("Address saved!");
+          fetchAddresses();
+        }}
       />
     </div>
   );

@@ -2,7 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { Tags, ArrowRight, Zap } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
+import { EmptyState } from "../../../components/ui/EmptyState";
+import { Button } from "../../../components/ui/button";
 
 export interface CategoryItem {
   id: string;
@@ -21,55 +26,62 @@ export default function CustomerCategoriesPage() {
     client
       .get("/categories")
       .then((res) => setCategories(res.data || []))
-      .catch((err) => console.error("Failed to load categories", err))
+      .catch(() => toast.error("Failed to load service categories."))
       .finally(() => setIsLoading(false));
   }, []);
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-900">Browse Service Categories</h2>
-        <p className="text-xs text-gray-500 mt-1">Explore verified professional service categories tailored to your needs.</p>
-      </div>
+      <PageHeader
+        badge="Service Verticals"
+        title="Browse Service Categories"
+        description="Every category supports both instant on-demand matching and scheduled appointments."
+        action={
+          <Link href="/customer/instant-booking">
+            <Button size="sm">
+              <Zap className="h-3.5 w-3.5 text-amber-300" />
+              Book Instantly
+            </Button>
+          </Link>
+        }
+      />
 
       {categories.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-          No categories available at the moment. Check back soon!
-        </div>
+        <EmptyState
+          title="No categories available yet"
+          description="Service categories will appear here as soon as providers or administrators publish them."
+        />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:shadow-lg hover:border-indigo-200 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4 font-bold">
-                  🏷️
+                <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                  <Tags className="h-5 w-5" />
                 </div>
-                <h3 className="text-base font-bold text-gray-900">{cat.name}</h3>
-                <p className="text-xs text-gray-500 mt-2 line-clamp-3">
-                  {cat.description || "Top rated professional services available in this category."}
+                <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                  {cat.name}
+                </h3>
+                <p className="text-xs text-slate-500 mt-1.5 line-clamp-3 leading-relaxed">
+                  {cat.description || "Top-rated verified professionals available in this category."}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-400">
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-400 tabular-nums">
                   {cat._count?.services || 0} Services Listed
                 </span>
-                <Link
-                  href={`/customer/services?categoryId=${cat.id}`}
-                  className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg transition-colors"
-                >
-                  Explore Services →
+                <Link href={`/customer/services?categoryId=${cat.id}`}>
+                  <Button size="xs">
+                    Explore <ArrowRight className="h-3 w-3" />
+                  </Button>
                 </Link>
               </div>
             </div>
