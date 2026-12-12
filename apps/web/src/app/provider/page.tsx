@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Zap, Plus, ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../lib/axios";
 import { ProviderStatsGrid, ProviderStats } from "../../components/provider/ProviderStatsGrid";
 import { ProviderBookingsTable, ProviderBookingItem } from "../../components/provider/ProviderBookingsTable";
@@ -41,9 +42,10 @@ export default function ProviderDashboardPage() {
   const handleUpdateStatus = async (id: string, status: string) => {
     try {
       await client.patch(`/bookings/${id}/status`, { status });
+      toast.success(`Booking status updated to ${status}`);
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to update booking status");
+      toast.error(err.response?.data?.message || "Failed to update booking status");
     }
   };
 

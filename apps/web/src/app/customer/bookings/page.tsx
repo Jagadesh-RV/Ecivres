@@ -1,10 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { Zap } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
 import { CustomerBookingsTable, BookingItem } from "../../../components/customer/CustomerBookingsTable";
 import { RescheduleBookingModal } from "../../../components/bookings/RescheduleBookingModal";
 import { CancelBookingModal } from "../../../components/bookings/CancelBookingModal";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
+import { Button } from "../../../components/ui/button";
 
 export default function CustomerBookingsPage() {
   const [bookings, setBookings] = useState<BookingItem[]>([]);
@@ -19,7 +24,7 @@ export default function CustomerBookingsPage() {
       const res = await client.get("/bookings");
       setBookings(res.data || []);
     } catch (err) {
-      console.error("Failed to load bookings", err);
+      toast.error("Failed to load bookings.");
     } finally {
       setIsLoading(false);
     }
@@ -30,19 +35,24 @@ export default function CustomerBookingsPage() {
   }, []);
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-900">My Bookings Management</h2>
-        <p className="text-xs text-gray-500 mt-1">View, track, and manage all your scheduled service reservations.</p>
-      </div>
+      <PageHeader
+        badge="Reservations & History"
+        title="My Bookings Management"
+        description="Track live appointments, reschedule timeslots, or review completed service receipts."
+        action={
+          <Link href="/customer/instant-booking">
+            <Button size="sm">
+              <Zap className="h-3.5 w-3.5 text-amber-300" />
+              New Instant Booking
+            </Button>
+          </Link>
+        }
+      />
 
       <CustomerBookingsTable
         bookings={bookings}
@@ -57,7 +67,10 @@ export default function CustomerBookingsPage() {
           currentDate={reschedulingBooking.scheduledAt}
           isOpen={!!reschedulingBooking}
           onClose={() => setReschedulingBooking(null)}
-          onSuccess={fetchBookings}
+          onSuccess={() => {
+            toast.success("Booking rescheduled successfully.");
+            fetchBookings();
+          }}
         />
       )}
 
@@ -67,7 +80,10 @@ export default function CustomerBookingsPage() {
           serviceName={cancellingBooking.service?.name || "Service"}
           isOpen={!!cancellingBooking}
           onClose={() => setCancellingBooking(null)}
-          onSuccess={fetchBookings}
+          onSuccess={() => {
+            toast.success("Booking cancelled.");
+            fetchBookings();
+          }}
         />
       )}
     </div>

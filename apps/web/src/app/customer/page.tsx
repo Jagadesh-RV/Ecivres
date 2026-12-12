@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, ArrowRight, Zap } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../lib/axios";
 import { CustomerStatsGrid, CustomerStats } from "../../components/customer/CustomerStatsGrid";
 import { UpcomingAppointments } from "../../components/customer/UpcomingAppointments";
@@ -40,15 +41,17 @@ export default function CustomerDashboardPage() {
     fetchData();
   }, []);
 
-  const handleCancelBooking = async (bookingId: string) => {
-    if (!confirm("Are you sure you want to cancel this booking?")) return;
+  const handleCancelBooking = async (bookingItemOrId: any) => {
+    const id = typeof bookingItemOrId === "string" ? bookingItemOrId : bookingItemOrId?.id;
+    if (!id) return;
     try {
-      await client.post(`/bookings/${bookingId}/cancel`, {
+      await client.post(`/bookings/${id}/cancel`, {
         reason: "Customer cancelled from dashboard",
       });
+      toast.success("Booking cancelled.");
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to cancel booking");
+      toast.error(err.response?.data?.message || "Failed to cancel booking");
     }
   };
 
