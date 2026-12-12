@@ -47,17 +47,17 @@ export const NotificationPreferencesCard = () => {
   };
 
   if (isLoading) {
-    return <div className="text-xs text-gray-500 py-4">Loading preferences...</div>;
+    return <div className="text-xs text-[#66635B] py-4">Loading preferences...</div>;
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm space-y-4">
-      <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
+    <div className="bg-white rounded-xl border border-[#E5DFD3] p-6 shadow-sm space-y-4">
+      <h3 className="text-sm font-bold text-[#141416] border-b border-[#EFECE4] pb-3">
         Notification Delivery Channels
       </h3>
 
       {message && (
-        <div className="p-3 text-xs bg-indigo-50 text-indigo-800 rounded-lg border border-indigo-200">
+        <div className="p-3 text-xs bg-[#FFF1ED] text-[#141416] rounded-lg border border-[#FAD4C8]">
           {message}
         </div>
       )}
@@ -65,58 +65,58 @@ export const NotificationPreferencesCard = () => {
       <div className="space-y-3">
         <label className="flex items-center justify-between cursor-pointer">
           <div>
-            <p className="text-xs font-semibold text-gray-800">Email Notifications</p>
-            <p className="text-[11px] text-gray-500">Booking status changes & payment receipts</p>
+            <p className="text-xs font-semibold text-[#1C1D22]">Email Notifications</p>
+            <p className="text-[11px] text-[#66635B]">Booking status changes & payment receipts</p>
           </div>
           <input
             type="checkbox"
             checked={prefs.emailAlerts}
             onChange={() => handleToggle("emailAlerts")}
-            className="h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded text-[#E14D2A] focus:ring-[#E14D2A]/25"
           />
         </label>
 
         <label className="flex items-center justify-between cursor-pointer">
           <div>
-            <p className="text-xs font-semibold text-gray-800">In-App & Push Notifications</p>
-            <p className="text-[11px] text-gray-500">Real-time chat messages and booking reminders</p>
+            <p className="text-xs font-semibold text-[#1C1D22]">In-App & Push Notifications</p>
+            <p className="text-[11px] text-[#66635B]">Real-time chat messages and booking reminders</p>
           </div>
           <input
             type="checkbox"
             checked={prefs.pushAlerts}
             onChange={() => handleToggle("pushAlerts")}
-            className="h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded text-[#E14D2A] focus:ring-[#E14D2A]/25"
           />
         </label>
 
         <label className="flex items-center justify-between cursor-pointer">
           <div>
-            <p className="text-xs font-semibold text-gray-800">SMS Text Alerts</p>
-            <p className="text-[11px] text-gray-500">Urgent appointment updates sent to phone</p>
+            <p className="text-xs font-semibold text-[#1C1D22]">SMS Text Alerts</p>
+            <p className="text-[11px] text-[#66635B]">Urgent appointment updates sent to phone</p>
           </div>
           <input
             type="checkbox"
             checked={prefs.smsAlerts}
             onChange={() => handleToggle("smsAlerts")}
-            className="h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded text-[#E14D2A] focus:ring-[#E14D2A]/25"
           />
         </label>
 
         <label className="flex items-center justify-between cursor-pointer">
           <div>
-            <p className="text-xs font-semibold text-gray-800">Promotions & Marketing</p>
-            <p className="text-[11px] text-gray-500">Discount codes, special offers, and platform updates</p>
+            <p className="text-xs font-semibold text-[#1C1D22]">Promotions & Marketing</p>
+            <p className="text-[11px] text-[#66635B]">Discount codes, special offers, and platform updates</p>
           </div>
           <input
             type="checkbox"
             checked={prefs.marketingEmails}
             onChange={() => handleToggle("marketingEmails")}
-            className="h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded text-[#E14D2A] focus:ring-[#E14D2A]/25"
           />
         </label>
       </div>
 
-      <div className="pt-3 border-t border-gray-100 flex justify-end">
+      <div className="pt-3 border-t border-[#EFECE4] flex justify-end">
         <Button onClick={handleSave} disabled={isSaving} size="sm">
           {isSaving ? "Saving..." : "Save Preferences"}
         </Button>
