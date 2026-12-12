@@ -40,9 +40,10 @@ export const LoginScreen = () => {
 
   return (
     <ScreenContainer>
-      <View style={styles.header}>
+      <View style={styles.brandBanner}>
+        <Text style={styles.brandBadge}>ECIVRES MARKETPLACE</Text>
         <Text style={styles.title}>Welcome Back</Text>
-        <Text style={styles.subtitle}>Log in to continue</Text>
+        <Text style={styles.subtitle}>Sign in to book instant pros or manage your jobs</Text>
       </View>
 
       <View style={styles.form}>
@@ -105,20 +106,32 @@ export const LoginScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  header: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.xxl,
+  brandBanner: {
+    marginTop: spacing.md,
+    marginBottom: spacing.xl,
+    backgroundColor: '#0F172A',
+    borderRadius: 20,
+    padding: 20,
+  },
+  brandBadge: {
+    color: '#A5B4FC',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.1,
+    marginBottom: 8,
   },
   title: {
     fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.xxxl,
-    color: colors.primary,
+    fontSize: 26,
+    fontWeight: '800',
+    color: '#FFFFFF',
     marginBottom: spacing.xs,
   },
   subtitle: {
     fontFamily: typography.fontFamily.medium,
-    fontSize: typography.fontSize.md,
-    color: colors.textMuted,
+    fontSize: typography.fontSize.sm,
+    color: '#CBD5E1',
+    lineHeight: 20,
   },
   form: {
     flex: 1,
