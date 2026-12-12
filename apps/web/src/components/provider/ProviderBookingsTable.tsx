@@ -110,7 +110,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE4]">
               {filtered.map((b) => {
                 const customerName = b.customer?.customerProfile?.firstName
                   ? `${b.customer.customerProfile.firstName} ${b.customer.customerProfile.lastName || ""}`.trim()
@@ -118,9 +118,9 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                 const customerEmail = b.customer?.email || b.customer?.user?.email;
 
                 return (
-                  <tr key={b.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={b.id} className="hover:bg-[#FAF8F4] transition-colors">
                     <td className="px-5 py-4">
-                      <p className="font-bold text-slate-900">{b.service?.name || "Service Listing"}</p>
+                      <p className="font-bold text-[#141416]">{b.service?.name || "Service Listing"}</p>
                       {b.bookingType === "INSTANT" && (
                         <span className="text-[10px] font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                           ⚡ Instant
@@ -129,23 +129,23 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                        <div className="h-8 w-8 rounded-full bg-[#FFF1ED] text-[#C93F1E] border border-[#FAD4C8] flex items-center justify-center font-bold text-xs uppercase shrink-0">
                           {(customerName || customerEmail || "CU").substring(0, 2)}
                         </div>
                         <div className="min-w-0">
                           {customerName && (
-                            <p className="font-semibold text-slate-900 text-xs truncate">{customerName}</p>
+                            <p className="font-semibold text-[#141416] text-xs truncate">{customerName}</p>
                           )}
-                          <p className="text-xs text-slate-500 inline-flex items-center gap-1 truncate">
+                          <p className="text-xs text-[#66635B] inline-flex items-center gap-1 truncate">
                             <Mail className="h-3 w-3 shrink-0" />
                             {customerEmail || "Customer"}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-4 text-xs text-slate-600">
+                    <td className="px-5 py-4 text-xs text-[#57534E]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                        <Calendar className="h-3.5 w-3.5 text-[#8A857B]" />
                         {new Date(b.scheduledAt).toLocaleDateString("en-US", {
                           month: "short",
                           day: "numeric",
@@ -155,7 +155,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                         })}
                       </span>
                     </td>
-                    <td className="px-5 py-4 font-extrabold text-slate-900 tabular-nums">
+                    <td className="px-5 py-4 font-extrabold text-[#141416] tabular-nums">
                       ${b.service?.price?.toFixed(2) || "0.00"}
                     </td>
                     <td className="px-5 py-4">
@@ -190,7 +190,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                         {b.status === "CONFIRMED" && onUpdateStatus && (
                           <button
                             onClick={() => onUpdateStatus(b.id, "COMPLETED")}
-                            className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer shadow-2xs"
+                            className="px-3 py-1.5 text-xs font-semibold text-white bg-[#141416] rounded-lg hover:bg-[#C93F1E] transition-colors cursor-pointer shadow-2xs"
                           >
                             Mark Completed
                           </button>

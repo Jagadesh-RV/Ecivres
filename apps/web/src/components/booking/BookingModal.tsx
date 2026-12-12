@@ -81,7 +81,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-700">Appointment Date</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Appointment Date</label>
             <input
               type="date"
               min={new Date().toISOString().split("T")[0]}
@@ -93,7 +93,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-700">Select Time Window</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Select Time Window</label>
             <select
               value={timeSlot}
               onChange={(e) => setTimeSlot(e.target.value)}
@@ -109,7 +109,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-700">Special Notes / Instructions (Optional)</label>
+            <label className="text-xs font-semibold text-[#3F3C36]">Special Notes / Instructions (Optional)</label>
             <textarea
               rows={2}
               placeholder="e.g. Gate code, pet instructions, specific requests..."

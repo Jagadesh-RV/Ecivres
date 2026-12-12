@@ -43,8 +43,8 @@ export default function AdminCouponsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Promotions & Coupons</h1>
-          <p className="text-xs text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-[#141416]">Promotions & Coupons</h1>
+          <p className="text-xs text-[#66635B] mt-1">
             Manage promotional codes, percentage discounts, and redemptions.
           </p>
         </div>
@@ -60,12 +60,12 @@ export default function AdminCouponsPage() {
       )}
 
       {isLoading ? (
-        <div className="py-12 text-center text-xs text-gray-500">
+        <div className="py-12 text-center text-xs text-[#66635B]">
           Loading promo codes...
         </div>
       ) : coupons.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center space-y-3">
-          <p className="text-xs text-gray-500">No promo codes found.</p>
+        <div className="bg-white rounded-xl border border-[#E5DFD3] p-8 text-center space-y-3">
+          <p className="text-xs text-[#66635B]">No promo codes found.</p>
           <Button onClick={() => setIsModalOpen(true)} size="sm">
             Create Your First Coupon
           </Button>

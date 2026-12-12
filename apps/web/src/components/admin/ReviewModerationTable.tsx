@@ -22,10 +22,10 @@ export const ReviewModerationTable: React.FC<ReviewModerationTableProps> = ({
   onModerate,
 }) => {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+    <div className="bg-white rounded-xl border border-[#E5DFD3] overflow-hidden shadow-sm">
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs text-gray-600 min-w-[640px]">
-          <thead className="bg-gray-50 border-b border-gray-200 uppercase tracking-wider text-[11px] font-bold text-gray-500">
+        <table className="w-full text-left text-xs text-[#57534E] min-w-[640px]">
+          <thead className="bg-[#FAF8F4] border-b border-[#E5DFD3] uppercase tracking-wider text-[11px] font-bold text-[#66635B]">
             <tr>
               <th className="px-4 py-3">Service</th>
               <th className="px-4 py-3">Customer</th>
@@ -35,17 +35,17 @@ export const ReviewModerationTable: React.FC<ReviewModerationTableProps> = ({
               <th className="px-4 py-3 text-right">Moderation Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-[#EFECE4]">
             {reviews.map((rev) => (
-              <tr key={rev.id} className="hover:bg-gray-50/50 transition-colors">
-                <td className="px-4 py-3.5 font-bold text-gray-900">
+              <tr key={rev.id} className="hover:bg-[#FAF8F4]/50 transition-colors">
+                <td className="px-4 py-3.5 font-bold text-[#141416]">
                   {rev.booking?.service?.name || "Service"}
                 </td>
-                <td className="px-4 py-3.5 text-gray-600">{rev.author?.email || "Customer"}</td>
+                <td className="px-4 py-3.5 text-[#57534E]">{rev.author?.email || "Customer"}</td>
                 <td className="px-4 py-3.5 font-semibold text-amber-600">
                   {"⭐".repeat(rev.rating)} ({rev.rating})
                 </td>
-                <td className="px-4 py-3.5 text-gray-700 max-w-xs truncate">
+                <td className="px-4 py-3.5 text-[#3F3C36] max-w-xs truncate">
                   {rev.comment || "No written comment"}
                 </td>
                 <td className="px-4 py-3.5">

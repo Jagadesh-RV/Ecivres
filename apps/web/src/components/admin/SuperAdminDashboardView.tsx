@@ -48,45 +48,45 @@ export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = (
     <div className="w-full space-y-6">
       {/* Metrics Row */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-1">
+          <div className="flex items-center justify-between text-xs text-[#8A857B]">
             <span>Live Concurrent Users</span>
             <Activity className="w-4 h-4 text-emerald-400 animate-pulse" />
           </div>
           <div className="text-3xl font-extrabold text-white">{metrics.liveUsersCount}</div>
-          <div className="text-[11px] text-slate-500">{metrics.activeBookingsCount} active bookings right now</div>
+          <div className="text-[11px] text-[#66635B]">{metrics.activeBookingsCount} active bookings right now</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-1">
+          <div className="flex items-center justify-between text-xs text-[#8A857B]">
             <span>Gross Merchandise Value</span>
-            <DollarSign className="w-4 h-4 text-indigo-400" />
+            <DollarSign className="w-4 h-4 text-[#E14D2A]" />
           </div>
           <div className="text-3xl font-extrabold text-white">${metrics.grossMerchandiseValue.toLocaleString()}</div>
           <div className="text-[11px] text-emerald-400 font-semibold">Net Platform Comm: ${metrics.platformNetRevenue.toLocaleString()}</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-1">
+          <div className="flex items-center justify-between text-xs text-[#8A857B]">
             <span>Fraud Alerts</span>
             <ShieldAlert className="w-4 h-4 text-amber-400" />
           </div>
           <div className="text-3xl font-extrabold text-amber-400">{metrics.fraudAlertsCount}</div>
-          <div className="text-[11px] text-slate-400">Risk flags require manual review</div>
+          <div className="text-[11px] text-[#8A857B]">Risk flags require manual review</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-1">
+          <div className="flex items-center justify-between text-xs text-[#8A857B]">
             <span>System Health</span>
             <CheckCircle className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-3xl font-extrabold text-emerald-400">99.98%</div>
-          <div className="text-[11px] text-slate-500">Kubernetes 8 node cluster operational</div>
+          <div className="text-[11px] text-[#66635B]">Kubernetes 8 node cluster operational</div>
         </div>
       </div>
 
       {/* AI Anomaly & Risk Alerts Banner */}
-      <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-3">
+      <div className="p-6 rounded-3xl bg-[#141416] border border-[#26282E] space-y-3">
         <h3 className="text-base font-bold text-white flex items-center gap-2">
           <AlertTriangle className="w-5 h-5 text-amber-400" />
           <span>AI Anomaly Detection Center</span>

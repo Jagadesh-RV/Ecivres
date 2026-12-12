@@ -69,8 +69,8 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-      <h3 className="text-sm font-bold text-gray-900 mb-6 uppercase tracking-wider">
+    <div className="bg-white border border-[#E5DFD3] rounded-xl p-6 shadow-sm">
+      <h3 className="text-sm font-bold text-[#141416] mb-6 uppercase tracking-wider">
         Booking Lifecycle Timeline
       </h3>
 
@@ -84,7 +84,7 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
               {!isLast && (
                 <div
                   className={`hidden md:block absolute top-5 left-[50%] right-[-50%] h-0.5 z-0 transition-colors ${
-                    state === "completed" ? "bg-emerald-500" : "bg-gray-200"
+                    state === "completed" ? "bg-emerald-500" : "bg-[#EAE4D7]"
                   }`}
                 />
               )}
@@ -94,8 +94,8 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
                   state === "completed"
                     ? "bg-emerald-600 text-white shadow-emerald-200"
                     : state === "current"
-                    ? "bg-indigo-600 text-white ring-4 ring-indigo-100 animate-pulse"
-                    : "bg-gray-100 text-gray-400 border border-gray-200"
+                    ? "bg-[#141416] text-white ring-4 ring-[#FAD4C8] animate-pulse"
+                    : "bg-[#EFECE4] text-[#8A857B] border border-[#E5DFD3]"
                 }`}
               >
                 {state === "completed" ? "✓" : idx + 1}
@@ -105,15 +105,15 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
                 <p
                   className={`text-xs font-bold ${
                     state === "current"
-                      ? "text-indigo-600"
+                      ? "text-[#E14D2A]"
                       : state === "completed"
                       ? "text-emerald-700"
-                      : "text-gray-500"
+                      : "text-[#66635B]"
                   }`}
                 >
                   {step.title}
                 </p>
-                <p className="text-[11px] text-gray-400 mt-0.5 max-w-[140px] leading-tight">
+                <p className="text-[11px] text-[#8A857B] mt-0.5 max-w-[140px] leading-tight">
                   {step.description}
                 </p>
               </div>

@@ -12,22 +12,22 @@ export const IncidentCommandCenterWidget: React.FC<IncidentCommandCenterWidgetPr
   activeCommander,
 }) => {
   return (
-    <div className="p-6 bg-slate-900 text-white rounded-xl shadow-lg space-y-4">
+    <div className="p-6 bg-[#141416] text-white rounded-xl shadow-lg space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-lg font-bold text-slate-100">Incident Command Center</h3>
+        <h3 className="text-lg font-bold text-[#FAF8F4]">Incident Command Center</h3>
         <span className="px-2.5 py-1 text-xs font-semibold bg-red-950 text-red-400 border border-red-800 rounded-full">SEV RESPONSE READY</span>
       </div>
       <div className="grid grid-cols-3 gap-4 text-center">
-        <div className="p-3 bg-slate-800 rounded-lg">
-          <p className="text-xs text-slate-400">SEV-1 Active</p>
+        <div className="p-3 bg-[#1F2127] rounded-lg">
+          <p className="text-xs text-[#8A857B]">SEV-1 Active</p>
           <p className="text-xl font-bold text-red-400">{sev1Count}</p>
         </div>
-        <div className="p-3 bg-slate-800 rounded-lg">
-          <p className="text-xs text-slate-400">SEV-2 Active</p>
+        <div className="p-3 bg-[#1F2127] rounded-lg">
+          <p className="text-xs text-[#8A857B]">SEV-2 Active</p>
           <p className="text-xl font-bold text-amber-400">{sev2Count}</p>
         </div>
-        <div className="p-3 bg-slate-800 rounded-lg">
-          <p className="text-xs text-slate-400">Commander</p>
+        <div className="p-3 bg-[#1F2127] rounded-lg">
+          <p className="text-xs text-[#8A857B]">Commander</p>
           <p className="text-sm font-semibold text-sky-400 truncate">{activeCommander}</p>
         </div>
       </div>

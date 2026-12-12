@@ -57,8 +57,8 @@ export default function AdminDisputesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-gray-900">Disputes & Support Ticket Moderation</h2>
-        <p className="text-xs text-gray-500 mt-1">Review user disputes, manage ticket status, and resolve financial or booking conflicts.</p>
+        <h2 className="text-xl font-bold tracking-tight text-[#141416]">Disputes & Support Ticket Moderation</h2>
+        <p className="text-xs text-[#66635B] mt-1">Review user disputes, manage ticket status, and resolve financial or booking conflicts.</p>
       </div>
 
       {tickets.length === 0 ? (
@@ -81,7 +81,7 @@ export default function AdminDisputesPage() {
                   className={`p-4 rounded-xl border cursor-pointer transition-all ${
                     selectedTicket?.id === t.id
                       ? "border-red-600 bg-red-50/50 shadow-xs"
-                      : "bg-card hover:border-gray-300"
+                      : "bg-card hover:border-[#DDD6C8]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">

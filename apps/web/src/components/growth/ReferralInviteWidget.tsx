@@ -26,7 +26,7 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
   };
 
   return (
-    <div className="w-full p-6 rounded-3xl bg-slate-900 border border-slate-800 text-white space-y-5 shadow-2xl">
+    <div className="w-full p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white space-y-5 shadow-2xl">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Gift className="w-5 h-5 text-amber-400" />
@@ -37,27 +37,27 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
         </span>
       </div>
 
-      <p className="text-xs text-slate-300">
+      <p className="text-xs text-[#C5C1B8]">
         Share your unique referral code with friends. They get $25 off their first service, and you get $25 wallet credit when they complete a booking!
       </p>
 
       {/* Code Display & Action */}
-      <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+      <div className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] flex items-center justify-between">
         <div>
-          <div className="text-[10px] text-slate-500 uppercase font-bold">Your Referral Code</div>
-          <div className="text-xl font-extrabold text-indigo-400 tracking-wider">{referralCode}</div>
+          <div className="text-[10px] text-[#66635B] uppercase font-bold">Your Referral Code</div>
+          <div className="text-xl font-extrabold text-[#E14D2A] tracking-wider">{referralCode}</div>
         </div>
 
         <div className="flex gap-2">
           <button
             onClick={() => setShowQr(!showQr)}
-            className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300"
+            className="p-2.5 rounded-xl bg-[#1F2127] hover:bg-[#2C2E35] text-[#C5C1B8]"
           >
             <QrCode className="w-4 h-4" />
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-md"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-md"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copied Link' : 'Copy Share Link'}</span>
@@ -67,9 +67,9 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
 
       {/* QR Code Modal/Expandable */}
       {showQr && (
-        <div className="p-4 rounded-2xl bg-white text-slate-900 flex flex-col items-center space-y-2 shadow-xl animate-fade-in">
+        <div className="p-4 rounded-2xl bg-white text-[#141416] flex flex-col items-center space-y-2 shadow-xl animate-fade-in">
           <img src={qrCodeUrl} alt="Referral QR Code" className="w-40 h-40" />
-          <span className="text-xs font-bold text-slate-700">Scan to claim $25 credit</span>
+          <span className="text-xs font-bold text-[#3F3C36]">Scan to claim $25 credit</span>
         </div>
       )}
 
@@ -84,14 +84,14 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
         </button>
         <button
           onClick={() => onSendInvite?.('SMS')}
-          className="p-3 rounded-2xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-2"
+          className="p-3 rounded-2xl bg-[#E14D2A]/15 hover:bg-[#E14D2A]/30 text-[#FF8A6B] border border-[#E14D2A]/30 text-xs font-bold flex items-center justify-center gap-2"
         >
           <Share2 className="w-4 h-4" />
           <span>SMS Invite</span>
         </button>
         <button
           onClick={() => onSendInvite?.('EMAIL')}
-          className="p-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-2"
+          className="p-3 rounded-2xl bg-[#1F2127] hover:bg-[#2C2E35] text-[#E5DFD3] border border-[#2C2E35] text-xs font-bold flex items-center justify-center gap-2"
         >
           <Mail className="w-4 h-4" />
           <span>Email</span>

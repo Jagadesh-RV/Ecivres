@@ -48,7 +48,7 @@ export default function CustomerNotificationsPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#141416]"></div>
       </div>
     );
   }
@@ -56,8 +56,8 @@ export default function CustomerNotificationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-gray-900">Notification Center</h2>
-        <p className="text-xs text-gray-500 mt-1">Stay updated with status changes, booking updates, and announcements.</p>
+        <h2 className="text-xl font-bold text-[#141416]">Notification Center</h2>
+        <p className="text-xs text-[#66635B] mt-1">Stay updated with status changes, booking updates, and announcements.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

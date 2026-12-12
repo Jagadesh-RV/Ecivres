@@ -83,7 +83,7 @@ export default function CreateServicePage() {
         description="Every listing supports both scheduled bookings and instant on-demand dispatch by default."
       />
 
-      <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div className="rounded-3xl bg-white border border-[#E5DFD3] shadow-xs p-6 sm:p-8">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {error && (
             <div className="p-3.5 text-xs sm:text-sm font-medium text-red-700 bg-red-50 rounded-xl border border-red-200">
@@ -92,7 +92,7 @@ export default function CreateServicePage() {
           )}
 
           <div className="space-y-1.5">
-            <Label htmlFor="name" className="text-xs font-semibold text-slate-700">
+            <Label htmlFor="name" className="text-xs font-semibold text-[#57534E]">
               Service Title
             </Label>
             <Input
@@ -105,13 +105,13 @@ export default function CreateServicePage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="description" className="text-xs font-semibold text-slate-700">
+            <Label htmlFor="description" className="text-xs font-semibold text-[#57534E]">
               Detailed Description
             </Label>
             <textarea
               id="description"
               {...register("description")}
-              className={`flex min-h-[120px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-2xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 ${errors.description ? "border-red-500" : ""}`}
+              className={`flex min-h-[120px] w-full rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 px-3.5 py-2.5 text-sm text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/15 focus:border-[#141416] ${errors.description ? "border-red-500" : ""}`}
               placeholder="Explain tools, materials included, warranty, and service scope..."
             />
             {errors.description && <p className="text-xs text-red-600">{errors.description.message}</p>}
@@ -119,11 +119,11 @@ export default function CreateServicePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="price" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="price" className="text-xs font-semibold text-[#57534E]">
                 Base Price ($)
               </Label>
               <div className="relative">
-                <DollarSign className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <DollarSign className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <Input
                   id="price"
                   type="number"
@@ -135,11 +135,11 @@ export default function CreateServicePage() {
               {errors.price && <p className="text-xs text-red-600">{errors.price.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="duration" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="duration" className="text-xs font-semibold text-[#57534E]">
                 Estimated Duration (mins)
               </Label>
               <div className="relative">
-                <Clock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Clock className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <Input
                   id="duration"
                   type="number"
@@ -154,15 +154,15 @@ export default function CreateServicePage() {
 
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="categoryId" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="categoryId" className="text-xs font-semibold text-[#57534E]">
                 Service Category
               </Label>
               <div className="relative">
-                <Tag className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Tag className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   id="categoryId"
                   {...register("categoryId")}
-                  className={`flex h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 ${errors.categoryId ? "border-red-500" : ""}`}
+                  className={`flex h-11 w-full rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 pl-10 pr-3.5 text-sm font-medium text-[#141416] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/15 focus:border-[#141416] ${errors.categoryId ? "border-red-500" : ""}`}
                 >
                   <option value="">Select a category...</option>
                   {categories?.map((cat: any) => (
@@ -179,9 +179,9 @@ export default function CreateServicePage() {
             </div>
 
             {selectedCategoryId === OTHER_CATEGORY_VALUE && (
-              <div className="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 space-y-2">
-                <Label htmlFor="customCategoryName" className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
+              <div className="rounded-2xl bg-[#FFF1ED] border border-[#FAD4C8] p-4 space-y-2">
+                <Label htmlFor="customCategoryName" className="text-xs font-bold text-[#141416] flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-[#E14D2A]" />
                   New Global Category Name
                 </Label>
                 <Input
@@ -190,7 +190,7 @@ export default function CreateServicePage() {
                   className={`h-11 bg-white rounded-xl ${errors.customCategoryName ? "border-red-500" : ""}`}
                   placeholder="e.g., Solar Panel Maintenance"
                 />
-                <p className="text-[11px] text-indigo-700">
+                <p className="text-[11px] text-[#8F2C14]">
                   Creating this category adds it automatically for all customers, instant dispatch, and other service providers.
                 </p>
                 {errors.customCategoryName && (
@@ -200,7 +200,7 @@ export default function CreateServicePage() {
             )}
           </div>
 
-          <Button type="submit" size="lg" className="w-full h-11 text-sm" disabled={isSubmitting}>
+          <Button type="submit" variant="accent" size="lg" className="w-full h-11 text-sm" disabled={isSubmitting}>
             {isSubmitting ? "Publishing Service..." : "Publish Service Listing"}
           </Button>
         </form>

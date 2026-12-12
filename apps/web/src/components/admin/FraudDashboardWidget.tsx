@@ -12,22 +12,22 @@ export const FraudDashboardWidget: React.FC<FraudDashboardWidgetProps> = ({
   anomalyRatePercent,
 }) => {
   return (
-    <div className="p-6 bg-slate-900 text-white rounded-xl shadow-lg space-y-4">
+    <div className="p-6 bg-[#141416] text-white rounded-xl shadow-lg space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-lg font-bold text-slate-100">Fraud Intelligence Radar</h3>
+        <h3 className="text-lg font-bold text-[#FAF8F4]">Fraud Intelligence Radar</h3>
         <span className="px-2.5 py-1 text-xs font-semibold bg-red-950 text-red-400 border border-red-800 rounded-full">ACTIVE MONITORING</span>
       </div>
       <div className="grid grid-cols-3 gap-4 text-center">
-        <div className="p-3 bg-slate-800 rounded-lg">
-          <p className="text-xs text-slate-400">Total Flagged</p>
+        <div className="p-3 bg-[#1F2127] rounded-lg">
+          <p className="text-xs text-[#8A857B]">Total Flagged</p>
           <p className="text-xl font-bold text-red-400">{totalIncidentsCount}</p>
         </div>
-        <div className="p-3 bg-slate-800 rounded-lg">
-          <p className="text-xs text-slate-400">High Risk Accounts</p>
+        <div className="p-3 bg-[#1F2127] rounded-lg">
+          <p className="text-xs text-[#8A857B]">High Risk Accounts</p>
           <p className="text-xl font-bold text-amber-400">{highRiskUsersCount}</p>
         </div>
-        <div className="p-3 bg-slate-800 rounded-lg">
-          <p className="text-xs text-slate-400">Payment Anomaly</p>
+        <div className="p-3 bg-[#1F2127] rounded-lg">
+          <p className="text-xs text-[#8A857B]">Payment Anomaly</p>
           <p className="text-xl font-bold text-emerald-400">{anomalyRatePercent}</p>
         </div>
       </div>

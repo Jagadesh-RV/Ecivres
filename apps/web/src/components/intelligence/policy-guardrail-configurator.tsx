@@ -11,25 +11,25 @@ export const PolicyGuardrailConfigurator: React.FC = () => {
   };
 
   return (
-    <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl text-slate-200">
+    <div className="p-5 bg-[#141416] border border-[#26282E] rounded-xl text-[#E5DFD3]">
       <h3 className="text-lg font-semibold text-blue-400 mb-4">Autonomous Policy Guardrail Configuration</h3>
       <div className="space-y-4 max-w-md">
         <div>
-          <label className="block text-xs text-slate-400 mb-1">Strict Max Surge Limit (%)</label>
+          <label className="block text-xs text-[#8A857B] mb-1">Strict Max Surge Limit (%)</label>
           <input
             type="number"
             value={maxSurge}
             onChange={(e) => setMaxSurge(Number(e.target.value))}
-            className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-sm text-white"
+            className="w-full bg-[#1F2127] border border-[#2C2E35] rounded p-2 text-sm text-white"
           />
         </div>
         <div>
-          <label className="block text-xs text-slate-400 mb-1">Max Autonomous Daily Budget Limit ($)</label>
+          <label className="block text-xs text-[#8A857B] mb-1">Max Autonomous Daily Budget Limit ($)</label>
           <input
             type="number"
             value={dailyBudget}
             onChange={(e) => setDailyBudget(Number(e.target.value))}
-            className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-sm text-white"
+            className="w-full bg-[#1F2127] border border-[#2C2E35] rounded p-2 text-sm text-white"
           />
         </div>
         <button

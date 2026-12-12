@@ -1,6 +1,20 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Zap,
+  MapPin,
+  ShieldCheck,
+  Clock,
+  CheckCircle2,
+  Banknote,
+  CreditCard,
+  RefreshCw,
+  ArrowLeft,
+  ArrowRight,
+  Phone,
+  Compass,
+} from "lucide-react";
 import { client } from "../../../lib/axios";
 import { instantBookingApi } from "../../../lib/api/instant-booking";
 import { createRealtimeSocket } from "../../../lib/realtime-sound";
@@ -349,7 +363,7 @@ export default function CustomerInstantBookingPage() {
       <div className="rounded-3xl bg-white border border-[#E5DFD3] p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-0.5 rounded-full">
-            ⚡ On-Demand Dispatch
+            <Zap className="h-3 w-3" /> On-Demand Dispatch
           </span>
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] mt-1.5">
             Instant Service Booking
@@ -366,24 +380,28 @@ export default function CustomerInstantBookingPage() {
             { num: 4, label: "Confirm" },
             { num: 5, label: "Live Radar" },
           ].map((item) => (
-            <span
+            <button
               key={item.num}
-              className={`px-3 py-1.5 rounded-full font-semibold transition-colors border ${
+              type="button"
+              onClick={() => {
+                if (item.num < step) setStep(item.num as 1 | 2 | 3 | 4 | 5);
+              }}
+              className={`px-3 py-1.5 rounded-full font-semibold transition-all border ${
                 step === item.num
                   ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
                   : step > item.num
-                    ? "bg-teal-50 text-teal-800 border-teal-200"
-                    : "bg-[#FAF8F4] text-[#66635B] border-[#E5DFD3]"
+                    ? "bg-teal-50 text-teal-800 border-teal-200 cursor-pointer hover:bg-teal-100"
+                    : "bg-[#FAF8F4] text-[#66635B] border-[#E5DFD3] cursor-default"
               }`}
             >
               {item.num}. {item.label}
-            </span>
+            </button>
           ))}
         </div>
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
+        <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
           <span>{error}</span>
           <Button size="xs" variant="outline" onClick={loadInitialData}>
             Retry
@@ -395,47 +413,88 @@ export default function CustomerInstantBookingPage() {
       {step === 1 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Step 1: Select Service & Issue Details</CardTitle>
+            <CardTitle className="text-lg">Step 1: Select Category, Service & Issue Scope</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Service Category</label>
-                <select
-                  value={selectedCategoryId}
-                  onChange={(e) => setSelectedCategoryId(e.target.value)}
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300 bg-white"
-                >
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
+          <CardContent className="space-y-5">
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+                Service Category
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => {
+                  const active = selectedCategoryId === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategoryId(cat.id)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                        active
+                          ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
+                          : "bg-[#FAF8F4] text-[#57534E] border-[#E5DFD3] hover:border-[#141416] hover:text-[#141416]"
+                      }`}
+                    >
                       {cat.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Specific Instant Service</label>
-                <select
-                  value={selectedServiceId}
-                  onChange={(e) => setSelectedServiceId(e.target.value)}
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300 bg-white"
-                >
-                  {filteredServices.length === 0 ? (
-                    <option value="">No services listed in this category yet</option>
-                  ) : (
-                    filteredServices.map((svc) => (
-                      <option key={svc.id} value={svc.id}>
-                        {svc.name} — ₹{svc.price} ({svc.duration} mins)
-                      </option>
-                    ))
-                  )}
-                </select>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+                Choose Instant Service
+              </label>
+              {filteredServices.length === 0 ? (
+                <div className="p-5 rounded-2xl border border-dashed border-[#DDD6C8] bg-[#FAF8F4] text-xs text-[#66635B]">
+                  No services listed in this category yet. Select another category above.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {filteredServices.map((svc) => {
+                    const isSelected = selectedServiceId === svc.id;
+                    return (
+                      <button
+                        key={svc.id}
+                        type="button"
+                        onClick={() => setSelectedServiceId(svc.id)}
+                        className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                          isSelected
+                            ? "bg-[#141416] text-[#FAF8F4] border-[#141416] ring-2 ring-[#E14D2A]/40 shadow-md"
+                            : "bg-white text-[#141416] border-[#E5DFD3] hover:border-[#141416]"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-bold text-sm leading-snug">{svc.name}</span>
+                          <span
+                            className={`text-xs font-extrabold tabular-nums shrink-0 ${
+                              isSelected ? "text-[#FF8A6B]" : "text-[#E14D2A]"
+                            }`}
+                          >
+                            ₹{svc.price}
+                          </span>
+                        </div>
+                        <div
+                          className={`flex items-center justify-between text-[11px] ${
+                            isSelected ? "text-[#C5C1B8]" : "text-[#66635B]"
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3 w-3" /> {svc.duration} mins
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-semibold">
+                            <Zap className="h-3 w-3 text-[#E14D2A]" /> Instant
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-700">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
                 Describe the issue or work needed
               </label>
               <textarea
@@ -443,40 +502,40 @@ export default function CustomerInstantBookingPage() {
                 value={issueDescription}
                 onChange={(e) => setIssueDescription(e.target.value)}
                 placeholder="e.g. Main fuse tripping repeatedly, urgent inspection needed..."
-                className="w-full p-3 text-sm rounded-lg border border-gray-300"
+                className="w-full p-3.5 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:border-[#141416] focus:ring-2 focus:ring-[#E14D2A]/15"
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Units / People / Items</label>
+                <label className="text-xs font-semibold text-[#57534E]">Units / People / Items</label>
                 <input
                   type="number"
                   min={1}
                   max={20}
                   value={quantity}
                   onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300"
+                  className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums focus:bg-white focus:outline-none focus:border-[#141416]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Preferred Service Details</label>
+                <label className="text-xs font-semibold text-[#57534E]">Preferred Service Details</label>
                 <input
                   type="text"
                   value={requirementsNote}
                   onChange={(e) => setRequirementsNote(e.target.value)}
                   placeholder="e.g. Bring ladder & spare MCB"
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300"
+                  className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:border-[#141416]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Optional Photo URLs (comma-separated)</label>
+                <label className="text-xs font-semibold text-[#57534E]">Optional Photo URLs (comma-separated)</label>
                 <input
                   type="text"
                   value={photoUrlsText}
                   onChange={(e) => setPhotoUrlsText(e.target.value)}
                   placeholder="https://..."
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300"
+                  className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:border-[#141416]"
                 />
               </div>
             </div>
@@ -492,7 +551,7 @@ export default function CustomerInstantBookingPage() {
                   setStep(2);
                 }}
               >
-                Continue to Location →
+                Continue to Location <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </CardContent>
@@ -506,30 +565,37 @@ export default function CustomerInstantBookingPage() {
             <CardTitle className="text-lg">Step 2: Confirm Service Location</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-lg text-xs text-indigo-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span>
-                EcivreS uses your GPS or map pin solely to discover nearby verified providers and estimate arrival time.
-              </span>
+            <div className="p-4 rounded-2xl obsidian-panel text-[#FAF8F4] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Compass className="h-4 w-4 text-[#E14D2A] shrink-0" />
+                <span className="text-[#C5C1B8]">
+                  EcivreS uses your GPS or map pin solely to discover nearby verified providers and estimate arrival time.
+                </span>
+              </div>
               <Button
                 type="button"
-                variant="outline"
+                variant="accent"
                 size="sm"
                 onClick={handleUseCurrentGps}
                 disabled={isLocating}
+                className="shrink-0"
               >
-                {isLocating ? "Detecting GPS..." : "📍 Use Current GPS Location"}
+                <MapPin className="h-3.5 w-3.5" />
+                {isLocating ? "Detecting GPS..." : "Use Current GPS"}
               </Button>
             </div>
 
             {locationError && (
-              <div className="p-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-xs">
+              <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-xs">
                 {locationError}
               </div>
             )}
 
             {savedAddresses.length > 0 && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Saved Addresses</label>
+                <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+                  Saved Addresses
+                </label>
                 <div className="flex flex-wrap gap-2">
                   {savedAddresses.map((addr) => (
                     <button
@@ -541,9 +607,10 @@ export default function CustomerInstantBookingPage() {
                         setCustomerAddress(addr.addressLine);
                         setLandmark(addr.landmark || "");
                       }}
-                      className="px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-indigo-50 text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E5DFD3] bg-[#FAF8F4] hover:border-[#141416] hover:bg-white text-xs font-semibold text-[#141416] transition-all cursor-pointer"
                     >
-                      📌 {addr.label}: {addr.addressLine}
+                      <MapPin className="h-3 w-3 text-[#E14D2A]" />
+                      {addr.label}: {addr.addressLine}
                     </button>
                   ))}
                 </div>
@@ -556,7 +623,7 @@ export default function CustomerInstantBookingPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search area / street / landmark..."
-                className="flex-1 h-9 px-3 text-xs rounded-lg border border-gray-300"
+                className="flex-1 h-10 px-3.5 text-xs rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] focus:bg-white focus:outline-none focus:border-[#141416]"
               />
               <Button type="button" variant="outline" size="sm" onClick={handleSearchAddress}>
                 Search Location
@@ -564,7 +631,7 @@ export default function CustomerInstantBookingPage() {
             </div>
 
             {searchResults.length > 0 && (
-              <div className="border rounded-lg divide-y bg-white text-xs">
+              <div className="border border-[#E5DFD3] rounded-2xl divide-y divide-[#EFECE4] bg-white text-xs overflow-hidden shadow-md">
                 {searchResults.map((r) => (
                   <button
                     key={r.placeId}
@@ -577,7 +644,7 @@ export default function CustomerInstantBookingPage() {
                       }
                       setSearchResults([]);
                     }}
-                    className="w-full text-left px-3 py-2 hover:bg-indigo-50"
+                    className="w-full text-left px-4 py-2.5 hover:bg-[#FAF8F4] text-[#141416] font-medium cursor-pointer"
                   >
                     {r.description}
                   </button>
@@ -601,42 +668,43 @@ export default function CustomerInstantBookingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Confirmed Street Address *</label>
+                <label className="text-xs font-semibold text-[#57534E]">Confirmed Street Address *</label>
                 <input
                   type="text"
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   placeholder="House/Flat No, Building, Street"
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300"
+                  className="w-full h-10 px-3.5 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] focus:bg-white focus:outline-none focus:border-[#141416]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Landmark & Access Instructions</label>
+                <label className="text-xs font-semibold text-[#57534E]">Landmark & Access Instructions</label>
                 <input
                   type="text"
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="Near Metro Gate 2, Ring bell twice"
-                  className="w-full h-10 px-3 text-sm rounded-lg border border-gray-300"
+                  className="w-full h-10 px-3.5 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] focus:bg-white focus:outline-none focus:border-[#141416]"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-gray-600">
+            <label className="flex items-center gap-2 text-xs text-[#66635B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={saveAddressChecked}
                 onChange={(e) => setSaveAddressChecked(e.target.checked)}
+                className="h-4 w-4 rounded accent-[#E14D2A]"
               />
               Save this address to my address book
             </label>
 
             <div className="flex justify-between pt-2">
               <Button variant="outline" onClick={() => setStep(1)}>
-                ← Back
+                <ArrowLeft className="h-4 w-4" /> Back
               </Button>
               <Button onClick={handleDiscoverProviders} disabled={isDiscovering}>
-                {isDiscovering ? "Scanning Nearby Providers..." : "Find Nearby Providers →"}
+                {isDiscovering ? "Scanning Nearby Providers..." : "Find Nearby Providers"} <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </CardContent>
@@ -661,7 +729,8 @@ export default function CustomerInstantBookingPage() {
               zoom={13}
             />
 
-            <p className="text-[11px] text-gray-500">
+            <p className="text-[11px] text-[#66635B] flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-teal-600 shrink-0" />
               Privacy protection active: map pins reflect approximate provider zones before acceptance. Exact GPS tracking begins once a provider accepts.
             </p>
 
@@ -670,21 +739,21 @@ export default function CustomerInstantBookingPage() {
                 {discovery.providers.map((p: any) => (
                   <div
                     key={p.providerId}
-                    className="p-3.5 rounded-xl border border-gray-200 bg-white flex items-center justify-between gap-3"
+                    className="p-4 rounded-2xl border border-[#E5DFD3] bg-[#FAF8F4] flex items-center justify-between gap-3 hover:border-[#141416] transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-gray-900">{p.businessName}</span>
+                        <span className="font-bold text-sm text-[#141416]">{p.businessName}</span>
                         {p.isVerified && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
-                            ✓ Verified
+                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-bold">
+                            <ShieldCheck className="h-3 w-3" /> Verified
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-[#66635B] mt-1 tabular-nums">
                         ★ {p.ratingAverage.toFixed(1)} ({p.ratingCount} reviews) · ~{p.distanceKm} km away
                       </p>
-                      <p className="text-xs text-indigo-700 font-medium mt-0.5">
+                      <p className="text-xs text-teal-700 font-semibold mt-0.5 tabular-nums">
                         Est. Arrival: {p.estimatedTotalArrivalMinutes} mins
                         {p.estimatedWaitMinutes > 0
                           ? ` (includes ~${p.estimatedWaitMinutes}m current job wait, Queue ${p.activeJobCount}/${p.maxConcurrentJobs})`
@@ -692,25 +761,27 @@ export default function CustomerInstantBookingPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-sm font-bold text-gray-900">₹{p.servicePrice}</span>
-                      <p className="text-[10px] text-gray-500">{p.availabilityStatus}</p>
+                      <span className="text-base font-extrabold text-[#141416] tabular-nums">₹{p.servicePrice}</span>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#66635B]">{p.availabilityStatus}</p>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
                 No idle providers appeared in the initial preview, but clicking{" "}
-                <strong>Continue to Confirm</strong> will automatically expand the live dispatch radar from{" "}
+                <strong>Review & Confirm</strong> will automatically expand the live dispatch radar from{" "}
                 <strong>1 km → 3 km → 5 km → 10 km → 20 km → 40 km</strong> for 5 minutes!
               </div>
             )}
 
             <div className="flex justify-between pt-2">
               <Button variant="outline" onClick={() => setStep(2)}>
-                ← Adjust Location
+                <ArrowLeft className="h-4 w-4" /> Adjust Location
               </Button>
-              <Button onClick={() => setStep(4)}>Review & Confirm →</Button>
+              <Button onClick={() => setStep(4)}>
+                Review & Confirm <ArrowRight className="h-4 w-4" />
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -722,90 +793,106 @@ export default function CustomerInstantBookingPage() {
           <CardHeader>
             <CardTitle className="text-lg">Step 4: Confirm Instant Booking</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-              <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
-                <h4 className="font-bold text-gray-900">Booking Summary</h4>
-                <p>
-                  <span className="text-gray-500">Service:</span>{" "}
+              <div className="p-5 rounded-2xl bg-[#FAF8F4] border border-[#E5DFD3] space-y-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#E14D2A]">
+                  Booking Summary
+                </h4>
+                <p className="text-[#141416]">
+                  <span className="text-[#66635B]">Service:</span>{" "}
                   <strong>{selectedService?.name}</strong> (x{quantity})
                 </p>
-                <p>
-                  <span className="text-gray-500">Address:</span> {customerAddress}
+                <p className="text-[#141416]">
+                  <span className="text-[#66635B]">Address:</span> {customerAddress}
                 </p>
                 {landmark && (
-                  <p>
-                    <span className="text-gray-500">Landmark:</span> {landmark}
+                  <p className="text-[#141416]">
+                    <span className="text-[#66635B]">Landmark:</span> {landmark}
                   </p>
                 )}
-                <p>
-                  <span className="text-gray-500">Dispatch Mode:</span>{" "}
-                  {discovery?.dispatchStrategy || "CONTROLLED_SIMULTANEOUS"} (1–40 km expansion)
+                <p className="text-[#141416]">
+                  <span className="text-[#66635B]">Dispatch Mode:</span>{" "}
+                  <span className="font-mono text-xs">{discovery?.dispatchStrategy || "CONTROLLED_SIMULTANEOUS"}</span> (1–40 km expansion)
                 </p>
-                <p>
-                  <span className="text-gray-500">Est. Matching Time:</span> 20–90 seconds
+                <p className="text-[#141416]">
+                  <span className="text-[#66635B]">Est. Matching Time:</span> 20–90 seconds
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
-                <h4 className="font-bold text-gray-900">Price Breakdown</h4>
-                <div className="flex justify-between">
+              <div className="p-5 rounded-2xl obsidian-panel text-[#FAF8F4] border border-[#26282E] space-y-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#FF8A6B]">
+                  Price Breakdown
+                </h4>
+                <div className="flex justify-between text-[#C5C1B8]">
                   <span>Service Base Price</span>
-                  <span>₹{baseTotal.toFixed(2)}</span>
+                  <span className="tabular-nums font-semibold text-white">₹{baseTotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between text-[#C5C1B8]">
                   <span>Urgent / Instant Dispatch Fee</span>
-                  <span>₹{urgentFee.toFixed(2)}</span>
+                  <span className="tabular-nums font-semibold text-white">₹{urgentFee.toFixed(2)}</span>
                 </div>
                 {cancelPenalty > 0 && (
-                  <div className="flex justify-between text-red-600 font-semibold">
+                  <div className="flex justify-between text-[#FF8A6B] font-semibold">
                     <span>Prior Repeat-Cancellation Fee (3x rule)</span>
-                    <span>₹{cancelPenalty.toFixed(2)}</span>
+                    <span className="tabular-nums">₹{cancelPenalty.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="border-t pt-2 flex justify-between font-bold text-base">
+                <div className="border-t border-[#26282E] pt-3 flex justify-between font-extrabold text-base text-white">
                   <span>Estimated Total (Pay After Service)</span>
-                  <span>₹{estimatedTotal.toFixed(2)}</span>
+                  <span className="tabular-nums text-teal-400">₹{estimatedTotal.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-700">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
                 Preferred Payment Method (Settled After Service Completion)
               </label>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {(["CASH", "ONLINE"] as const).map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => setPaymentMethod(m)}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold border ${
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       paymentMethod === m
-                        ? "bg-indigo-600 text-white border-indigo-600"
-                        : "bg-white text-gray-700 border-gray-300"
+                        ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
+                        : "bg-white text-[#57534E] border-[#DDD6C8] hover:border-[#141416]"
                     }`}
                   >
-                    {m === "CASH" ? "💵 Pay Cash After Service" : "💳 Pay Online After Service"}
+                    {m === "CASH" ? (
+                      <>
+                        <Banknote className="h-4 w-4 text-teal-600" />
+                        Pay Cash After Service
+                      </>
+                    ) : (
+                      <>
+                        <CreditCard className="h-4 w-4 text-[#E14D2A]" />
+                        Pay Online After Service
+                      </>
+                    )}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
-              <strong>Cancellation Policy:</strong> Free cancellation before a provider accepts. Cancelling after provider acceptance 3 times without an excused reason adds a ₹50 cancellation fee to your next booking.
+            <div className="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DFD3] text-xs text-[#66635B]">
+              <strong className="text-[#141416]">Cancellation Policy:</strong> Free cancellation before a provider accepts. Cancelling after provider acceptance 3 times without an excused reason adds a ₹50 cancellation fee to your next booking.
             </div>
 
             <div className="flex justify-between pt-2">
               <Button variant="outline" onClick={() => setStep(3)}>
-                ← Back
+                <ArrowLeft className="h-4 w-4" /> Back
               </Button>
               <Button
+                variant="accent"
                 onClick={handleConfirmBookNow}
                 disabled={isSubmitting}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white px-8"
+                className="px-8"
               >
-                {isSubmitting ? "Dispatching..." : "⚡ BOOK NOW"}
+                <Zap className="h-4 w-4" />
+                {isSubmitting ? "Dispatching..." : "BOOK NOW"}
               </Button>
             </div>
           </CardContent>
@@ -817,47 +904,53 @@ export default function CustomerInstantBookingPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg flex items-center justify-between">
+              <CardTitle className="text-lg flex flex-wrap items-center justify-between gap-2">
                 <span>Live Dispatch Status: {activeRequest.status.replace(/_/g, " ")}</span>
-                <span className="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold">
+                <span className="text-xs px-3 py-1 rounded-full bg-[#141416] text-[#FAF8F4] font-bold tabular-nums">
                   Search Radius: {activeRequest.currentRadiusKm} km
                 </span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {["CREATED", "MATCHING", "OFFERED"].includes(activeRequest.status) && (
-                <div className="p-6 rounded-xl bg-indigo-50 border border-indigo-200 text-center space-y-3">
-                  <div className="w-12 h-12 mx-auto rounded-full bg-indigo-600 animate-ping opacity-75" />
-                  <h3 className="text-base font-bold text-indigo-950">
+                <div className="p-6 rounded-2xl obsidian-panel text-[#FAF8F4] border border-[#26282E] text-center space-y-3">
+                  <div className="relative w-14 h-14 mx-auto flex items-center justify-center">
+                    <span className="absolute inset-0 rounded-full bg-[#E14D2A]/40 animate-ping" />
+                    <span className="relative h-9 w-9 rounded-full bg-[#E14D2A] text-white flex items-center justify-center shadow-lg">
+                      <Zap className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <h3 className="text-base font-extrabold text-white">
                     Matching Nearby Verified Providers...
                   </h3>
-                  <p className="text-xs text-indigo-700">
-                    Current search radius: <strong>{activeRequest.currentRadiusKm} km</strong> · Offers sent:{" "}
-                    <strong>{activeRequest.offers?.length || 0}</strong> · Expires at{" "}
+                  <p className="text-xs text-[#C5C1B8] tabular-nums">
+                    Current search radius: <strong className="text-white">{activeRequest.currentRadiusKm} km</strong> · Offers sent:{" "}
+                    <strong className="text-white">{activeRequest.offers?.length || 0}</strong> · Expires at{" "}
                     {new Date(activeRequest.expiresAt).toLocaleTimeString()}
                   </p>
                 </div>
               )}
 
               {["EXPIRED", "NO_PROVIDER_FOUND"].includes(activeRequest.status) && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
-                  <div className="text-xs text-amber-900">
+                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs text-amber-900 font-medium">
                     No nearby provider accepted within the search deadline. You can retry matching immediately.
                   </div>
-                  <Button size="sm" onClick={handleRetryRequest}>
-                    🔄 Retry Matching
+                  <Button size="sm" variant="accent" onClick={handleRetryRequest}>
+                    <RefreshCw className="h-3.5 w-3.5" /> Retry Matching
                   </Button>
                 </div>
               )}
 
               {activeRequest.assignedProvider && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-2xl bg-teal-50/90 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold text-emerald-700 uppercase">Assigned Provider</p>
-                    <h3 className="text-lg font-bold text-gray-900">
-                      {activeRequest.assignedProvider.businessName} ✓
+                    <p className="text-[10px] font-bold text-teal-800 uppercase tracking-[0.1em]">Assigned Provider</p>
+                    <h3 className="text-lg font-extrabold text-[#141416] flex items-center gap-1.5 mt-0.5">
+                      {activeRequest.assignedProvider.businessName}
+                      <CheckCircle2 className="h-4 w-4 text-teal-600" />
                     </h3>
-                    <p className="text-xs text-gray-600">
+                    <p className="text-xs text-[#57534E] tabular-nums">
                       ★ {activeRequest.assignedProvider.ratingAverage?.toFixed(1)} · ETA:{" "}
                       <strong>
                         {liveProviderPin?.etaMinutes ?? activeRequest.estimatedArrivalMinutes ?? 12} mins
@@ -867,16 +960,16 @@ export default function CustomerInstantBookingPage() {
                         : ""}
                     </p>
                     {activeRequest.assignedProvider.phone && (
-                      <p className="text-xs text-emerald-800 mt-1">
-                        📞 Contact: {activeRequest.assignedProvider.phone}
+                      <p className="text-xs text-teal-900 font-semibold mt-1 inline-flex items-center gap-1">
+                        <Phone className="h-3 w-3" /> Contact: {activeRequest.assignedProvider.phone}
                       </p>
                     )}
                   </div>
                   <div className="text-right">
-                    <span className="text-base font-bold text-gray-900">
+                    <span className="text-lg font-extrabold text-[#141416] tabular-nums">
                       ₹{activeRequest.estimatedTotal?.toFixed(2)}
                     </span>
-                    <p className="text-xs text-gray-500">Method: {activeRequest.paymentMethod}</p>
+                    <p className="text-xs text-[#66635B]">Method: {activeRequest.paymentMethod}</p>
                   </div>
                 </div>
               )}
@@ -889,21 +982,21 @@ export default function CustomerInstantBookingPage() {
               />
 
               {activeRequest.status === "COMPLETED" && (
-                <div className="p-4 rounded-xl bg-white border-2 border-indigo-200 space-y-3">
-                  <h4 className="font-bold text-sm text-gray-900">
+                <div className="p-5 rounded-2xl bg-[#FAF8F4] border-2 border-[#141416] space-y-3">
+                  <h4 className="font-extrabold text-sm text-[#141416]">
                     Service Completed — Choose Payment Settlement (₹{activeRequest.estimatedTotal?.toFixed(2)})
                   </h4>
                   {activeRequest.booking?.payment?.status === "SUCCESS" || settlementMsg ? (
-                    <p className="text-xs font-semibold text-emerald-700">
-                      ✅ {settlementMsg || "Payment Confirmed & Settled"}
+                    <p className="text-xs font-bold text-teal-700 inline-flex items-center gap-1.5">
+                      <CheckCircle2 className="h-4 w-4" /> {settlementMsg || "Payment Confirmed & Settled"}
                     </p>
                   ) : (
                     <div className="flex flex-wrap gap-3">
                       <Button size="sm" onClick={() => handleSettle("CASH")}>
-                        💵 Pay with Cash
+                        <Banknote className="h-3.5 w-3.5" /> Pay with Cash
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => handleSettle("ONLINE")}>
-                        💳 Pay Online (Stripe)
+                        <CreditCard className="h-3.5 w-3.5" /> Pay Online (Stripe)
                       </Button>
                     </div>
                   )}
@@ -911,15 +1004,15 @@ export default function CustomerInstantBookingPage() {
               )}
 
               {!["COMPLETED", "CANCELLED", "EXPIRED"].includes(activeRequest.status) && (
-                <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t">
+                <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-[#EFECE4]">
                   <input
                     type="text"
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder="Optional cancellation reason..."
-                    className="flex-1 h-9 px-3 text-xs rounded-lg border border-gray-300"
+                    className="flex-1 h-9 px-3 text-xs rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]"
                   />
-                  <Button variant="outline" size="sm" onClick={handleCancelRequest} className="text-red-600 border-red-200">
+                  <Button variant="outline" size="sm" onClick={handleCancelRequest} className="text-red-600 border-red-200 hover:bg-red-50">
                     Cancel Instant Booking
                   </Button>
                 </div>
@@ -934,11 +1027,11 @@ export default function CustomerInstantBookingPage() {
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {activeRequest.events.map((ev: any) => (
-                  <div key={ev.id} className="flex justify-between border-b pb-1.5">
-                    <span className="font-medium text-gray-800">
+                  <div key={ev.id} className="flex justify-between border-b border-[#EFECE4] pb-2">
+                    <span className="font-semibold text-[#141416]">
                       {ev.eventType} ({ev.fromStatus || "START"} → {ev.toStatus})
                     </span>
-                    <span className="text-gray-400">
+                    <span className="text-[#8A857B] font-mono">
                       {new Date(ev.createdAt).toLocaleTimeString()}
                     </span>
                   </div>
@@ -954,15 +1047,15 @@ export default function CustomerInstantBookingPage() {
           <CardHeader>
             <CardTitle className="text-base">Recent Instant Requests</CardTitle>
           </CardHeader>
-          <CardContent className="divide-y text-xs">
+          <CardContent className="divide-y divide-[#EFECE4] text-xs">
             {myRequests.map((r) => (
-              <div key={r.id} className="py-2.5 flex items-center justify-between">
+              <div key={r.id} className="py-3 flex items-center justify-between gap-3">
                 <div>
-                  <span className="font-bold text-gray-900">{r.service?.name}</span>
-                  <span className="ml-2 px-2 py-0.5 rounded bg-gray-100 font-semibold">
+                  <span className="font-bold text-[#141416]">{r.service?.name}</span>
+                  <span className="ml-2 px-2.5 py-0.5 rounded-full bg-[#EFECE4] text-[#141416] font-bold text-[10px]">
                     {r.status}
                   </span>
-                  <p className="text-gray-500 mt-0.5">{r.customerAddress}</p>
+                  <p className="text-[#66635B] mt-0.5">{r.customerAddress}</p>
                 </div>
                 <Button
                   size="sm"

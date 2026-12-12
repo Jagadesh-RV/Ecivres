@@ -27,7 +27,7 @@ export const Card: React.FC<CardProps> = ({
           backgroundColor: colors.surface,
           borderWidth: 1,
           borderColor: colors.border,
-          shadowColor: '#0F172A',
+          shadowColor: '#141416',
           shadowOffset: { width: 0, height: 4 },
           shadowOpacity: 0.06,
           shadowRadius: 12,

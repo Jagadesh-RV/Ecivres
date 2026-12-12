@@ -31,13 +31,13 @@ export const ProviderApplicationsTable: React.FC<ProviderApplicationsTableProps>
   const pendingCount = providers.filter((p) => !p.isVerified).length;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-      <div className="p-5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white rounded-2xl border border-[#E5DFD3] shadow-xs overflow-hidden">
+      <div className="p-5 border-b border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-base font-extrabold text-slate-900">
+          <h3 className="text-base font-extrabold text-[#141416]">
             Provider Verification Applications
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#66635B] mt-0.5">
             Verify partner profiles to unlock live instant dispatch and trusted badge visibility.
           </p>
         </div>
@@ -47,13 +47,13 @@ export const ProviderApplicationsTable: React.FC<ProviderApplicationsTableProps>
       </div>
 
       {providers.length === 0 ? (
-        <div className="p-10 text-center text-slate-500 text-sm">
+        <div className="p-10 text-center text-[#66635B] text-sm">
           No provider applications found right now.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm min-w-[660px]">
-            <thead className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <thead className="bg-[#FAF8F4]/90 border-b border-[#E5DFD3] text-[11px] font-bold text-[#66635B] uppercase tracking-wider">
               <tr>
                 <th className="px-6 py-3.5">Business Name</th>
                 <th className="px-6 py-3.5">Account Email</th>
@@ -62,26 +62,26 @@ export const ProviderApplicationsTable: React.FC<ProviderApplicationsTableProps>
                 <th className="px-6 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EFECE4]">
               {providers.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
+                <tr key={p.id} className="hover:bg-[#FAF8F4] transition-colors">
                   <td className="px-6 py-4">
-                    <p className="font-bold text-slate-900">{p.businessName}</p>
-                    <p className="text-xs text-slate-500 line-clamp-1">
+                    <p className="font-bold text-[#141416]">{p.businessName}</p>
+                    <p className="text-xs text-[#66635B] line-clamp-1">
                       {p.description || "Service provider application"}
                     </p>
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-600">
+                  <td className="px-6 py-4 text-xs text-[#57534E]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Mail className="h-3.5 w-3.5 text-slate-400" />
+                      <Mail className="h-3.5 w-3.5 text-[#8A857B]" />
                       {p.user?.email || "Email N/A"}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-600 space-y-0.5">
+                  <td className="px-6 py-4 text-xs text-[#57534E] space-y-0.5">
                     <p className="inline-flex items-center gap-1">
-                      <Phone className="h-3 w-3 text-slate-400" /> {p.phone || "No phone"}
+                      <Phone className="h-3 w-3 text-[#8A857B]" /> {p.phone || "No phone"}
                     </p>
-                    <p className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <p className="text-[11px] text-[#8A857B] flex items-center gap-1">
                       <MapPin className="h-3 w-3 shrink-0" /> {p.address || "No address"}
                     </p>
                   </td>

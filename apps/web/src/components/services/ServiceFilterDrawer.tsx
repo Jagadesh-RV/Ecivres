@@ -45,7 +45,7 @@ export function ServiceFilterDrawer({
               <Filter className="h-5 w-5 text-primary" />
               <h3 className="text-lg font-bold">Filter & Sort Catalog</h3>
             </div>
-            <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600">
+            <button onClick={onClose} className="p-1 text-[#8A857B] hover:text-[#57534E]">
               <X className="h-5 w-5" />
             </button>
           </div>

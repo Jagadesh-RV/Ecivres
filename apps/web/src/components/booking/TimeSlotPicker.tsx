@@ -18,7 +18,7 @@ interface TimeSlotPickerProps {
 export function TimeSlotPicker({ slots, selectedSlot, onSelectSlot }: TimeSlotPickerProps) {
   return (
     <div className="space-y-3">
-      <h4 className="text-sm font-semibold text-gray-700">Available Time Slots</h4>
+      <h4 className="text-sm font-semibold text-[#3F3C36]">Available Time Slots</h4>
       <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
         {slots.map((slot) => {
           const isSelected = selectedSlot === slot.time;

@@ -35,13 +35,13 @@ export function AutonomousControlCenter() {
   };
 
   return (
-    <div className="p-6 bg-slate-900 text-white rounded-xl shadow-2xl border border-slate-800 space-y-6">
-      <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+    <div className="p-6 bg-[#141416] text-white rounded-xl shadow-2xl border border-[#26282E] space-y-6">
+      <div className="flex justify-between items-center border-b border-[#26282E] pb-4">
         <div>
           <h2 className="text-2xl font-bold tracking-tight text-blue-400">
             Autonomous Ecosystem Control Center
           </h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#8A857B]">
             Real-time closed-loop decision engine, guardrails & kill-switch management
           </p>
         </div>
@@ -69,8 +69,8 @@ export function AutonomousControlCenter() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-slate-800/60 p-4 rounded-lg border border-slate-700/50">
-          <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+        <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
+          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
             Decisions (24h)
           </p>
           <p className="text-3xl font-extrabold text-blue-400 mt-1">
@@ -79,8 +79,8 @@ export function AutonomousControlCenter() {
           <span className="text-xs text-emerald-400 mt-1 inline-block">↑ 12.4% vs prev week</span>
         </div>
 
-        <div className="bg-slate-800/60 p-4 rounded-lg border border-slate-700/50">
-          <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+        <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
+          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
             Active Anomalies
           </p>
           <p className="text-3xl font-extrabold text-amber-400 mt-1">
@@ -89,30 +89,30 @@ export function AutonomousControlCenter() {
           <span className="text-xs text-amber-300 mt-1 inline-block">Auto-quarantine active</span>
         </div>
 
-        <div className="bg-slate-800/60 p-4 rounded-lg border border-slate-700/50">
-          <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+        <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
+          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
             Remediation Rate
           </p>
           <p className="text-3xl font-extrabold text-emerald-400 mt-1">
             {state.remediationSuccessRate}%
           </p>
-          <span className="text-xs text-slate-400 mt-1 inline-block">Closed-loop verified</span>
+          <span className="text-xs text-[#8A857B] mt-1 inline-block">Closed-loop verified</span>
         </div>
 
-        <div className="bg-slate-800/60 p-4 rounded-lg border border-slate-700/50">
-          <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+        <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
+          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
             Model Drift Health
           </p>
           <p className="text-xl font-bold text-emerald-400 mt-2 flex items-center gap-2">
             <span className="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping" />
             {state.modelDriftStatus}
           </p>
-          <span className="text-xs text-slate-400 mt-1 inline-block">PSI: 0.042 (Normal)</span>
+          <span className="text-xs text-[#8A857B] mt-1 inline-block">PSI: 0.042 (Normal)</span>
         </div>
       </div>
 
-      <div className="bg-slate-800/40 p-4 rounded-lg border border-slate-700/50 space-y-3">
-        <h3 className="text-sm font-semibold text-slate-300">Operation Mode Governance</h3>
+      <div className="bg-[#1C1D22]/40 p-4 rounded-lg border border-[#2C2E35]/50 space-y-3">
+        <h3 className="text-sm font-semibold text-[#C5C1B8]">Operation Mode Governance</h3>
         <div className="flex gap-3">
           {(['AUTONOMOUS', 'SEMI_AUTONOMOUS', 'MANUAL_OVERRIDE'] as const).map((mode) => (
             <button
@@ -121,8 +121,8 @@ export function AutonomousControlCenter() {
               onClick={() => setMode(mode)}
               className={`px-4 py-2 text-xs font-semibold rounded-md transition-all ${
                 state.systemMode === mode
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'
+                  ? 'bg-[#141416] text-white shadow-md'
+                  : 'bg-[#1F2127] text-[#8A857B] hover:bg-[#2C2E35] hover:text-white'
               } ${state.globalKillSwitch ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               {mode.replace('_', ' ')}

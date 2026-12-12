@@ -35,8 +35,8 @@ export default function AdminTransactionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-gray-900">Platform Payments Audit & Fee Ledger</h2>
-        <p className="text-xs text-gray-500 mt-1">Audit all customer payments, provider payouts, and 10% platform commission fee logs.</p>
+        <h2 className="text-xl font-bold text-[#141416]">Platform Payments Audit & Fee Ledger</h2>
+        <p className="text-xs text-[#66635B] mt-1">Audit all customer payments, provider payouts, and 10% platform commission fee logs.</p>
       </div>
 
       <TransactionHistoryTable transactions={transactions} showProviderName={true} />

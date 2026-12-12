@@ -45,9 +45,9 @@ export const DeleteServiceModal: React.FC<DeleteServiceModalProps> = ({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600 text-xl font-bold">
             ⚠️
           </div>
-          <h3 className="text-base font-bold text-gray-900">Delete Service Offering</h3>
-          <p className="text-xs text-gray-500">
-            Are you sure you want to permanently remove <span className="font-semibold text-gray-900">"{serviceName}"</span>? This action cannot be undone.
+          <h3 className="text-base font-bold text-[#141416]">Delete Service Offering</h3>
+          <p className="text-xs text-[#66635B]">
+            Are you sure you want to permanently remove <span className="font-semibold text-[#141416]">"{serviceName}"</span>? This action cannot be undone.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export const DeleteServiceModal: React.FC<DeleteServiceModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+            className="w-full py-2 text-xs font-semibold text-[#3F3C36] bg-[#EFECE4] hover:bg-[#EAE4D7] rounded-lg transition-colors"
           >
             Cancel
           </button>

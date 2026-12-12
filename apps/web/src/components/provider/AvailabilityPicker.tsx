@@ -62,25 +62,25 @@ export const AvailabilityPicker: React.FC<AvailabilityPickerProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm space-y-6 max-w-3xl">
+    <div className="bg-white rounded-xl border border-[#E5DFD3] p-6 shadow-sm space-y-6 max-w-3xl">
       <div>
-        <h3 className="text-base font-bold text-gray-900">Weekly Operating Hours</h3>
-        <p className="text-xs text-gray-500">Configure your business working days and customer booking hours.</p>
+        <h3 className="text-base font-bold text-[#141416]">Weekly Operating Hours</h3>
+        <p className="text-xs text-[#66635B]">Configure your business working days and customer booking hours.</p>
       </div>
 
       {message && (
-        <div className="p-3 text-xs bg-indigo-50 text-indigo-800 rounded-lg border border-indigo-200 font-medium">
+        <div className="p-3 text-xs bg-[#FFF1ED] text-[#141416] rounded-lg border border-[#FAD4C8] font-medium">
           {message}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="divide-y divide-gray-100 border border-gray-200 rounded-xl overflow-hidden">
+        <div className="divide-y divide-[#EFECE4] border border-[#E5DFD3] rounded-xl overflow-hidden">
           {schedule.map((item, idx) => (
             <div
               key={item.day}
               className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
-                item.isOpen ? "bg-white" : "bg-gray-50/70"
+                item.isOpen ? "bg-white" : "bg-[#FAF8F4]/70"
               }`}
             >
               <div className="flex items-center space-x-3">
@@ -88,32 +88,32 @@ export const AvailabilityPicker: React.FC<AvailabilityPickerProps> = ({
                   type="checkbox"
                   checked={item.isOpen}
                   onChange={() => handleToggleDay(idx)}
-                  className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                  className="h-4 w-4 rounded border-[#DDD6C8] text-[#E14D2A] focus:ring-[#E14D2A]/25 cursor-pointer"
                 />
-                <span className={`text-xs font-bold ${item.isOpen ? "text-gray-900" : "text-gray-400"}`}>
+                <span className={`text-xs font-bold ${item.isOpen ? "text-[#141416]" : "text-[#8A857B]"}`}>
                   {item.day}
                 </span>
               </div>
 
               {item.isOpen ? (
                 <div className="flex items-center space-x-2 text-xs">
-                  <span className="text-gray-500">From:</span>
+                  <span className="text-[#66635B]">From:</span>
                   <input
                     type="time"
                     value={item.openTime}
                     onChange={(e) => handleTimeChange(idx, "openTime", e.target.value)}
-                    className="px-2.5 py-1.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                    className="px-2.5 py-1.5 border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-white"
                   />
-                  <span className="text-gray-400">To:</span>
+                  <span className="text-[#8A857B]">To:</span>
                   <input
                     type="time"
                     value={item.closeTime}
                     onChange={(e) => handleTimeChange(idx, "closeTime", e.target.value)}
-                    className="px-2.5 py-1.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                    className="px-2.5 py-1.5 border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-white"
                   />
                 </div>
               ) : (
-                <span className="text-xs text-gray-400 font-semibold italic">Closed for bookings</span>
+                <span className="text-xs text-[#8A857B] font-semibold italic">Closed for bookings</span>
               )}
             </div>
           ))}

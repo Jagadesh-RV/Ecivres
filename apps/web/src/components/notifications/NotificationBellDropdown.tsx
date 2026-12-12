@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { Bell, CheckCheck } from "lucide-react";
 import { client } from "../../lib/axios";
 
 export interface NotificationItem {
@@ -15,6 +16,7 @@ export const NotificationBellDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const fetchUnreadCount = async () => {
     try {
@@ -36,6 +38,13 @@ export const NotificationBellDropdown = () => {
 
   useEffect(() => {
     fetchUnreadCount();
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
   const handleToggle = () => {
@@ -56,49 +65,60 @@ export const NotificationBellDropdown = () => {
   };
 
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       <button
         onClick={handleToggle}
-        className="relative p-2 text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
+        aria-label="Toggle notifications"
+        className="relative h-9 w-9 inline-flex items-center justify-center text-[#57534E] hover:text-[#141416] rounded-full border border-[#E5DFD3] bg-white hover:bg-[#FAF8F4] transition-colors cursor-pointer"
       >
-        <span className="text-xl">🔔</span>
+        <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 bg-red-600 text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center animate-pulse">
+          <span className="absolute -top-1 -right-1 bg-[#E14D2A] text-white text-[10px] font-extrabold h-4.5 min-w-4.5 px-1 rounded-full flex items-center justify-center ring-2 ring-[#FAF8F4] animate-pulse tabular-nums">
             {unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl border border-gray-200 shadow-xl z-50 overflow-hidden">
-          <div className="p-3 border-b border-gray-100 flex items-center justify-between bg-gray-50">
-            <span className="text-xs font-bold text-gray-900">Notifications</span>
+        <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-[#E5DFD3] shadow-2xl z-50 overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#EFECE4] flex items-center justify-between bg-[#FAF8F4]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#141416]">
+              Notifications
+            </span>
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="text-[11px] font-semibold text-indigo-600 hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E14D2A] hover:underline cursor-pointer"
               >
+                <CheckCheck className="h-3 w-3" />
                 Mark all read
               </button>
             )}
           </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-gray-100">
+          <div className="max-h-72 overflow-y-auto divide-y divide-[#EFECE4]">
             {notifications.length === 0 ? (
-              <div className="p-4 text-center text-xs text-gray-400">
+              <div className="p-6 text-center text-xs text-[#8A857B]">
                 No notifications right now.
               </div>
             ) : (
               notifications.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-3 transition-colors ${
-                    item.isRead ? "bg-white" : "bg-indigo-50/40"
+                  className={`p-3.5 transition-colors ${
+                    item.isRead ? "bg-white" : "bg-[#FFF1ED]/60"
                   }`}
                 >
-                  <p className="text-xs font-bold text-gray-900">{item.title}</p>
-                  <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-2">{item.body}</p>
-                  <span className="text-[9px] text-gray-400 mt-1 block">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-bold text-[#141416]">{item.title}</p>
+                    {!item.isRead && (
+                      <span className="h-2 w-2 rounded-full bg-[#E14D2A] shrink-0 mt-1" />
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#66635B] mt-0.5 line-clamp-2 leading-relaxed">
+                    {item.body}
+                  </p>
+                  <span className="text-[10px] text-[#8A857B] mt-1.5 block font-mono">
                     {new Date(item.createdAt).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",

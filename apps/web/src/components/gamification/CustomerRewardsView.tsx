@@ -31,7 +31,7 @@ export const CustomerRewardsView: React.FC<CustomerRewardsViewProps> = ({
   return (
     <div className="w-full space-y-6">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-900 border border-purple-500/30 p-8 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#E14D2A] via-purple-950 to-[#0F1013] border border-purple-500/30 p-8 text-white shadow-2xl">
         <div className="flex justify-between items-start">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-purple-300">
@@ -39,7 +39,7 @@ export const CustomerRewardsView: React.FC<CustomerRewardsViewProps> = ({
               <span>{profile.vipTier} Member</span>
             </div>
             <h2 className="text-3xl font-extrabold">{profile.points.toLocaleString()} Loyalty Points</h2>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[#C5C1B8]">
               {profile.nextTierPointsNeeded > 0
                 ? `${profile.nextTierPointsNeeded} points to unlock GOLD tier privileges`
                 : 'Highest VIP tier unlocked! Enjoy 15% discount on all bookings.'}
@@ -53,16 +53,16 @@ export const CustomerRewardsView: React.FC<CustomerRewardsViewProps> = ({
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden mt-6">
+        <div className="w-full h-2 rounded-full bg-[#1F2127] overflow-hidden mt-6">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-purple-400"
+            className="h-full bg-gradient-to-r from-[#E14D2A] to-purple-400"
             style={{ width: `${Math.min(100, (profile.points / 2500) * 100)}%` }}
           />
         </div>
       </div>
 
       {/* Badges Collection */}
-      <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
+      <div className="p-6 rounded-3xl bg-[#141416] border border-[#26282E] space-y-4">
         <h3 className="text-lg font-bold text-white flex items-center gap-2">
           <Trophy className="w-5 h-5 text-amber-400" />
           <span>Achievement Badges</span>
@@ -72,7 +72,7 @@ export const CustomerRewardsView: React.FC<CustomerRewardsViewProps> = ({
           {profile.badges.map((b) => (
             <div
               key={b.id}
-              className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center gap-3"
+              className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] flex items-center gap-3"
             >
               <span className="text-2xl">{b.icon}</span>
               <div>
