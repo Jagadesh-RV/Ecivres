@@ -23,8 +23,8 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-500"></div>
+      <div className="flex min-h-screen items-center justify-center bg-[#121316]">
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#E14D2A]"></div>
       </div>
     );
   }
@@ -35,7 +35,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
     user?.role === "PROVIDER";
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#F6F3EC] flex flex-col">
       <ProviderHeader onToggleMobileMenu={() => setMobileOpen(!mobileOpen)} />
       <div className="flex flex-1 relative">
         <ProviderSidebar

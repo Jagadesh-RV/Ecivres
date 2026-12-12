@@ -28,17 +28,17 @@ export const ProviderServicesTable: React.FC<ProviderServicesTableProps> = ({
   onDeleteService,
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-      <div className="p-5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white rounded-2xl border border-[#E5DFD3] shadow-2xs overflow-hidden">
+      <div className="p-5 border-b border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-base font-extrabold text-slate-900">Active Service Offerings</h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h3 className="text-base font-extrabold text-[#141416]">Active Service Offerings</h3>
+          <p className="text-xs text-[#66635B] mt-0.5">
             Services listed here are live for both scheduled and instant bookings.
           </p>
         </div>
         <Link
           href="/provider/services/create"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#E14D2A] hover:bg-[#C93F1E] text-white font-bold text-xs rounded-full transition-colors shadow-xs"
         >
           <Plus className="h-3.5 w-3.5" />
           Add New Service
@@ -46,13 +46,13 @@ export const ProviderServicesTable: React.FC<ProviderServicesTableProps> = ({
       </div>
 
       {services.length === 0 ? (
-        <div className="p-10 text-center text-slate-500 text-sm">
-          No services published yet. Click <span className="font-semibold text-slate-900">+ Add New Service</span> to publish your first listing.
+        <div className="p-10 text-center text-[#66635B] text-sm">
+          No services published yet. Click <span className="font-semibold text-[#141416]">+ Add New Service</span> to publish your first listing.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm min-w-[640px]">
-            <thead className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <thead className="bg-[#FAF8F4] border-b border-[#E5DFD3] text-[11px] font-bold text-[#66635B] uppercase tracking-wider">
               <tr>
                 <th className="px-6 py-3.5">Service Listing</th>
                 <th className="px-6 py-3.5">Category</th>

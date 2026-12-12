@@ -62,13 +62,13 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   const sidebarContent = (
     <div className="flex flex-col justify-between h-full p-4">
       <div className="space-y-5">
-        <div className="px-2 py-2 flex items-center justify-between border-b border-slate-800">
+        <div className="px-2 py-2 flex items-center justify-between border-b border-[#26282E]">
           <div className="flex items-center gap-2.5">
-            <span className="h-7 w-7 rounded-lg bg-gradient-to-br from-rose-600 to-red-700 text-white flex items-center justify-center font-black text-xs">
+            <span className="h-8 w-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-black text-xs">
               E
             </span>
             <div>
-              <h2 className="text-xs font-extrabold text-white uppercase tracking-wider leading-none">
+              <h2 className="text-xs font-extrabold text-[#FAF8F4] uppercase tracking-[0.08em] leading-none">
                 EcivreS Ops
               </h2>
               <span className="text-[10px] text-rose-400 font-semibold">Governance Console</span>
@@ -77,7 +77,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
-              className="md:hidden text-slate-400 hover:text-white p-1"
+              className="md:hidden text-[#A19E95] hover:text-white p-1"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -96,20 +96,20 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 onClick={onCloseMobile}
                 className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? "bg-rose-600 text-white font-semibold shadow-sm shadow-rose-600/25"
-                    : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                    ? "bg-rose-600 text-white font-semibold shadow-sm"
+                    : "text-[#C5C1B8] hover:bg-[#1B1D22] hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
                     className={`h-4 w-4 shrink-0 ${
-                      isActive ? "text-white" : "text-slate-400 group-hover:text-white"
+                      isActive ? "text-white" : "text-[#8A857B] group-hover:text-white"
                     }`}
                   />
                   <span>{item.label}</span>
                 </div>
                 {item.badge !== undefined && (
-                  <span className="bg-amber-500 text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-amber-400 text-[#141416] text-[11px] font-bold px-2 py-0.5 rounded-full">
                     {item.badge}
                   </span>
                 )}
@@ -119,16 +119,16 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </nav>
       </div>
 
-      <div className="p-3.5 bg-slate-900 rounded-2xl border border-slate-800 mt-6">
-        <p className="text-xs text-slate-200 font-semibold">Super Admin Mode</p>
-        <p className="text-[11px] text-slate-500 mt-0.5">Governance & Audit Active</p>
+      <div className="p-3.5 bg-[#1B1D22] rounded-2xl border border-[#2A2C34] mt-6">
+        <p className="text-xs text-[#FAF8F4] font-semibold">Super Admin Mode</p>
+        <p className="text-[11px] text-[#A19E95] mt-0.5">Governance & Audit Active</p>
       </div>
     </div>
   );
 
   return (
     <>
-      <aside className="hidden md:flex flex-col w-64 bg-slate-950 text-white border-r border-slate-800 shrink-0 min-h-[calc(100vh-65px)]">
+      <aside className="hidden md:flex flex-col w-64 bg-[#0E0F12] text-white border-r border-[#26282E] shrink-0 min-h-[calc(100vh-65px)]">
         {sidebarContent}
       </aside>
 
@@ -138,7 +138,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             className="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 w-72 max-w-[82vw] bg-slate-950 text-white h-full shadow-2xl flex flex-col">
+          <aside className="relative z-10 w-72 max-w-[82vw] bg-[#0E0F12] text-white h-full shadow-2xl flex flex-col">
             {sidebarContent}
           </aside>
         </div>

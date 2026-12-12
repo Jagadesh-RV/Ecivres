@@ -346,15 +346,15 @@ export default function CustomerInstantBookingPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-white border border-slate-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl bg-white border border-[#E5DFD3] p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-0.5 rounded-full">
             ⚡ On-Demand Dispatch
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-1.5">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] mt-1.5">
             Instant Service Booking
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#66635B] mt-0.5">
             Real-time nearby provider dispatch (1 km → 40 km expansion) with live arrival tracking.
           </p>
         </div>
@@ -368,12 +368,12 @@ export default function CustomerInstantBookingPage() {
           ].map((item) => (
             <span
               key={item.num}
-              className={`px-3 py-1.5 rounded-xl font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-full font-semibold transition-colors border ${
                 step === item.num
-                  ? "bg-indigo-600 text-white shadow-xs shadow-indigo-600/20"
+                  ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
                   : step > item.num
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-slate-100 text-slate-500"
+                    ? "bg-teal-50 text-teal-800 border-teal-200"
+                    : "bg-[#FAF8F4] text-[#66635B] border-[#E5DFD3]"
               }`}
             >
               {item.num}. {item.label}
