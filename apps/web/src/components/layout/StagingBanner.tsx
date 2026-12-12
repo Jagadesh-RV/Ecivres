@@ -22,21 +22,21 @@ export function StagingBanner() {
     <div
       role="banner"
       aria-label="Environment Indicator"
-      className="bg-slate-950 text-slate-300 px-4 py-1 text-[11px] font-medium flex items-center justify-between border-b border-slate-800/80"
+      className="bg-[#141416] text-[#D6D2C9] px-4 py-1 text-[11px] font-medium flex items-center justify-between border-b border-[#26282E]"
     >
       <div className="flex items-center gap-2 mx-auto sm:mx-0">
-        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/20 text-[10px] font-bold uppercase tracking-wider">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#E14D2A]/15 text-[#FF8A6B] border border-[#E14D2A]/30 text-[10px] font-bold uppercase tracking-wider">
+          <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" />
           {env}
         </span>
         <span className="truncate">
-          EcivreS Platform Sandbox • Real-Time Instant Dispatch & Scheduled Marketplace Active
+          EcivreS Platform Sandbox · Real-Time Dispatch & Scheduled Marketplace Active
         </span>
       </div>
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        className="hidden sm:inline-flex items-center gap-1 text-slate-400 hover:text-white px-2 py-0.5 rounded text-[11px] transition-colors cursor-pointer"
+        className="hidden sm:inline-flex items-center gap-1 text-[#A19E95] hover:text-white px-2 py-0.5 rounded text-[11px] transition-colors cursor-pointer"
         aria-label="Dismiss banner"
       >
         <X className="h-3 w-3" />

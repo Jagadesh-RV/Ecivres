@@ -15,9 +15,9 @@ export const ProviderNavigator = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        headerStyle: { backgroundColor: '#0F172A' },
-        headerTitleStyle: { fontWeight: '800', color: '#FFFFFF' },
-        headerTintColor: '#F59E0B',
+        headerStyle: { backgroundColor: '#141416' },
+        headerTitleStyle: { fontWeight: '800', color: '#FAF8F4' },
+        headerTintColor: '#FF8A6B',
       }}
     >
       <Stack.Screen name="ProviderDashboard" component={ProviderDashboard} options={{ title: 'Provider Dashboard' }} />

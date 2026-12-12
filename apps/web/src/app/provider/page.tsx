@@ -52,35 +52,35 @@ export default function ProviderDashboardPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-28 rounded-2xl bg-slate-200/80" />
+        <div className="h-28 rounded-3xl bg-[#EAE4D7]" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-2xl bg-slate-200/70" />
+            <div key={i} className="h-28 rounded-2xl bg-[#EFEAE0]" />
           ))}
         </div>
-        <div className="h-72 rounded-2xl bg-slate-200/70" />
+        <div className="h-72 rounded-2xl bg-[#EFEAE0]" />
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-950 to-indigo-950 text-white p-6 sm:p-7 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="rounded-3xl obsidian-panel text-[#FAF8F4] p-6 sm:p-7 shadow-xl border border-[#26282E] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-400/25 px-2.5 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-300 bg-amber-500/15 border border-amber-400/25 px-3 py-1 rounded-full">
             Partner Command Center
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
             Provider Performance & Revenue
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-xs sm:text-sm text-[#A19E95]">
             Accept live instant dispatch offers or manage scheduled appointments across your service listings.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/provider/instant-dispatch">
-            <Button size="lg" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
+            <Button variant="accent" size="lg" className="rounded-full">
               <Zap className="h-4 w-4" />
               Open Instant Dispatch
               <ArrowRight className="h-4 w-4" />
@@ -90,7 +90,7 @@ export default function ProviderDashboardPage() {
             <Button
               size="lg"
               variant="outline"
-              className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
+              className="rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
             >
               <Plus className="h-4 w-4" />
               Add Service

@@ -17,9 +17,9 @@ export const CustomerNavigator = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        headerStyle: { backgroundColor: '#FFFFFF' },
-        headerTitleStyle: { fontWeight: '800', color: '#0F172A' },
-        headerTintColor: '#4F46E5',
+        headerStyle: { backgroundColor: '#FAF8F4' },
+        headerTitleStyle: { fontWeight: '800', color: '#141416' },
+        headerTintColor: '#E14D2A',
         headerShadowVisible: false,
       }}
     >

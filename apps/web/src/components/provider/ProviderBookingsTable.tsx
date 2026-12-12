@@ -66,11 +66,11 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-      <div className="p-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-white rounded-2xl border border-[#E5DFD3] shadow-2xs overflow-hidden">
+      <div className="p-5 border-b border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-extrabold text-slate-900">Client Booking Requests</h3>
-          <p className="text-xs text-slate-500 mt-0.5">Confirm incoming bookings, reschedule, or mark complete</p>
+          <h3 className="text-base font-extrabold text-[#141416]">Client Booking Requests</h3>
+          <p className="text-xs text-[#66635B] mt-0.5">Confirm incoming bookings, reschedule, or mark complete</p>
         </div>
         <div className="flex items-center flex-wrap gap-1.5">
           {["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"].map((st) => {
@@ -80,10 +80,10 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                   statusFilter === st
-                    ? "bg-slate-900 text-white shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200/80"
+                    ? "bg-[#141416] text-[#FAF8F4] border-[#141416]"
+                    : "bg-[#FAF8F4] text-[#66635B] border-[#E5DFD3] hover:text-[#141416]"
                 }`}
               >
                 {st} ({count})
@@ -94,13 +94,13 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-10 text-center text-slate-500 text-sm">
+        <div className="p-10 text-center text-[#66635B] text-sm">
           No client bookings found for filter <span className="font-bold">{statusFilter}</span>.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm min-w-[680px]">
-            <thead className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <thead className="bg-[#FAF8F4] border-b border-[#E5DFD3] text-[11px] font-bold text-[#66635B] uppercase tracking-wider">
               <tr>
                 <th className="px-5 py-3.5">Service</th>
                 <th className="px-5 py-3.5">Customer</th>

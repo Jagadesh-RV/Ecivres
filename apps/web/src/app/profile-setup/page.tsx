@@ -67,15 +67,15 @@ function ProfileSetupForm() {
 
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center p-4 sm:p-8 hero-mesh">
-      <div className="w-full max-w-xl rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/50 p-7 sm:p-10 space-y-6">
+      <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E5DFD3] shadow-xl shadow-black/5 p-7 sm:p-10 space-y-6">
         <div className="space-y-1.5 text-center sm:text-left">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-1 rounded-full">
             <Sparkles className="h-3.5 w-3.5" /> Account Onboarding
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141416]">
             Complete Your Workspace Profile
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-[#66635B]">
             Choose whether you want to book services or offer services on EcivreS.
           </p>
         </div>
@@ -95,13 +95,13 @@ function ProfileSetupForm() {
                   onClick={() => setRole("CUSTOMER")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     role === "CUSTOMER"
-                      ? "border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-600/20"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-[#E14D2A] bg-[#FFF1ED]/70 ring-2 ring-[#E14D2A]/20"
+                      : "border-[#E5DFD3] bg-white hover:border-[#141416]/30"
                   }`}
                 >
-                  <UserCheck className={`h-5 w-5 mb-2 ${role === "CUSTOMER" ? "text-indigo-600" : "text-slate-400"}`} />
-                  <p className="text-sm font-bold text-slate-900">Customer Account</p>
-                  <p className="text-xs text-slate-500 mt-0.5">Book instant & scheduled pros</p>
+                  <UserCheck className={`h-5 w-5 mb-2 ${role === "CUSTOMER" ? "text-[#E14D2A]" : "text-[#66635B]"}`} />
+                  <p className="text-sm font-bold text-[#141416]">Customer Account</p>
+                  <p className="text-xs text-[#66635B] mt-0.5">Book instant & scheduled pros</p>
                 </button>
               )}
               {!user?.hasProviderProfile && (
@@ -110,13 +110,13 @@ function ProfileSetupForm() {
                   onClick={() => setRole("PROVIDER")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     role === "PROVIDER"
-                      ? "border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-600/20"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-[#141416] bg-[#F4EFE6] ring-2 ring-[#141416]/15"
+                      : "border-[#E5DFD3] bg-white hover:border-[#141416]/30"
                   }`}
                 >
-                  <Briefcase className={`h-5 w-5 mb-2 ${role === "PROVIDER" ? "text-indigo-600" : "text-slate-400"}`} />
-                  <p className="text-sm font-bold text-slate-900">Service Provider</p>
-                  <p className="text-xs text-slate-500 mt-0.5">List services & accept dispatch</p>
+                  <Briefcase className={`h-5 w-5 mb-2 ${role === "PROVIDER" ? "text-[#141416]" : "text-[#66635B]"}`} />
+                  <p className="text-sm font-bold text-[#141416]">Service Provider</p>
+                  <p className="text-xs text-[#66635B] mt-0.5">List services & accept dispatch</p>
                 </button>
               )}
             </div>

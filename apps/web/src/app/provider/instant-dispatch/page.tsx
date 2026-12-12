@@ -263,42 +263,42 @@ export default function ProviderInstantDispatchPage() {
 
   return (
     <div className="space-y-6">
-      {/* Dark Command Hero */}
-      <div className="rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white p-6 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      {/* Obsidian Command Hero */}
+      <div className="rounded-3xl obsidian-panel text-[#FAF8F4] p-6 shadow-xl border border-[#26282E] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border ${
                 onlineStatus === "ONLINE"
-                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+                  ? "bg-teal-500/20 text-teal-300 border-teal-400/30"
                   : onlineStatus === "BUSY"
                     ? "bg-amber-500/20 text-amber-300 border-amber-400/30"
-                    : "bg-slate-800 text-slate-300 border-slate-700"
+                    : "bg-[#22242A] text-[#C5C1B8] border-[#32353E]"
               }`}
             >
               <span
                 className={`h-2 w-2 rounded-full ${
                   onlineStatus === "ONLINE"
-                    ? "bg-emerald-400 animate-pulse"
+                    ? "bg-teal-400 animate-pulse"
                     : onlineStatus === "BUSY"
                       ? "bg-amber-400"
-                      : "bg-slate-400"
+                      : "bg-[#8A857B]"
                 }`}
               />
               {onlineStatus} · Queue {dashboard?.metrics?.activeQueueCount || 0}/
               {dashboard?.metrics?.maxConcurrentJobs || 3}
             </span>
             {lastHeartbeat && (
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-[11px] text-[#A19E95] font-mono">
                 GPS Sync: {lastHeartbeat}
               </span>
             )}
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
-            <Zap className="h-5 w-5 text-amber-400" />
+            <Zap className="h-5 w-5 text-[#E14D2A]" />
             Instant Dispatch Console
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-xs sm:text-sm text-[#A19E95]">
             Broadcast live coordinates, manage your 1–40 km coverage zone, and accept urgent jobs in real time.
           </p>
         </div>
@@ -306,7 +306,7 @@ export default function ProviderInstantDispatchPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             size="sm"
-            className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold"
+            className="bg-teal-500 hover:bg-teal-400 text-[#141416] font-bold rounded-full"
             onClick={() => handleToggleStatus("ONLINE")}
           >
             Go Online
@@ -314,7 +314,7 @@ export default function ProviderInstantDispatchPage() {
           <Button
             size="sm"
             variant="outline"
-            className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
+            className="rounded-full bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
             onClick={() => handleToggleStatus("PAUSED")}
           >
             Pause
@@ -322,7 +322,7 @@ export default function ProviderInstantDispatchPage() {
           <Button
             size="sm"
             variant="outline"
-            className="bg-white/10 border-white/20 text-slate-200 hover:bg-white/20 hover:text-white"
+            className="rounded-full bg-white/10 border-white/20 text-[#C5C1B8] hover:bg-white/20 hover:text-white"
             onClick={() => handleToggleStatus("OFFLINE")}
           >
             Go Offline
