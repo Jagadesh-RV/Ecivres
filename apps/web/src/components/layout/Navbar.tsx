@@ -12,7 +12,6 @@ export function Navbar() {
   const pathname = usePathname();
   const { isAuthenticated, user } = useAuthStore();
 
-  // Hide global marketing navbar inside role portals where dedicated workspace headers are active
   if (
     pathname?.startsWith("/customer") ||
     pathname?.startsWith("/provider") ||
@@ -29,42 +28,43 @@ export function Navbar() {
         : "/customer";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 glass-panel">
+    <header className="sticky top-0 z-50 border-b border-[#E5DFD3] glass-panel">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-base shadow-sm shadow-indigo-600/30 group-hover:scale-105 transition-transform">
+            <span className="relative h-9 w-9 rounded-xl bg-[#141416] text-[#FAF8F4] flex items-center justify-center font-black text-base shadow-sm group-hover:scale-105 transition-transform">
               E
+              <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#E14D2A] ring-2 ring-[#F6F3EC]" />
             </span>
             <div className="flex flex-col">
-              <span className="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+              <span className="text-lg font-extrabold tracking-[-0.03em] text-[#141416] leading-none">
                 EcivreS
               </span>
-              <span className="text-[10px] font-semibold tracking-wider uppercase text-indigo-600">
-                On-Demand Marketplace
+              <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-[#E14D2A]">
+                Service Concierge
               </span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.06em] text-[#66635B]">
             <Link
               href="/customer/instant-booking"
-              className="inline-flex items-center gap-1.5 hover:text-indigo-600 transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#E14D2A] transition-colors"
             >
-              <Zap className="h-3.5 w-3.5 text-amber-500" />
+              <Zap className="h-3.5 w-3.5 text-[#E14D2A]" />
               Instant Dispatch
             </Link>
-            <Link href="/customer/services" className="hover:text-slate-900 transition-colors">
-              Scheduled Services
+            <Link href="/customer/services" className="hover:text-[#141416] transition-colors">
+              Marketplace
             </Link>
-            <Link href="/provider" className="inline-flex items-center gap-1.5 hover:text-slate-900 transition-colors">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-              Become a Partner
+            <Link href="/login/provider" className="inline-flex items-center gap-1.5 hover:text-[#141416] transition-colors">
+              <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+              Partner Portal
             </Link>
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {isAuthenticated ? (
             <>
               <Link href={portalHref} className="hidden sm:inline-flex">
@@ -88,7 +88,7 @@ export function Navbar() {
                 </Button>
               </Link>
               <Link href="/register">
-                <Button size="sm">
+                <Button variant="accent" size="sm">
                   Get Started <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>

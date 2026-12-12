@@ -54,40 +54,38 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-[calc(100vh-140px)] grid grid-cols-1 lg:grid-cols-12 hero-mesh">
-      {/* Left Brand Showcase */}
-      <div className="hidden lg:flex lg:col-span-5 bg-slate-950 text-white p-12 flex-col justify-between">
+      <div className="hidden lg:flex lg:col-span-5 obsidian-panel text-[#FAF8F4] p-12 flex-col justify-between border-r border-[#26282E]">
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#E14D2A]/15 border border-[#E14D2A]/30 px-3.5 py-1 text-xs font-bold text-[#FF8A6B]">
             <Sparkles className="h-3.5 w-3.5" /> Join EcivreS Marketplace
           </div>
-          <h2 className="text-4xl font-extrabold tracking-tight leading-tight">
+          <h2 className="text-4xl font-extrabold tracking-[-0.03em] leading-tight">
             Create your account in under 60 seconds.
           </h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            Whether you need urgent home repairs right now or want to grow your service business with real-time dispatch requests, setup starts here.
+          <p className="text-[#A19E95] text-sm leading-relaxed">
+            Book verified home & business pros on demand or onboard your service brand onto live wave dispatch.
           </p>
         </div>
 
-        <div className="space-y-3 text-sm text-slate-300">
+        <div className="space-y-3 text-sm text-[#D6D2C9]">
           {[
-            "Instant on-demand matching or scheduled calendar booking",
+            "1 → 40 km real-time instant matching or scheduled slots",
             "Create Customer or Provider profiles with custom categories",
-            "Post-service Cash & Online Stripe settlement built in",
+            "Post-service Cash & Stripe checkout built in",
           ].map((item) => (
             <div key={item} className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0" />
               <span>{item}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Right Form */}
       <div className="lg:col-span-7 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/50 p-7 sm:p-9 space-y-6">
+        <div className="w-full max-w-md rounded-3xl bg-white border border-[#E5DFD3] shadow-xl shadow-black/5 p-7 sm:p-9 space-y-6">
           <div className="space-y-1.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Create your account</h1>
-            <p className="text-sm text-slate-500">Enter your details below to begin onboarding.</p>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#141416]">Create your account</h1>
+            <p className="text-sm text-[#66635B]">Enter your details below to begin onboarding.</p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -98,55 +96,55 @@ export default function RegisterPage() {
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="name" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="name" className="text-xs font-bold text-[#141416]">
                 Full Name
               </Label>
               <div className="relative">
-                <User className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="name"
                   type="text"
                   placeholder="Alex Morgan"
                   {...register("name")}
-                  className={`h-11 pl-10 rounded-xl ${errors.name ? "border-red-500" : ""}`}
+                  className={`h-11 pl-10 rounded-xl border-[#DDD6C8] ${errors.name ? "border-red-500" : ""}`}
                 />
               </div>
               {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="email" className="text-xs font-bold text-[#141416]">
                 Email Address
               </Label>
               <div className="relative">
-                <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="email"
                   type="email"
                   placeholder="you@example.com"
                   {...register("email")}
-                  className={`h-11 pl-10 rounded-xl ${errors.email ? "border-red-500" : ""}`}
+                  className={`h-11 pl-10 rounded-xl border-[#DDD6C8] ${errors.email ? "border-red-500" : ""}`}
                 />
               </div>
               {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="password" className="text-xs font-bold text-[#141416]">
                 Password
               </Label>
               <div className="relative">
-                <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   {...register("password")}
-                  className={`h-11 pl-10 pr-10 rounded-xl ${errors.password ? "border-red-500" : ""}`}
+                  className={`h-11 pl-10 pr-10 rounded-xl border-[#DDD6C8] ${errors.password ? "border-red-500" : ""}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((p) => !p)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#66635B] hover:text-[#141416] cursor-pointer"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -155,14 +153,14 @@ export default function RegisterPage() {
               {errors.password && <p className="text-xs text-red-600">{errors.password.message}</p>}
             </div>
 
-            <Button type="submit" size="lg" className="w-full h-11 text-sm mt-2" disabled={isSubmitting}>
+            <Button type="submit" variant="accent" size="lg" className="w-full h-11 text-sm mt-2" disabled={isSubmitting}>
               {isSubmitting ? "Creating account..." : "Create Account & Continue"}
               <ArrowRight className="h-4 w-4" />
             </Button>
 
-            <p className="text-xs sm:text-sm text-center text-slate-500 pt-2">
+            <p className="text-xs sm:text-sm text-center text-[#66635B] pt-2">
               Already have an account?{" "}
-              <Link href="/login" className="text-indigo-600 hover:underline font-bold">
+              <Link href="/login/customer" className="text-[#E14D2A] hover:underline font-bold">
                 Sign in
               </Link>
             </p>
