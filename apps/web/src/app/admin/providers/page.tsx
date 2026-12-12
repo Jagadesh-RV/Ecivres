@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { client } from "../../../lib/axios";
 import { ProviderApplicationsTable, PendingProviderItem } from "../../../components/admin/ProviderApplicationsTable";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 
 export default function AdminProvidersPage() {
   const [providers, setProviders] = useState<PendingProviderItem[]>([]);
@@ -14,7 +16,7 @@ export default function AdminProvidersPage() {
       const res = await client.get("/providers");
       setProviders(res.data || []);
     } catch (err) {
-      console.error("Failed to load providers", err);
+      toast.error("Failed to load providers.");
     } finally {
       setIsLoading(false);
     }
@@ -27,35 +29,35 @@ export default function AdminProvidersPage() {
   const handleApprove = async (id: string) => {
     try {
       await client.patch(`/admin/providers/${id}/approve`);
+      toast.success("Provider approved! Instant Dispatch unlocked.");
       fetchProviders();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to approve provider");
+      toast.error(err.response?.data?.message || "Failed to approve provider");
     }
   };
 
   const handleReject = async (id: string) => {
     try {
       await client.patch(`/admin/providers/${id}/reject`);
+      toast.info("Provider verification rejected.");
       fetchProviders();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to reject provider");
+      toast.error(err.response?.data?.message || "Failed to reject provider");
     }
   };
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-red-600"></div>
-      </div>
-    );
+    return <PageSkeleton rows={3} />;
   }
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-900">Provider Onboarding & Verification</h2>
-        <p className="text-xs text-gray-500 mt-1">Review partner applications, verify business credentials, and grant marketplace publishing access.</p>
-      </div>
+      <PageHeader
+        variant="dark"
+        badge="Partner Verification"
+        title="Provider Onboarding & Verification"
+        description="Approve verified partners so they can receive live instant dispatch requests and appear with trusted badges."
+      />
 
       <ProviderApplicationsTable
         providers={providers}

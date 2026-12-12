@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
+import { Activity, Radio, AlertTriangle, Compass, RefreshCw, Sliders } from "lucide-react";
 import { instantBookingApi } from "../../../lib/api/instant-booking";
 import { Button } from "../../../components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
+import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 
 export default function AdminDispatchMonitorPage() {
   const [overview, setOverview] = useState<any>(null);
@@ -14,7 +16,6 @@ export default function AdminDispatchMonitorPage() {
   const [maxBatch, setMaxBatch] = useState<string>("5");
   const [maxConcurrentJobs, setMaxConcurrentJobs] = useState<string>("3");
   const [cancelPenaltyFee, setCancelPenaltyFee] = useState<string>("50");
-  const [saveMsg, setSaveMsg] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
   const loadOverview = useCallback(async () => {
@@ -30,7 +31,7 @@ export default function AdminDispatchMonitorPage() {
         setCancelPenaltyFee(String(p.cancelPenaltyFee ?? 50));
       }
     } catch (err) {
-      console.error("Failed loading admin dispatch overview", err);
+      toast.error("Failed loading admin dispatch telemetry.");
     } finally {
       setIsLoading(false);
     }
@@ -50,156 +51,166 @@ export default function AdminDispatchMonitorPage() {
         maxConcurrentJobs: Math.min(3, Number(maxConcurrentJobs) || 3),
         cancelPenaltyFee: Number(cancelPenaltyFee),
       });
-      setSaveMsg("Global dispatch policy updated successfully.");
+      toast.success("Global dispatch policy updated live!");
       loadOverview();
     } catch (err: any) {
-      setSaveMsg(err.response?.data?.message || "Failed updating policy");
+      toast.error(err.response?.data?.message || "Failed updating policy");
     }
   };
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[300px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-red-600" />
-      </div>
-    );
+    return <PageSkeleton rows={4} />;
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">⚡ Real-Time Instant Dispatch Monitor</h1>
-          <p className="text-xs text-gray-500 mt-1">
-            Observe live dispatch waves, radius expansion, outbox queue, provider availability, and policy rules.
+      <PageHeader
+        variant="dark"
+        badge="Real-Time Telemetry"
+        title="Instant Dispatch Control Center"
+        description="Inspect active dispatch waves, online verified providers, radius expansion, and live policy configuration."
+        action={
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              loadOverview();
+              toast.info("Telemetry refreshed.");
+            }}
+            className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Refresh Telemetry
+          </Button>
+        }
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>ACTIVE REQUESTS</span>
+            <Activity className="h-4 w-4 text-indigo-600" />
+          </div>
+          <p className="text-3xl font-extrabold text-slate-900 mt-3 tabular-nums">
+            {overview?.activeRequests?.length || 0}
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={loadOverview}>
-          🔄 Refresh Telemetry
-        </Button>
-      </div>
 
-      {saveMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
-          {saveMsg}
+        <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>ONLINE PROVIDERS</span>
+            <Radio className="h-4 w-4 text-emerald-600" />
+          </div>
+          <p className="text-3xl font-extrabold text-emerald-600 mt-3 tabular-nums">
+            {overview?.onlineProvidersCount || 0}
+          </p>
         </div>
-      )}
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="pt-5">
-            <p className="text-xs text-gray-500">Active Requests</p>
-            <p className="text-2xl font-bold">{overview?.activeRequests?.length || 0}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-5">
-            <p className="text-xs text-gray-500">Online Providers</p>
-            <p className="text-2xl font-bold text-emerald-600">
-              {overview?.onlineProvidersCount || 0}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-5">
-            <p className="text-xs text-gray-500">Unmatched / Cancelled</p>
-            <p className="text-2xl font-bold text-amber-600">
-              {overview?.recentFailures?.length || 0}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-5">
-            <p className="text-xs text-gray-500">Radius Ladder</p>
-            <p className="text-sm font-bold text-indigo-700 mt-1">
-              {(overview?.effectiveDefaultPolicy?.radiusStepsKm || [1, 3, 5, 10, 20, 40]).join(" → ")} km
-            </p>
-          </CardContent>
-        </Card>
+        <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>UNMATCHED / CANCELLED</span>
+            <AlertTriangle className="h-4 w-4 text-amber-500" />
+          </div>
+          <p className="text-3xl font-extrabold text-amber-600 mt-3 tabular-nums">
+            {overview?.recentFailures?.length || 0}
+          </p>
+        </div>
+
+        <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>RADIUS LADDER</span>
+            <Compass className="h-4 w-4 text-indigo-600" />
+          </div>
+          <p className="text-sm font-extrabold text-indigo-700 mt-4 tabular-nums">
+            {(overview?.effectiveDefaultPolicy?.radiusStepsKm || [1, 3, 5, 10, 20, 40]).join(" → ")} km
+          </p>
+        </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Dispatch Strategy & Pricing Policy</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSavePolicy} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-xs">
-            <div>
-              <label className="font-semibold text-gray-700 block mb-1">Strategy</label>
-              <select
-                value={strategy}
-                onChange={(e) => setStrategy(e.target.value as any)}
-                className="w-full h-9 px-2 rounded border border-gray-300 bg-white"
-              >
-                <option value="CONTROLLED_SIMULTANEOUS">Controlled Simultaneous</option>
-                <option value="SEQUENTIAL">Sequential</option>
-              </select>
-            </div>
-            <div>
-              <label className="font-semibold text-gray-700 block mb-1">Urgent Fee (₹)</label>
-              <input
-                type="number"
-                value={urgentFee}
-                onChange={(e) => setUrgentFee(e.target.value)}
-                className="w-full h-9 px-2 rounded border border-gray-300"
-              />
-            </div>
-            <div>
-              <label className="font-semibold text-gray-700 block mb-1">Max Offer Batch</label>
-              <input
-                type="number"
-                value={maxBatch}
-                onChange={(e) => setMaxBatch(e.target.value)}
-                className="w-full h-9 px-2 rounded border border-gray-300"
-              />
-            </div>
-            <div>
-              <label className="font-semibold text-gray-700 block mb-1">Max Queue / Provider</label>
-              <input
-                type="number"
-                min={1}
-                max={3}
-                value={maxConcurrentJobs}
-                onChange={(e) => setMaxConcurrentJobs(e.target.value)}
-                className="w-full h-9 px-2 rounded border border-gray-300"
-              />
-            </div>
-            <div className="flex flex-col justify-end">
-              <Button type="submit" size="sm">
-                Save Policy
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+        <div className="flex items-center gap-2">
+          <Sliders className="h-4 w-4 text-indigo-600" />
+          <h3 className="text-base font-extrabold text-slate-900">Dispatch Strategy & Fee Policy</h3>
+        </div>
+        <form onSubmit={handleSavePolicy} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+          <div className="lg:col-span-2">
+            <label className="font-semibold text-slate-600 block mb-1.5">Strategy</label>
+            <select
+              value={strategy}
+              onChange={(e) => setStrategy(e.target.value as any)}
+              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white font-medium"
+            >
+              <option value="CONTROLLED_SIMULTANEOUS">Controlled Simultaneous</option>
+              <option value="SEQUENTIAL">Sequential</option>
+            </select>
+          </div>
+          <div>
+            <label className="font-semibold text-slate-600 block mb-1.5">Urgent Fee (₹)</label>
+            <input
+              type="number"
+              value={urgentFee}
+              onChange={(e) => setUrgentFee(e.target.value)}
+              className="w-full h-10 px-3 rounded-xl border border-slate-200 tabular-nums"
+            />
+          </div>
+          <div>
+            <label className="font-semibold text-slate-600 block mb-1.5">Max Batch</label>
+            <input
+              type="number"
+              value={maxBatch}
+              onChange={(e) => setMaxBatch(e.target.value)}
+              className="w-full h-10 px-3 rounded-xl border border-slate-200 tabular-nums"
+            />
+          </div>
+          <div>
+            <label className="font-semibold text-slate-600 block mb-1.5">Queue / Pro</label>
+            <input
+              type="number"
+              min={1}
+              max={3}
+              value={maxConcurrentJobs}
+              onChange={(e) => setMaxConcurrentJobs(e.target.value)}
+              className="w-full h-10 px-3 rounded-xl border border-slate-200 tabular-nums"
+            />
+          </div>
+          <div className="flex flex-col justify-end">
+            <Button type="submit" size="default" className="w-full">
+              Save Policy
+            </Button>
+          </div>
+        </form>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Live Instant Booking Requests</CardTitle>
-        </CardHeader>
-        <CardContent className="divide-y text-xs">
-          {overview?.activeRequests?.length ? (
-            overview.activeRequests.map((req: any) => (
-              <div key={req.id} className="py-2.5 flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-3">
+        <h3 className="text-base font-extrabold text-slate-900">Live Instant Booking Requests</h3>
+        {overview?.activeRequests?.length ? (
+          <div className="divide-y divide-slate-100 text-xs">
+            {overview.activeRequests.map((req: any) => (
+              <div key={req.id} className="py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <strong>{req.service?.name}</strong> ({req.service?.category?.name}) —{" "}
-                  <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">
-                    {req.status}
-                  </span>
-                  <p className="text-gray-500 mt-0.5">
+                  <div className="flex items-center gap-2">
+                    <strong className="text-sm text-slate-900">{req.service?.name}</strong>
+                    <span className="text-slate-400">({req.service?.category?.name})</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[11px]">
+                      {req.status}
+                    </span>
+                  </div>
+                  <p className="text-slate-500 mt-1">
                     Customer: {req.customer?.email} · Radius: {req.currentRadiusKm} km · Offers:{" "}
                     {req.offers?.length || 0} · Assigned:{" "}
-                    {req.assignedProvider?.businessName || "Unassigned"}
+                    {req.assignedProvider?.businessName || "Matching..."}
                   </p>
                 </div>
-                <span className="font-bold">₹{req.estimatedTotal}</span>
+                <span className="text-sm font-extrabold text-slate-900 tabular-nums">
+                  ₹{req.estimatedTotal}
+                </span>
               </div>
-            ))
-          ) : (
-            <p className="text-gray-500">No active instant requests right now.</p>
-          )}
-        </CardContent>
-      </Card>
+            ))}
+          </div>
+        ) : (
+          <p className="text-xs text-slate-500 py-4">No active instant requests right now.</p>
+        )}
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Zap, ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../lib/axios";
 import { AdminStatsGrid, AdminStats } from "../../components/admin/AdminStatsGrid";
 import { ProviderApplicationsTable, PendingProviderItem } from "../../components/admin/ProviderApplicationsTable";
@@ -41,18 +42,20 @@ export default function AdminDashboardPage() {
   const handleApprove = async (id: string) => {
     try {
       await client.patch(`/admin/providers/${id}/approve`);
+      toast.success("Provider verified & unlocked for instant dispatch!");
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to approve provider");
+      toast.error(err.response?.data?.message || "Failed to approve provider");
     }
   };
 
   const handleReject = async (id: string) => {
     try {
       await client.patch(`/admin/providers/${id}/reject`);
+      toast.info("Provider verification rejected.");
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.message || "Failed to reject provider");
+      toast.error(err.response?.data?.message || "Failed to reject provider");
     }
   };
 
