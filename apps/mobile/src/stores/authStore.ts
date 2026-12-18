@@ -2,30 +2,79 @@ import { create } from 'zustand';
 import * as Keychain from 'react-native-keychain';
 import client from '../services/api/client';
 
+export type PortalScope = 'CUSTOMER' | 'PROVIDER' | 'ADMIN';
+
+const ADMIN_ROLES = new Set([
+  'ADMIN',
+  'PLATFORM_ADMIN',
+  'SUPER_ADMIN',
+  'SUPPORT_LEAD',
+  'MARKETPLACE_MANAGER',
+  'DEPARTMENT_MANAGER',
+  'MODERATOR',
+]);
+
+export function extractUserRoles(userData: any): string[] {
+  const raw: string[] = [];
+  if (typeof userData?.role === 'string') raw.push(userData.role);
+  if (Array.isArray(userData?.roles)) raw.push(...userData.roles);
+  return raw.map((r) => String(r).toUpperCase());
+}
+
+export function isPrivilegedUser(userData: any): boolean {
+  return extractUserRoles(userData).some((r) => ADMIN_ROLES.has(r));
+}
+
+function computeProfileComplete(userData: any): boolean {
+  if (!userData) return false;
+  return Boolean(
+    userData.hasCustomerProfile || userData.hasProviderProfile || isPrivilegedUser(userData),
+  );
+}
+
 interface AuthState {
   user: any | null;
+  portalScope: PortalScope | null;
   isAuthenticated: boolean;
   isProfileComplete: boolean;
   isLoading: boolean;
-  login: (userData: any, accessToken: string, refreshToken: string) => Promise<void>;
+  login: (
+    userData: any,
+    accessToken: string,
+    refreshToken: string,
+    portal?: PortalScope,
+  ) => Promise<void>;
   logout: () => Promise<void>;
   restoreSession: () => Promise<void>;
   fetchCurrentUser: () => Promise<void>;
   updateUser: (userData: any) => void;
+  setPortalScope: (portal: PortalScope | null) => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
+  portalScope: null,
   isAuthenticated: false,
   isProfileComplete: false,
   isLoading: true,
-  login: async (userData, accessToken, refreshToken) => {
-    await Keychain.setGenericPassword('auth', JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }));
-    
-    // Check if user has required profile based on their role
-    const isProfileComplete = userData.hasCustomerProfile || userData.hasProviderProfile || false;
-    
-    set({ user: userData, isAuthenticated: true, isProfileComplete, isLoading: false });
+  login: async (userData, accessToken, refreshToken, portal) => {
+    await Keychain.setGenericPassword(
+      'auth',
+      JSON.stringify({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+        portalScope: portal || null,
+      }),
+    );
+
+    const isProfileComplete = computeProfileComplete(userData);
+    set({
+      user: userData,
+      portalScope: portal || null,
+      isAuthenticated: true,
+      isProfileComplete,
+      isLoading: false,
+    });
   },
 
   logout: async () => {
@@ -41,7 +90,13 @@ export const useAuthStore = create<AuthState>((set) => ({
       // Ignore errors on logout
     } finally {
       await Keychain.resetGenericPassword();
-      set({ user: null, isAuthenticated: false, isProfileComplete: false, isLoading: false });
+      set({
+        user: null,
+        portalScope: null,
+        isAuthenticated: false,
+        isProfileComplete: false,
+        isLoading: false,
+      });
     }
   },
 
@@ -51,25 +106,49 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (credentials) {
         const tokens = JSON.parse(credentials.password);
         if (tokens.access_token) {
-          // Fetch current user from /users/me
           try {
             const response = await client.get('/users/me');
             const userData = response.data;
-            const isProfileComplete = userData.hasCustomerProfile || userData.hasProviderProfile || false;
-            set({ user: userData, isAuthenticated: true, isProfileComplete, isLoading: false });
+            const isProfileComplete = computeProfileComplete(userData);
+            set({
+              user: userData,
+              portalScope: tokens.portalScope || null,
+              isAuthenticated: true,
+              isProfileComplete,
+              isLoading: false,
+            });
           } catch {
-            // If token is invalid or request fails, logout
             await Keychain.resetGenericPassword();
-            set({ isAuthenticated: false, isProfileComplete: false, isLoading: false });
+            set({
+              portalScope: null,
+              isAuthenticated: false,
+              isProfileComplete: false,
+              isLoading: false,
+            });
           }
         } else {
-          set({ isAuthenticated: false, isProfileComplete: false, isLoading: false });
+          set({
+            portalScope: null,
+            isAuthenticated: false,
+            isProfileComplete: false,
+            isLoading: false,
+          });
         }
       } else {
-        set({ isAuthenticated: false, isProfileComplete: false, isLoading: false });
+        set({
+          portalScope: null,
+          isAuthenticated: false,
+          isProfileComplete: false,
+          isLoading: false,
+        });
       }
     } catch {
-      set({ isAuthenticated: false, isProfileComplete: false, isLoading: false });
+      set({
+        portalScope: null,
+        isAuthenticated: false,
+        isProfileComplete: false,
+        isLoading: false,
+      });
     }
   },
 
@@ -77,15 +156,17 @@ export const useAuthStore = create<AuthState>((set) => ({
     try {
       const response = await client.get('/users/me');
       const userData = response.data;
-      const isProfileComplete = userData.hasCustomerProfile || userData.hasProviderProfile || false;
+      const isProfileComplete = computeProfileComplete(userData);
       set({ user: userData, isAuthenticated: true, isProfileComplete });
     } catch {
-      // Ignore or preserve existing state
+      // Preserve existing state
     }
   },
 
   updateUser: (userData) => {
-    const isProfileComplete = userData.hasCustomerProfile || userData.hasProviderProfile || false;
+    const isProfileComplete = computeProfileComplete(userData);
     set({ user: userData, isProfileComplete });
-  }
+  },
+
+  setPortalScope: (portalScope) => set({ portalScope }),
 }));
