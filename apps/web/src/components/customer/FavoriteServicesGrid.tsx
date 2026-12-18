@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { RatingStars } from "../ui/RatingStars";
+import { resolveCategoryVisual } from "../../lib/brand-visuals";
 
 export interface FavoriteServiceItem {
   id: string;
@@ -41,9 +42,18 @@ export const FavoriteServicesGrid: React.FC<FavoriteServicesGridProps> = ({
           {services.map((item) => (
             <div
               key={item.id}
-              className="bg-card rounded-xl border border-border p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="group overflow-hidden bg-card rounded-xl border border-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
             >
               <div>
+                <div className="relative h-24 w-full overflow-hidden border-b border-border/60">
+                  <img
+                    src={resolveCategoryVisual(item.name)}
+                    alt={item.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141819]/65 via-transparent to-transparent" />
+                </div>
+                <div className="p-5 pb-0">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-semibold text-role-accent bg-role-surface px-2.5 py-1 rounded-full">
                     {item.provider?.businessName || "Verified Provider"}
@@ -67,9 +77,10 @@ export const FavoriteServicesGrid: React.FC<FavoriteServicesGridProps> = ({
                     <RatingStars rating={item.provider.rating} />
                   </div>
                 )}
+                </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-divider flex items-center justify-between">
+              <div className="m-5 mt-5 pt-4 border-t border-divider flex items-center justify-between">
                 <div>
                   <span className="text-lg font-bold text-foreground">${item.price.toFixed(2)}</span>
                   <span className="text-xs text-muted-foreground ml-1">/ {item.duration} mins</span>

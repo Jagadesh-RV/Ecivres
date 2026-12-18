@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity, Alert } from 'react-native';
 import { ScreenContainer, Card } from '../../components/ui';
-import { colors, typography, spacing } from '../../theme';
+import { typography, spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 import client from '../../services/api/client';
 
 export const ProviderAvailabilityScreen = () => {
+  const { colors } = useAppTheme('provider');
   const [schedule, setSchedule] = useState<any[]>([
     { day: 'MONDAY', isOpen: true, openTime: '09:00', closeTime: '17:00' },
     { day: 'TUESDAY', isOpen: true, openTime: '09:00', closeTime: '17:00' },
@@ -51,31 +53,44 @@ export const ProviderAvailabilityScreen = () => {
     <ScreenContainer style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.header}>
-          <Text style={styles.title}>Operating Hours</Text>
-          <Text style={styles.subtitle}>Configure working days & open hours</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Operating Hours</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Configure working days &amp; open hours for instant and scheduled requests
+          </Text>
         </View>
 
-        <Card variant="outlined" style={styles.card}>
+        <Card variant="outlined" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {schedule.map((item, idx) => (
-            <View key={item.day} style={styles.row}>
+            <View key={item.day} style={[styles.row, { borderBottomColor: colors.divider }]}>
               <View style={styles.dayCol}>
-                <Text style={item.isOpen ? styles.dayTextActive : styles.dayTextDisabled}>
+                <Text
+                  style={[
+                    styles.dayText,
+                    { color: item.isOpen ? colors.text : colors.textMuted },
+                  ]}
+                >
                   {item.day}
                 </Text>
-                <Text style={styles.timeText}>
+                <Text style={[styles.timeText, { color: colors.textMuted }]}>
                   {item.isOpen ? `${item.openTime} - ${item.closeTime}` : 'Closed'}
                 </Text>
               </View>
               <Switch
                 value={item.isOpen}
                 onValueChange={() => toggleDay(idx)}
-                trackColor={{ false: '#E5E7EB', true: colors.primary }}
+                trackColor={{ false: colors.borderStrong, true: colors.primary }}
               />
             </View>
           ))}
 
-          <TouchableOpacity style={styles.saveButton} onPress={handleSave} disabled={isSaving}>
-            <Text style={styles.saveButtonText}>{isSaving ? 'Saving...' : 'Save Schedule'}</Text>
+          <TouchableOpacity
+            style={[styles.saveButton, { backgroundColor: colors.primary }]}
+            onPress={handleSave}
+            disabled={isSaving}
+          >
+            <Text style={[styles.saveButtonText, { color: colors.onPrimary }]}>
+              {isSaving ? 'Saving...' : 'Save Schedule'}
+            </Text>
           </TouchableOpacity>
         </Card>
       </ScrollView>
@@ -84,67 +99,27 @@ export const ProviderAvailabilityScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: spacing.md,
-  },
-  scroll: {
-    paddingVertical: spacing.md,
-    gap: spacing.md,
-  },
-  header: {
-    marginBottom: spacing.xs,
-  },
-  title: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.xxl,
-    color: colors.primary,
-  },
-  subtitle: {
-    fontFamily: typography.fontFamily.medium,
-    fontSize: typography.fontSize.sm,
-    color: colors.textMuted,
-    marginTop: 2,
-  },
-  card: {
-    padding: spacing.md,
-    gap: spacing.sm,
-  },
+  container: { paddingHorizontal: spacing.md },
+  scroll: { paddingVertical: spacing.md, gap: spacing.md },
+  header: { marginBottom: spacing.xs },
+  title: { fontFamily: typography.fontFamily.bold, fontSize: typography.fontSize.xxl },
+  subtitle: { fontFamily: typography.fontFamily.medium, fontSize: typography.fontSize.sm, marginTop: 2 },
+  card: { padding: spacing.md, gap: spacing.sm },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: spacing.xs,
+    paddingVertical: spacing.xs + 2,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
   },
-  dayCol: {
-    gap: 2,
-  },
-  dayTextActive: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.sm,
-    color: colors.text,
-  },
-  dayTextDisabled: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.sm,
-    color: colors.textMuted,
-  },
-  timeText: {
-    fontFamily: typography.fontFamily.regular,
-    fontSize: typography.fontSize.xs,
-    color: colors.textMuted,
-  },
+  dayCol: { gap: 2 },
+  dayText: { fontFamily: typography.fontFamily.bold, fontSize: typography.fontSize.sm },
+  timeText: { fontFamily: typography.fontFamily.regular, fontSize: typography.fontSize.xs },
   saveButton: {
-    backgroundColor: colors.primary,
-    paddingVertical: spacing.sm,
-    borderRadius: spacing.xs,
+    paddingVertical: spacing.sm + 2,
+    borderRadius: 999,
     alignItems: 'center',
     marginTop: spacing.md,
   },
-  saveButtonText: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.xs,
-    color: '#FFFFFF',
-  },
+  saveButtonText: { fontFamily: typography.fontFamily.bold, fontSize: typography.fontSize.sm },
 });

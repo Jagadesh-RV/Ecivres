@@ -189,6 +189,49 @@ describe('BookingsService', () => {
     expect(result.status).toBe('COMPLETED');
     expect(result.payment?.status).toBe('COMPLETED');
   });
+
+  it('should verify 4-digit arrival PIN and move booking to IN_PROGRESS without leaking PIN', async () => {
+    (prisma as any).providerProfile = {
+      findUnique: jest.fn().mockResolvedValue({ id: 'p1', userId: 'prov_u1' }),
+    };
+    (prisma.booking as any).findUnique = jest.fn().mockResolvedValue({
+      id: 'b_pin_1',
+      status: 'CONFIRMED',
+      servicePin: '4829',
+      customerId: 'c1',
+      service: { providerId: 'p1', name: 'Electrical' },
+    });
+    (prisma.booking as any).update = jest.fn().mockResolvedValue({
+      id: 'b_pin_1',
+      status: 'IN_PROGRESS',
+      servicePin: '4829',
+      pinVerifiedAt: new Date('2026-12-18T10:00:00Z'),
+      customerId: 'c1',
+      service: { providerId: 'p1', name: 'Electrical' },
+    });
+
+    const result = await service.verifyPin('b_pin_1', 'prov_u1', '4829');
+    expect(result.status).toBe('IN_PROGRESS');
+    expect(result.pinVerified).toBe(true);
+    expect((result as any).servicePin).toBeUndefined();
+  });
+
+  it('should reject wrong arrival PIN', async () => {
+    (prisma as any).providerProfile = {
+      findUnique: jest.fn().mockResolvedValue({ id: 'p1', userId: 'prov_u1' }),
+    };
+    (prisma.booking as any).findUnique = jest.fn().mockResolvedValue({
+      id: 'b_pin_1',
+      status: 'CONFIRMED',
+      servicePin: '4829',
+      customerId: 'c1',
+      service: { providerId: 'p1', name: 'Electrical' },
+    });
+
+    await expect(service.verifyPin('b_pin_1', 'prov_u1', '1111')).rejects.toThrow(
+      BadRequestException,
+    );
+  });
 });
 
 

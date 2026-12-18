@@ -9,6 +9,7 @@ import { CustomerStatsGrid, CustomerStats } from "../../components/customer/Cust
 import { UpcomingAppointments } from "../../components/customer/UpcomingAppointments";
 import { CustomerBookingsTable, BookingItem } from "../../components/customer/CustomerBookingsTable";
 import { Button } from "../../components/ui/button";
+import { HERO_VISUALS } from "../../lib/brand-visuals";
 
 export default function CustomerDashboardPage() {
   const [stats, setStats] = useState<CustomerStats>({
@@ -72,8 +73,14 @@ export default function CustomerDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Obsidian Dual-Path Command Hero */}
-      <div className="rounded-3xl obsidian-panel text-[#FAF8F4] p-6 sm:p-7 shadow-xl border border-[#26282E] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
+      <div className="relative overflow-hidden rounded-3xl obsidian-panel text-[#FAF8F4] p-6 sm:p-7 shadow-xl border border-[#26282E] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <img
+          src={HERO_VISUALS.customer}
+          alt="Customer concierge backdrop"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141819]/95 via-[#141819]/80 to-[#141819]/45" />
+        <div className="relative z-10 space-y-2 max-w-xl">
           <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-teal-300 bg-teal-500/15 border border-teal-400/25 px-3 py-1 rounded-full">
             <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" />
             Ready When You Are
@@ -81,12 +88,12 @@ export default function CustomerDashboardPage() {
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
             Need help right now or planning ahead?
           </h2>
-          <p className="text-xs sm:text-sm text-[#A19E95] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#C7C9C4] leading-relaxed">
             Launch real-time 1 → 40 km instant matching to get a verified specialist fast, or browse full listings to reserve a preferred date and time.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="relative z-10 flex flex-wrap items-center gap-3">
           <Link href="/customer/instant-booking">
             <Button variant="accent" size="lg" className="rounded-full">
               <Zap className="h-4 w-4" />

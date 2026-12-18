@@ -8,6 +8,7 @@ import { client } from "../../lib/axios";
 import { AdminStatsGrid, AdminStats } from "../../components/admin/AdminStatsGrid";
 import { ProviderApplicationsTable, PendingProviderItem } from "../../components/admin/ProviderApplicationsTable";
 import { Button } from "../../components/ui/button";
+import { HERO_VISUALS } from "../../lib/brand-visuals";
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<AdminStats>({
@@ -75,16 +76,22 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl obsidian-panel text-[#FAF8F4] p-6 shadow-xl border border-[#26282E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+      <div className="relative overflow-hidden rounded-3xl obsidian-panel text-[#FAF8F4] p-6 shadow-xl border border-[#26282E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <img
+          src={HERO_VISUALS.admin}
+          alt="Platform telemetry backdrop"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141819]/95 via-[#141819]/80 to-[#141819]/50" />
+        <div className="relative z-10">
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
             Platform Governance & Telemetry
           </h2>
-          <p className="text-xs sm:text-sm text-[#A19E95] mt-1">
+          <p className="text-xs sm:text-sm text-[#C7C9C4] mt-1">
             Monitor marketplace volume, verify pending partner applications, and tune real-time dispatch policies.
           </p>
         </div>
-        <Link href="/admin/dispatch">
+        <Link href="/admin/dispatch" className="relative z-10">
           <Button size="sm" className="bg-rose-600 hover:bg-rose-500 text-white rounded-full">
             <Zap className="h-4 w-4" />
             Dispatch Monitor

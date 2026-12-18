@@ -7,6 +7,7 @@ import { client } from "../../../../../lib/axios";
 import { Button } from "../../../../../components/ui/button";
 import { PageHeader, PageSkeleton } from "../../../../../components/ui/page-header";
 import { BookingTimeline, BookingLifecycleStatus } from "../../../../../components/bookings/BookingTimeline";
+import { BookingChatPanel } from "../../../../../components/chat/BookingChatPanel";
 
 export default function CustomerBookingStatusPage() {
   const params = useParams();
@@ -101,6 +102,22 @@ export default function CustomerBookingStatusPage() {
             </span>
           </div>
 
+          {booking.servicePin && (
+            <div className="bg-role-surface border border-role-accent/30 p-4 rounded-2xl md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-role-deep block">
+                  Arrival Verification PIN
+                </span>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Share this 4-digit security code with your specialist at arrival to verify and start the service.
+                </p>
+              </div>
+              <span className="font-mono text-2xl font-extrabold tracking-[0.25em] text-role-deep bg-card border border-role-accent/30 px-4 py-2 rounded-xl text-center">
+                {booking.servicePin}
+              </span>
+            </div>
+          )}
+
           {booking.problemDescription && (
             <div className="bg-secondary p-4 rounded-2xl border border-border md:col-span-2">
               <span className="text-muted-foreground block">Problem Description</span>
@@ -153,6 +170,12 @@ export default function CustomerBookingStatusPage() {
           )}
         </div>
       </div>
+
+      <BookingChatPanel
+        bookingId={booking.id}
+        recipientId={booking.service?.provider?.userId}
+        recipientLabel={booking.service?.provider?.businessName || "Assigned Specialist"}
+      />
     </div>
   );
 }

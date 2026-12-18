@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { bookingService } from '../../services/api/bookingService';
 import { paymentService } from '../../services/api/paymentService';
 import { ReviewModal } from '../../components/ReviewModal';
-import { Alert } from 'react-native';
+import { useAppTheme } from '../../stores/themeStore';
 
 export const CustomerBookingsScreen = ({ navigation }: any) => {
+  const { colors } = useAppTheme('customer');
   const [bookings, setBookings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -80,59 +81,64 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
     const isCompleted = item.status === 'COMPLETED';
 
     return (
-      <View style={styles.card}>
+      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1 }]}>
         <View style={styles.header}>
-          <Text style={styles.serviceName}>{item.service.name}</Text>
+          <Text style={[styles.serviceName, { color: colors.text }]}>{item.service.name}</Text>
           <View style={styles.badgeRow}>
             <Text style={[
               styles.status, 
-              isPending && styles.statusPending,
-              isConfirmed && styles.statusConfirmed,
-              isCompleted && styles.statusCompleted
+              isPending && { backgroundColor: colors.warningSoft, color: colors.warning },
+              isConfirmed && { backgroundColor: colors.infoSoft, color: colors.info },
+              isCompleted && { backgroundColor: colors.successSoft, color: colors.success }
             ]}>
               {item.status}
             </Text>
             {item.payment && (
               <Text style={[
                 styles.paymentBadge,
-                item.payment.status === 'SUCCESS' ? styles.paymentSuccess : styles.paymentPending
+                item.payment.status === 'SUCCESS'
+                  ? { backgroundColor: colors.successSoft, color: colors.success }
+                  : { backgroundColor: colors.warningSoft, color: colors.warning }
               ]}>
                 {item.payment.status === 'SUCCESS' ? 'Paid' : 'Unpaid'}
               </Text>
             )}
           </View>
         </View>
-        <Text style={styles.providerName}>
-          Provider: {item.service.provider.companyName || item.service.provider.userId}
+        <Text style={[styles.providerName, { color: colors.textSecondary }]}>
+          Provider: {item.service.provider.companyName || item.service.provider.businessName || item.service.provider.userId}
         </Text>
-        <Text style={styles.date}>
+        <Text style={[styles.date, { color: colors.textMuted }]}>
           {new Date(item.scheduledAt).toLocaleString()}
         </Text>
         {item.problemDescription ? (
-          <Text style={styles.detailLine}>Issue: {item.problemDescription}</Text>
+          <Text style={[styles.detailLine, { color: colors.textSecondary }]}>Issue: {item.problemDescription}</Text>
         ) : null}
         {item.serviceAddress ? (
-          <Text style={styles.detailLine}>
+          <Text style={[styles.detailLine, { color: colors.textSecondary }]}>
             Location: {item.serviceAddress}
             {item.landmark ? ` (${item.landmark})` : ''}
           </Text>
         ) : null}
         {Array.isArray(item.photoUrls) && item.photoUrls.length > 0 ? (
-          <Text style={styles.detailLine}>Photos attached: {item.photoUrls.length}</Text>
+          <Text style={[styles.detailLine, { color: colors.textSecondary }]}>Photos attached: {item.photoUrls.length}</Text>
         ) : null}
-        <Text style={styles.price}>${item.service.price}</Text>
+        {item.servicePin && item.status !== 'COMPLETED' && item.status !== 'CANCELLED' ? (
+          <Text style={[styles.pinBadge, { backgroundColor: colors.primarySoft, color: colors.primary }]}>Arrival PIN: {item.servicePin}</Text>
+        ) : null}
+        <Text style={[styles.price, { color: colors.text }]}>${item.service.price}</Text>
 
         <View style={styles.actions}>
           <TouchableOpacity 
-            style={styles.viewButton}
+            style={[styles.viewButton, { backgroundColor: colors.surfaceSecondary }]}
             onPress={() => navigation.navigate('ServiceDetails', { serviceId: item.serviceId })}
           >
-            <Text style={styles.viewButtonText}>View Service</Text>
+            <Text style={[styles.viewButtonText, { color: colors.text }]}>View Service</Text>
           </TouchableOpacity>
 
           {isConfirmed && item.payment?.status === 'PENDING' && (
             <TouchableOpacity 
-              style={styles.payButton}
+              style={[styles.payButton, { backgroundColor: colors.success }]}
               onPress={() => handlePayBooking(item)}
             >
               <Text style={styles.payButtonText}>Pay Now</Text>
@@ -141,25 +147,25 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
 
           {(isPending || isConfirmed) && (
             <TouchableOpacity 
-              style={styles.cancelButton}
+              style={[styles.cancelButton, { backgroundColor: colors.dangerSoft }]}
               onPress={() => handleCancelBooking(item.id)}
             >
-              <Text style={styles.cancelButtonText}>Cancel</Text>
+              <Text style={[styles.cancelButtonText, { color: colors.danger }]}>Cancel</Text>
             </TouchableOpacity>
           )}
 
           {isCompleted && !item.review && (
             <TouchableOpacity 
-              style={styles.reviewButton}
+              style={[styles.reviewButton, { backgroundColor: colors.primary }]}
               onPress={() => openReviewModal(item)}
             >
-              <Text style={styles.reviewButtonText}>Leave a Review</Text>
+              <Text style={[styles.reviewButtonText, { color: colors.onPrimary }]}>Leave a Review</Text>
             </TouchableOpacity>
           )}
           
           {isCompleted && item.review && (
-            <View style={styles.reviewedBadge}>
-              <Text style={styles.reviewedText}>Reviewed</Text>
+            <View style={[styles.reviewedBadge, { borderColor: colors.border }]}>
+              <Text style={[styles.reviewedText, { color: colors.textMuted }]}>Reviewed</Text>
             </View>
           )}
         </View>
@@ -168,12 +174,12 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
   };
 
   if (loading) {
-    return <View style={styles.center}><ActivityIndicator size="large" /></View>;
+    return <View style={[styles.center, { backgroundColor: colors.background }]}><ActivityIndicator size="large" color={colors.primary} /></View>;
   }
 
   return (
-    <View style={styles.container}>
-      {error && <Text style={styles.error}>{error}</Text>}
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      {error && <Text style={[styles.error, { color: colors.danger }]}>{error}</Text>}
       <FlatList
         data={bookings}
         keyExtractor={(item) => item.id}
@@ -181,7 +187,7 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
         refreshing={refreshing}
         onRefresh={onRefresh}
         contentContainerStyle={styles.list}
-        ListEmptyComponent={<Text style={styles.empty}>You have no bookings yet.</Text>}
+        ListEmptyComponent={<Text style={[styles.empty, { color: colors.textMuted }]}>You have no bookings yet.</Text>}
       />
 
       {selectedBooking && (
@@ -228,6 +234,18 @@ const styles = StyleSheet.create({
   providerName: { fontSize: 14, color: '#4b5563', marginBottom: 4 },
   date: { fontSize: 14, color: '#6b7280', marginBottom: 6 },
   detailLine: { fontSize: 13, color: '#374151', marginBottom: 4 },
+  pinBadge: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#263D3C',
+    backgroundColor: '#DCEAE7',
+    alignSelf: 'flex-start',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+    marginBottom: 8,
+    overflow: 'hidden',
+  },
   price: { fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 12 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   viewButton: { backgroundColor: '#e5e7eb', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 },

@@ -1,14 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, CheckCircle2, Clock, Mail, XCircle, MapPin } from "lucide-react";
+import { Calendar, CheckCircle2, Clock, Mail, XCircle, MapPin, KeyRound, MessageSquare } from "lucide-react";
 import { Badge } from "../ui/badge";
 
 export interface ProviderBookingItem {
   id: string;
+  customerId?: string;
   status: "PENDING" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
   scheduledAt: string;
   bookingType?: string;
+  pinVerified?: boolean;
+  pinVerifiedAt?: string | null;
   problemDescription?: string | null;
   photoUrls?: string[] | null;
   serviceAddress?: string | null;
@@ -41,6 +44,8 @@ interface ProviderBookingsTableProps {
   onAccept?: (id: string) => void;
   onReject?: (id: string) => void;
   onReschedule?: (booking: ProviderBookingItem) => void;
+  onVerifyPin?: (booking: ProviderBookingItem) => void;
+  onOpenChat?: (booking: ProviderBookingItem) => void;
 }
 
 export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
@@ -49,6 +54,8 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
   onAccept,
   onReject,
   onReschedule,
+  onVerifyPin,
+  onOpenChat,
 }) => {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
 
@@ -80,7 +87,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
           <p className="text-xs text-muted-foreground mt-0.5">Confirm incoming bookings, reschedule, or mark complete</p>
         </div>
         <div className="flex items-center flex-wrap gap-1.5">
-          {["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"].map((st) => {
+          {["ALL", "PENDING", "CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"].map((st) => {
             const count =
               st === "ALL" ? bookings.length : bookings.filter((b) => b.status === st).length;
             return (
@@ -232,12 +239,29 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                             <Clock className="h-3.5 w-3.5" /> Reschedule
                           </button>
                         )}
-                        {b.status === "CONFIRMED" && onUpdateStatus && (
+                        {b.status === "CONFIRMED" && onVerifyPin && !b.pinVerified && (
+                          <button
+                            onClick={() => onVerifyPin(b)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-role-deep bg-role-surface hover:bg-role-soft rounded-lg transition-colors border border-role-accent/30 cursor-pointer"
+                          >
+                            <KeyRound className="h-3.5 w-3.5" /> Verify PIN
+                          </button>
+                        )}
+                        {(b.status === "CONFIRMED" || b.status === "IN_PROGRESS") && onUpdateStatus && (
                           <button
                             onClick={() => onUpdateStatus(b.id, "COMPLETED")}
                             className="px-3 py-1.5 text-xs font-semibold text-white bg-[#141416] rounded-lg hover:bg-role-strong transition-colors cursor-pointer shadow-2xs"
                           >
                             Mark Completed
+                          </button>
+                        )}
+                        {onOpenChat && (
+                          <button
+                            onClick={() => onOpenChat(b)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-foreground bg-secondary hover:bg-card rounded-lg transition-colors border border-border cursor-pointer"
+                            title="Open reservation chat"
+                          >
+                            <MessageSquare className="h-3.5 w-3.5" /> Chat
                           </button>
                         )}
                         {b.status === "COMPLETED" && (

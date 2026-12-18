@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { EcivreSLogo } from "@/components/brand/EcivreSLogo";
+import { HERO_VISUALS, resolveCategoryVisual } from "@/lib/brand-visuals";
 import {
   ArrowRight,
   Calendar,
@@ -164,19 +165,30 @@ export default function LandingPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {POPULAR_CATEGORIES.map((cat) => {
             const Icon = cat.icon;
+            const visualUrl = resolveCategoryVisual(cat.name);
             return (
               <Link
                 key={cat.name}
                 href="/customer/instant-booking"
-                className="group rounded-2xl border border-border bg-card p-5 hover:border-brand-brass hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-card hover:border-brand-brass hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
               >
-                <div className={`h-11 w-11 rounded-xl border flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${cat.tone}`}>
-                  <Icon className="h-5 w-5" />
+                <div className="relative h-28 w-full overflow-hidden border-b border-border/60">
+                  <img
+                    src={visualUrl}
+                    alt={cat.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141819]/75 via-[#141819]/15 to-transparent" />
+                  <div className={`absolute bottom-2.5 left-3 h-9 w-9 rounded-xl border backdrop-blur-sm flex items-center justify-center shadow-sm ${cat.tone}`}>
+                    <Icon className="h-4 w-4" />
+                  </div>
                 </div>
-                <h3 className="font-bold text-foreground text-sm sm:text-base">{cat.name}</h3>
-                <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-                  Instant &amp; Scheduled <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </p>
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <h3 className="font-bold text-foreground text-sm sm:text-base">{cat.name}</h3>
+                  <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                    Instant &amp; Scheduled <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </p>
+                </div>
               </Link>
             );
           })}

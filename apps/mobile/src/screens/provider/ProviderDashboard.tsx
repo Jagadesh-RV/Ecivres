@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useAuthStore } from '../../stores/authStore';
 import { reviewService } from '../../services/api/reviewService';
@@ -8,6 +8,7 @@ import { bookingService } from '../../services/api/bookingService';
 import { useAppTheme } from '../../stores/themeStore';
 import { ThemeModeSelector } from '../../components/ui';
 import { EcivreSEmblemSvg } from '../../components/brand/EcivreSLogo';
+import { HERO_VISUALS } from '../../theme/visuals';
 
 const PARTNER_WORKFLOWS = [
   { route: 'ProviderBookings', icon: '📋', title: 'Client Bookings', desc: 'Confirm requests, update status, and complete jobs.' },
@@ -80,7 +81,9 @@ export const ProviderDashboard = () => {
 
   return (
     <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.headerCard, { backgroundColor: '#252B2C' }]}>
+      <View style={[styles.headerCard, { backgroundColor: '#252B2C', overflow: 'hidden' }]}>
+        <Image source={HERO_VISUALS.provider} style={styles.heroBackdrop} resizeMode="cover" />
+        <View style={styles.heroBackdropScrim} />
         <View style={styles.headerTopRow}>
           <Text style={[styles.headerBadge, { color: '#A2BD98' }]}>PROVIDER · SAGE &amp; MOSS</Text>
           <EcivreSEmblemSvg size={32} tone="dark" />
@@ -245,6 +248,8 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 5,
   },
+  heroBackdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.24 },
+  heroBackdropScrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(20, 24, 25, 0.55)' },
   headerTopRow: {
     flexDirection: 'row',
     alignItems: 'center',

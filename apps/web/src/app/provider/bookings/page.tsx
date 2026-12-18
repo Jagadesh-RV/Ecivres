@@ -9,6 +9,7 @@ import { ProviderBookingsTable, ProviderBookingItem } from "../../../components/
 import { ProviderRescheduleModal } from "../../../components/provider/ProviderRescheduleModal";
 import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 import { Button } from "../../../components/ui/button";
+import { BookingChatPanel } from "../../../components/chat/BookingChatPanel";
 
 export default function ProviderBookingsPage() {
   const [bookings, setBookings] = useState<ProviderBookingItem[]>([]);
@@ -16,6 +17,9 @@ export default function ProviderBookingsPage() {
   const [rescheduleBooking, setRescheduleBooking] = useState<ProviderBookingItem | null>(null);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectReason, setRejectReason] = useState("");
+  const [verifyingBooking, setVerifyingBooking] = useState<ProviderBookingItem | null>(null);
+  const [pinInput, setPinInput] = useState("");
+  const [chatBooking, setChatBooking] = useState<ProviderBookingItem | null>(null);
 
   const fetchBookings = async () => {
     try {
@@ -78,6 +82,25 @@ export default function ProviderBookingsPage() {
     }
   };
 
+  const submitPinVerification = async () => {
+    if (!verifyingBooking) return;
+    if (!/^\d{4}$/.test(pinInput.trim())) {
+      toast.error("Please enter the customer's 4-digit PIN.");
+      return;
+    }
+    try {
+      await client.post(`/bookings/${verifyingBooking.id}/verify-pin`, {
+        pin: pinInput.trim(),
+      });
+      toast.success("Arrival PIN verified! Booking is now IN_PROGRESS.");
+      setVerifyingBooking(null);
+      setPinInput("");
+      fetchBookings();
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || "Invalid arrival PIN");
+    }
+  };
+
   if (isLoading) {
     return <PageSkeleton rows={3} />;
   }
@@ -108,6 +131,11 @@ export default function ProviderBookingsPage() {
           setRejectReason("");
         }}
         onReschedule={(b) => setRescheduleBooking(b)}
+        onVerifyPin={(b) => {
+          setVerifyingBooking(b);
+          setPinInput("");
+        }}
+        onOpenChat={(b) => setChatBooking(b)}
       />
 
       {rejectingId && (
@@ -143,6 +171,56 @@ export default function ProviderBookingsPage() {
           onClose={() => setRescheduleBooking(null)}
           onReschedule={handleRescheduleSubmit}
         />
+      )}
+
+      {verifyingBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141416]/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-card border border-border p-6 shadow-2xl space-y-4">
+            <h3 className="text-lg font-extrabold text-foreground">Verify Customer Arrival PIN</h3>
+            <p className="text-xs text-muted-foreground">
+              Ask the customer for their 4-digit security PIN for{" "}
+              <span className="font-bold text-foreground">{verifyingBooking.service?.name}</span> to begin work.
+            </p>
+            <input
+              type="text"
+              inputMode="numeric"
+              maxLength={4}
+              value={pinInput}
+              onChange={(e) => setPinInput(e.target.value.replace(/\D/g, "").slice(0, 4))}
+              placeholder="0000"
+              className="w-full text-center font-mono text-2xl tracking-[0.4em] p-3 rounded-xl border border-border bg-secondary text-foreground focus:outline-none focus:ring-2 focus:ring-ring/25"
+            />
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" size="sm" onClick={() => setVerifyingBooking(null)}>
+                Cancel
+              </Button>
+              <Button variant="brand" size="sm" onClick={submitPinVerification}>
+                Verify &amp; Start
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {chatBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141416]/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg space-y-3">
+            <BookingChatPanel
+              bookingId={chatBooking.id}
+              recipientId={chatBooking.customerId}
+              recipientLabel={
+                chatBooking.customer?.customerProfile?.firstName
+                  ? `${chatBooking.customer.customerProfile.firstName} ${chatBooking.customer.customerProfile.lastName || ""}`.trim()
+                  : chatBooking.customer?.email || "Customer"
+              }
+            />
+            <div className="flex justify-end">
+              <Button variant="outline" size="sm" onClick={() => setChatBooking(null)}>
+                Close Chat
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -8,6 +8,7 @@ import { client } from "../../lib/axios";
 import { ProviderStatsGrid, ProviderStats } from "../../components/provider/ProviderStatsGrid";
 import { ProviderBookingsTable, ProviderBookingItem } from "../../components/provider/ProviderBookingsTable";
 import { Button } from "../../components/ui/button";
+import { HERO_VISUALS } from "../../lib/brand-visuals";
 
 export default function ProviderDashboardPage() {
   const [stats, setStats] = useState<ProviderStats>({
@@ -65,20 +66,26 @@ export default function ProviderDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl obsidian-panel text-[#FAF8F4] p-6 sm:p-7 shadow-xl border border-[#26282E] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="space-y-1.5">
+      <div className="relative overflow-hidden rounded-3xl obsidian-panel text-[#FAF8F4] p-6 sm:p-7 shadow-xl border border-[#26282E] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <img
+          src={HERO_VISUALS.provider}
+          alt="Provider studio backdrop"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141819]/95 via-[#141819]/80 to-[#141819]/45" />
+        <div className="relative z-10 space-y-1.5">
           <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-300 bg-amber-500/15 border border-amber-400/25 px-3 py-1 rounded-full">
             Partner Command Center
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
             Provider Performance & Revenue
           </h2>
-          <p className="text-xs sm:text-sm text-[#A19E95]">
+          <p className="text-xs sm:text-sm text-[#C7C9C4]">
             Accept live instant dispatch offers or manage scheduled appointments across your service listings.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="relative z-10 flex flex-wrap items-center gap-3">
           <Link href="/provider/instant-dispatch">
             <Button variant="accent" size="lg" className="rounded-full">
               <Zap className="h-4 w-4" />

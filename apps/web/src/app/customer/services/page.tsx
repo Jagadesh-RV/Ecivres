@@ -12,6 +12,7 @@ import { CategoryFilterPills } from "../../../components/catalog/CategoryFilterP
 import { PageHeader } from "../../../components/ui/page-header";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { Button } from "../../../components/ui/button";
+import { resolveCategoryVisual } from "../../../lib/brand-visuals";
 
 export interface ServiceItem {
   id: string;
@@ -139,50 +140,62 @@ export default function CustomerServicesPage() {
           {services.map((item) => (
             <div
               key={item.id}
-              className="group bg-card rounded-2xl border border-border p-5 shadow-2xs hover:shadow-lg hover:border-role-accent transition-all duration-200 flex flex-col justify-between"
+              className="group overflow-hidden bg-card rounded-2xl border border-border shadow-2xs hover:shadow-lg hover:border-role-accent transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-foreground bg-secondary border border-border px-2.5 py-1 rounded-full truncate">
-                    {item.provider?.isVerified && (
-                      <ShieldCheck className="h-3.5 w-3.5 text-teal-600 shrink-0" />
-                    )}
-                    <span className="truncate">{item.provider?.businessName || "Verified Provider"}</span>
-                  </span>
-                  <FavoriteButton
-                    serviceId={item.id}
-                    onToggle={(isFav) =>
-                      toast.success(
-                        isFav
-                          ? `Saved "${item.name}" to Favorites`
-                          : `Removed "${item.name}" from Favorites`,
-                      )
-                    }
+                <div className="relative h-32 w-full overflow-hidden border-b border-border/60">
+                  <img
+                    src={resolveCategoryVisual(item.category?.name || item.name)}
+                    alt={item.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141819]/80 via-[#141819]/25 to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#F1F0EA] bg-[#141819]/75 border border-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full truncate">
+                      {item.provider?.isVerified && (
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#65C394] shrink-0" />
+                      )}
+                      <span className="truncate">{item.provider?.businessName || "Verified Provider"}</span>
+                    </span>
+                    <div className="rounded-full bg-[#141819]/65 backdrop-blur-sm p-0.5">
+                      <FavoriteButton
+                        serviceId={item.id}
+                        onToggle={(isFav) =>
+                          toast.success(
+                            isFav
+                              ? `Saved "${item.name}" to Favorites`
+                              : `Removed "${item.name}" from Favorites`,
+                          )
+                        }
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                {item.category?.name && (
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground mt-3">
-                    {item.category.name}
+                <div className="p-5 pb-0">
+                  {item.category?.name && (
+                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+                      {item.category.name}
+                    </p>
+                  )}
+
+                  <h3 className="text-base font-extrabold text-foreground mt-1 group-hover:text-role-accent transition-colors">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2 leading-relaxed">
+                    {item.description}
                   </p>
-                )}
 
-                <h3 className="text-base font-extrabold text-foreground mt-1 group-hover:text-role-accent transition-colors">
-                  {item.name}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2 leading-relaxed">
-                  {item.description}
-                </p>
-
-                <div className="mt-3.5 flex items-center justify-between">
-                  <RatingStars rating={4.8} />
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-role-deep bg-role-surface border border-role-accent/25 px-2.5 py-0.5 rounded-full">
-                    <Zap className="h-3 w-3" /> Instant Eligible
-                  </span>
+                  <div className="mt-3.5 flex items-center justify-between">
+                    <RatingStars rating={4.8} />
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-role-deep bg-role-surface border border-role-accent/25 px-2.5 py-0.5 rounded-full">
+                      <Zap className="h-3 w-3" /> Instant Eligible
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-divider flex items-center justify-between">
+              <div className="m-5 mt-5 pt-4 border-t border-divider flex items-center justify-between">
                 <div>
                   <span className="text-xl font-extrabold text-foreground tabular-nums">
                     ${item.price.toFixed(2)}
