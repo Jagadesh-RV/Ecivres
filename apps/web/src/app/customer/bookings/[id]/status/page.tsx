@@ -157,7 +157,7 @@ export default function CustomerBookingStatusPage() {
 
           {Array.isArray(booking.photoUrls) && booking.photoUrls.length > 0 && (
             <div className="bg-secondary p-4 rounded-2xl border border-border md:col-span-2">
-              <span className="text-muted-foreground block mb-2">Attached Photos</span>
+              <span className="text-muted-foreground block mb-2">Customer Attached Issue Photos</span>
               <div className="flex flex-wrap gap-2">
                 {booking.photoUrls.map((url: string, idx: number) => (
                   <a
@@ -171,6 +171,35 @@ export default function CustomerBookingStatusPage() {
                   </a>
                 ))}
               </div>
+            </div>
+          )}
+
+          {booking.completionProof && (
+            <div className="bg-role-surface p-4 rounded-2xl border border-role-accent/30 md:col-span-2 space-y-2">
+              <span className="text-role-deep font-bold text-xs uppercase tracking-wider block">
+                Provider Work Completion Proof
+              </span>
+              {booking.completionProof.notes && (
+                <p className="text-xs text-foreground leading-relaxed">
+                  {booking.completionProof.notes}
+                </p>
+              )}
+              {Array.isArray(booking.completionProof.photoUrls) &&
+                booking.completionProof.photoUrls.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {booking.completionProof.photoUrls.map((url: string, idx: number) => (
+                      <a
+                        key={idx}
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="h-16 w-16 rounded-xl overflow-hidden border border-role-accent/30 block"
+                      >
+                        <img src={url} alt={`Completion ${idx + 1}`} className="h-full w-full object-cover" />
+                      </a>
+                    ))}
+                  </div>
+                )}
             </div>
           )}
         </div>

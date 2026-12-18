@@ -9,6 +9,7 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { UpdateBookingStatusDto } from './dto/update-booking.dto';
 import { CancelBookingDto } from './dto/cancel-booking.dto';
 import { VerifyPinDto } from './dto/verify-pin.dto';
+import { CompleteBookingDto } from './dto/complete-booking.dto';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 
@@ -116,13 +117,18 @@ export class BookingsController {
   }
 
   @Patch(':id/complete')
-  @ApiOperation({ summary: 'Mark a booking service as completed' })
+  @ApiOperation({ summary: 'Mark a booking service as completed with optional proof photos' })
   async completeBooking(
     @CurrentUser() user: any,
     @Param('id') bookingId: string,
-    @Body() body: { notes?: string },
+    @Body() body: CompleteBookingDto,
   ) {
-    return this.bookingsService.completeBooking(bookingId, user.id, body?.notes);
+    return this.bookingsService.completeBooking(
+      bookingId,
+      user.id,
+      body?.notes,
+      ...(body?.completionPhotoUrls ? [body.completionPhotoUrls] : []),
+    );
   }
 
   @Post(':id/cancel')

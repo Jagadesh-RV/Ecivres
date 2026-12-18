@@ -172,10 +172,31 @@ export class BookingsService {
     }
 
     const isCustomer = booking.customerId === userId;
+    let completionProof: { notes?: string; photoUrls: string[]; completedAt?: Date } | null = null;
+    if ((this.prisma as any).bookingEvent?.findFirst) {
+      try {
+        const proofEvent = await this.prisma.bookingEvent.findFirst({
+          where: { bookingId: booking.id, eventType: 'COMPLETION_PROOF' },
+          orderBy: { createdAt: 'desc' },
+        });
+        if (proofEvent) {
+          const meta = (proofEvent.metadata as Record<string, any>) || {};
+          completionProof = {
+            notes: meta.notes || undefined,
+            photoUrls: Array.isArray(meta.completionPhotoUrls) ? meta.completionPhotoUrls : [],
+            completedAt: proofEvent.createdAt,
+          };
+        }
+      } catch {
+        // Optional proof lookup failure must not block booking details
+      }
+    }
+
     return {
       ...booking,
       servicePin: isCustomer ? booking.servicePin : undefined,
       pinVerified: Boolean(booking.pinVerifiedAt),
+      completionProof,
     };
   }
 
@@ -495,7 +516,12 @@ export class BookingsService {
     return updated;
   }
 
-  async completeBooking(bookingId: string, userId: string, notes?: string) {
+  async completeBooking(
+    bookingId: string,
+    userId: string,
+    notes?: string,
+    completionPhotoUrls?: string[],
+  ) {
     const booking = await this.prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
@@ -520,10 +546,15 @@ export class BookingsService {
       throw new BadRequestException('Cannot complete a cancelled booking');
     }
 
+    const sanitizedPhotos = Array.isArray(completionPhotoUrls)
+      ? completionPhotoUrls.filter((u) => typeof u === 'string' && u.trim().length > 0).slice(0, 4)
+      : [];
+
     const updated = await this.prisma.booking.update({
       where: { id: bookingId },
       data: {
         status: 'COMPLETED',
+        completedAt: new Date(),
         payment: booking.payment
           ? {
               update: {
@@ -537,6 +568,30 @@ export class BookingsService {
         payment: true,
       },
     });
+
+    if (
+      (sanitizedPhotos.length > 0 || notes?.trim()) &&
+      (this.prisma as any).bookingEvent?.create
+    ) {
+      try {
+        await this.prisma.bookingEvent.create({
+          data: {
+            bookingId,
+            actorUserId: userId,
+            actorRole: booking.customerId === userId ? 'CUSTOMER' : 'PROVIDER',
+            eventType: 'COMPLETION_PROOF',
+            fromStatus: booking.status,
+            toStatus: 'COMPLETED',
+            metadata: {
+              notes: notes?.trim() || null,
+              completionPhotoUrls: sanitizedPhotos,
+            },
+          },
+        });
+      } catch (err) {
+        console.error('Failed to persist completion proof event', err);
+      }
+    }
 
     try {
       await this.notificationsService.create(
