@@ -22,7 +22,7 @@ export interface ChatMessageItem {
   id: string;
   bookingId?: string;
   senderId: string;
-  recipientId?: string;
+  recipientId: string;
   content: string;
   isRead: boolean;
   createdAt: Date | string;
@@ -73,7 +73,7 @@ export class ChatService {
       id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       bookingId: dto.bookingId,
       senderId,
-      recipientId: resolvedRecipientId,
+      recipientId: resolvedRecipientId || '',
       content: trimmed,
       isRead: false,
       createdAt: new Date(),
@@ -97,7 +97,7 @@ export class ChatService {
           id: persisted.id,
           bookingId: dto.bookingId,
           senderId,
-          recipientId: resolvedRecipientId,
+          recipientId: resolvedRecipientId || '',
           content: trimmed,
           isRead: false,
           createdAt: persisted.createdAt,
@@ -149,7 +149,7 @@ export class ChatService {
               id: ev.id,
               bookingId: ev.bookingId || bookingId,
               senderId: ev.actorUserId || '',
-              recipientId: meta.recipientId || undefined,
+              recipientId: String(meta.recipientId || ''),
               content: String(meta.content || ''),
               isRead: false,
               createdAt: ev.createdAt,
