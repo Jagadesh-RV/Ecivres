@@ -75,10 +75,10 @@ export const FavoriteServicesGrid: React.FC<FavoriteServicesGridProps> = ({
                   <span className="text-xs text-muted-foreground ml-1">/ {item.duration} mins</span>
                 </div>
                 <Link
-                  href={`/services/${item.id}`}
+                  href={`/customer/services/${item.id}`}
                   className="px-3.5 py-1.5 bg-[#141416] hover:bg-role-strong text-white font-semibold text-xs rounded-lg transition-colors shadow-sm"
                 >
-                  Book Now
+                  Schedule Now
                 </Link>
               </div>
             </div>

@@ -100,6 +100,57 @@ export default function CustomerBookingStatusPage() {
               {booking.status}
             </span>
           </div>
+
+          {booking.problemDescription && (
+            <div className="bg-secondary p-4 rounded-2xl border border-border md:col-span-2">
+              <span className="text-muted-foreground block">Problem Description</span>
+              <span className="font-medium text-foreground text-sm mt-1 block">
+                {booking.problemDescription}
+              </span>
+            </div>
+          )}
+
+          {booking.serviceAddress && (
+            <div className="bg-secondary p-4 rounded-2xl border border-border md:col-span-2">
+              <span className="text-muted-foreground block">Service Address &amp; Location</span>
+              <span className="font-semibold text-foreground text-sm mt-1 block">
+                {booking.serviceAddress}
+                {booking.landmark ? ` (${booking.landmark})` : ""}
+              </span>
+              {booking.instructions && (
+                <span className="text-muted-foreground block mt-1">Notes: {booking.instructions}</span>
+              )}
+              {typeof booking.customerLat === "number" && typeof booking.customerLng === "number" && (
+                <a
+                  href={`https://www.openstreetmap.org/?mlat=${booking.customerLat}&mlon=${booking.customerLng}#map=16/${booking.customerLat}/${booking.customerLng}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-role-accent font-semibold hover:underline inline-block mt-1"
+                >
+                  View Map Pin ({booking.customerLat.toFixed(4)}, {booking.customerLng.toFixed(4)}) →
+                </a>
+              )}
+            </div>
+          )}
+
+          {Array.isArray(booking.photoUrls) && booking.photoUrls.length > 0 && (
+            <div className="bg-secondary p-4 rounded-2xl border border-border md:col-span-2">
+              <span className="text-muted-foreground block mb-2">Attached Photos</span>
+              <div className="flex flex-wrap gap-2">
+                {booking.photoUrls.map((url: string, idx: number) => (
+                  <a
+                    key={idx}
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-16 w-16 rounded-xl overflow-hidden border border-border block"
+                  >
+                    <img src={url} alt={`Issue ${idx + 1}`} className="h-full w-full object-cover" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
