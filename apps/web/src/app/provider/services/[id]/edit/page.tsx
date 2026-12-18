@@ -95,7 +95,7 @@ export default function EditServicePage() {
         <form onSubmit={handleSubmit(onSubmit)}>
           <CardContent className="space-y-6">
             {error && (
-              <div className="p-3 text-sm text-red-500 bg-red-50 rounded-md border border-red-200">
+              <div className="p-3 text-sm text-red-500 bg-[var(--status-error-soft)] rounded-md border border-[var(--status-error)]/30">
                 {error}
               </div>
             )}

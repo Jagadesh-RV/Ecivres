@@ -27,28 +27,28 @@ export const ServiceFilterBar: React.FC<ServiceFilterBarProps> = ({
   onResetFilters,
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-[#E5DFD3] p-4 shadow-2xs">
+    <div className="bg-card rounded-2xl border border-border p-4 shadow-2xs">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
         <div className="relative flex-1 w-full">
-          <Search className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Search verified electricians, movers, cleaning, plumbing..."
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 text-xs sm:text-sm bg-[#FAF8F4] border border-[#E5DFD3] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 focus:border-[#E14D2A] transition-colors"
+            className="w-full h-10 pl-10 pr-4 text-xs sm:text-sm bg-secondary border border-border rounded-xl focus:bg-card focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 focus:border-[#E14D2A] transition-colors"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between sm:justify-start">
-          <div className="flex items-center gap-1.5 bg-[#FAF8F4] px-3 py-1.5 rounded-xl border border-[#E5DFD3]">
-            <span className="text-[11px] font-semibold text-[#66635B] shrink-0">Price $</span>
+          <div className="flex items-center gap-1.5 bg-secondary px-3 py-1.5 rounded-xl border border-border">
+            <span className="text-[11px] font-semibold text-muted-foreground shrink-0">Price $</span>
             <input
               type="number"
               placeholder="Min"
               value={minPrice}
               onChange={(e) => onMinPriceChange(e.target.value)}
-              className="w-16 px-2 py-1 text-xs bg-white border border-[#E5DFD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 tabular-nums"
+              className="w-16 px-2 py-1 text-xs bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 tabular-nums"
               min={0}
             />
             <span className="text-xs text-[#A19E95]">–</span>
@@ -57,17 +57,17 @@ export const ServiceFilterBar: React.FC<ServiceFilterBarProps> = ({
               placeholder="Max"
               value={maxPrice}
               onChange={(e) => onMaxPriceChange(e.target.value)}
-              className="w-16 px-2 py-1 text-xs bg-white border border-[#E5DFD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 tabular-nums"
+              className="w-16 px-2 py-1 text-xs bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 tabular-nums"
               min={0}
             />
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#FAF8F4] px-3 py-1.5 rounded-xl border border-[#E5DFD3]">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[#66635B]" />
+          <div className="flex items-center gap-1.5 bg-secondary px-3 py-1.5 rounded-xl border border-border">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
             <select
               value={sortBy}
               onChange={(e) => onSortByChange(e.target.value)}
-              className="text-xs font-semibold text-[#141416] bg-transparent focus:outline-none cursor-pointer"
+              className="text-xs font-semibold text-foreground bg-transparent focus:outline-none cursor-pointer"
             >
               <option value="newest">Newest First</option>
               <option value="price_asc">Price: Low to High</option>
@@ -79,7 +79,7 @@ export const ServiceFilterBar: React.FC<ServiceFilterBarProps> = ({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#66635B] hover:text-[#141416] bg-white border border-[#E5DFD3] hover:bg-[#FAF8F4] rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground bg-card border border-border hover:bg-secondary rounded-xl transition-colors cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset

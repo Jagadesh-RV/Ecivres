@@ -47,18 +47,18 @@ export const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#E5DFD3] p-6 shadow-sm space-y-4 max-w-2xl">
+    <div className="bg-card rounded-xl border border-border p-6 shadow-sm space-y-4 max-w-2xl">
       <div>
-        <h3 className="text-base font-bold text-[#141416]">Personal Information</h3>
-        <p className="text-xs text-[#66635B]">Update your name and primary contact details for booking receipts.</p>
+        <h3 className="text-base font-bold text-foreground">Personal Information</h3>
+        <p className="text-xs text-muted-foreground">Update your name and primary contact details for booking receipts.</p>
       </div>
 
       {message && (
         <div
           className={`p-3 text-xs rounded-lg border ${
             message.type === "success"
-              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-              : "bg-red-50 text-red-800 border-red-200"
+              ? "bg-[var(--status-success-soft)] text-[var(--status-success)] border-[var(--status-success)]/30"
+              : "bg-[var(--status-error-soft)] text-[var(--status-error)] border-[var(--status-error)]/30"
           }`}
         >
           {message.text}
@@ -68,36 +68,36 @@ export const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#3F3C36]">First Name</label>
+            <label className="text-xs font-semibold text-text-secondary">First Name</label>
             <input
               type="text"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
+              className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
               required
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#3F3C36]">Last Name</label>
+            <label className="text-xs font-semibold text-text-secondary">Last Name</label>
             <input
               type="text"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
+              className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
               required
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-[#3F3C36]">Phone Number</label>
+          <label className="text-xs font-semibold text-text-secondary">Phone Number</label>
           <input
             type="tel"
             placeholder="+1 (555) 000-0000"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
+            className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
           />
         </div>
 

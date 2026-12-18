@@ -13,7 +13,7 @@ export const DocumentPreviewViewer: React.FC<DocumentPreviewViewerProps> = ({
 }) => {
   return (
     <div className="p-4 bg-[#141416] text-white rounded-xl space-y-3 font-mono">
-      <div className="flex items-center justify-between text-xs text-[#8A857B]">
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>OCR Intelligence Extractor ({documentType})</span>
         <span className="text-emerald-400">Confidence: {(confidence * 100).toFixed(0)}%</span>
       </div>

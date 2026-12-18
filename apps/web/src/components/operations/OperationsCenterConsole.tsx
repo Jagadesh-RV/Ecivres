@@ -19,15 +19,15 @@ export const OperationsCenterConsole: React.FC<OperationsCenterConsoleProps> = (
       </div>
       <div className="grid grid-cols-3 gap-4 text-center">
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">Active Incidents</p>
+          <p className="text-xs text-muted-foreground">Active Incidents</p>
           <p className="text-xl font-bold text-amber-400">{openIncidentsCount}</p>
         </div>
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">SLA Compliance</p>
+          <p className="text-xs text-muted-foreground">SLA Compliance</p>
           <p className="text-xl font-bold text-emerald-400">{slaCompliancePercent}</p>
         </div>
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">Queue Status</p>
+          <p className="text-xs text-muted-foreground">Queue Status</p>
           <p className="text-xl font-bold text-sky-400">{queueStatus}</p>
         </div>
       </div>

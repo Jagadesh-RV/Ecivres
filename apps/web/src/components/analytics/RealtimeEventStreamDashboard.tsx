@@ -19,16 +19,16 @@ export const RealtimeEventStreamDashboard: React.FC<RealtimeEventStreamDashboard
       </div>
       <div className="grid grid-cols-3 gap-4 text-center">
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">Throughput</p>
+          <p className="text-xs text-muted-foreground">Throughput</p>
           <p className="text-xl font-bold text-sky-400">{eventsPerMinute} EPM</p>
         </div>
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">Conversion Rate</p>
+          <p className="text-xs text-muted-foreground">Conversion Rate</p>
           <p className="text-xl font-bold text-emerald-400">{conversionRatePercent}</p>
         </div>
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">24h GMV</p>
-          <p className="text-xl font-bold text-[#E14D2A]">${grossMarketplaceVolumeUSD.toLocaleString()}</p>
+          <p className="text-xs text-muted-foreground">24h GMV</p>
+          <p className="text-xl font-bold text-role-accent">${grossMarketplaceVolumeUSD.toLocaleString()}</p>
         </div>
       </div>
     </div>

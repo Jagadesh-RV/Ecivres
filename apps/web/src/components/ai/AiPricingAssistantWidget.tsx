@@ -59,22 +59,22 @@ export const AiPricingAssistantWidget: React.FC<AiPricingAssistantWidgetProps> =
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Current vs Recommended */}
         <div className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] space-y-3">
-          <div className="flex justify-between items-center text-xs text-[#8A857B]">
+          <div className="flex justify-between items-center text-xs text-muted-foreground">
             <span>Base List Price</span>
             <span className="font-semibold text-[#E5DFD3]">${pricing.basePrice}</span>
           </div>
           <div className="flex justify-between items-center text-sm font-bold">
-            <span className="text-[#E14D2A]">AI Optimal Surge Price</span>
+            <span className="text-role-accent">AI Optimal Surge Price</span>
             <span className="text-xl text-emerald-400 font-extrabold">${pricing.recommendedPrice}</span>
           </div>
-          <div className="text-[11px] text-[#8A857B] pt-2 border-t border-[#26282E]">
+          <div className="text-[11px] text-muted-foreground pt-2 border-t border-[#26282E]">
             Estimated Profit Margin: <span className="text-emerald-400 font-bold">{pricing.estimatedProfitMargin}%</span>
           </div>
         </div>
 
         {/* Competitor Benchmark */}
         <div className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] space-y-2">
-          <div className="text-xs text-[#8A857B] font-semibold">Competitor Regional Benchmark</div>
+          <div className="text-xs text-muted-foreground font-semibold">Competitor Regional Benchmark</div>
           <div className="flex justify-between text-xs text-[#C5C1B8] pt-1">
             <span>Min: ${pricing.competitorMin}</span>
             <span className="font-bold text-amber-400">Avg: ${pricing.competitorAvg}</span>
@@ -92,10 +92,10 @@ export const AiPricingAssistantWidget: React.FC<AiPricingAssistantWidgetProps> =
 
       {/* AI Reasoning Points */}
       <div className="space-y-2">
-        <div className="text-xs font-semibold text-[#8A857B]">Why this price point?</div>
+        <div className="text-xs font-semibold text-muted-foreground">Why this price point?</div>
         {pricing.reasoning.map((r, idx) => (
           <div key={idx} className="flex items-center gap-2 text-xs text-[#C5C1B8]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E14D2A]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-role-accent" />
             <span>{r}</span>
           </div>
         ))}
@@ -108,7 +108,7 @@ export const AiPricingAssistantWidget: React.FC<AiPricingAssistantWidgetProps> =
         className={`w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
           applied
             ? 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/30'
-            : 'bg-[#141416] hover:bg-[#E14D2A] text-white shadow-lg shadow-[#141416]/15'
+            : 'bg-[#141416] hover:bg-role-accent text-white shadow-lg shadow-[#141416]/15'
         }`}
       >
         {applied ? (

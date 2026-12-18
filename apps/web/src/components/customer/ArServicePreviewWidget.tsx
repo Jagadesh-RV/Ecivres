@@ -25,7 +25,7 @@ export const ArServicePreviewWidget: React.FC<ArServicePreviewWidgetProps> = ({
     <div className="w-full p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white space-y-4 shadow-xl">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Box className="w-5 h-5 text-[#E14D2A]" />
+          <Box className="w-5 h-5 text-role-accent" />
           <h3 className="text-lg font-bold">Augmented Reality (AR) Preview</h3>
         </div>
         <span className="px-3 py-1 rounded-full bg-[#E14D2A]/15 text-[#FF8A6B] text-xs font-bold">
@@ -39,18 +39,18 @@ export const ArServicePreviewWidget: React.FC<ArServicePreviewWidgetProps> = ({
 
       <div className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl bg-[#E14D2A]/15 text-[#E14D2A]">
+          <div className="p-3 rounded-xl bg-[#E14D2A]/15 text-role-accent">
             <Smartphone className="w-6 h-6" />
           </div>
           <div>
             <div className="text-xs font-bold text-white">3D Spatial Model Ready</div>
-            <div className="text-[10px] text-[#8A857B]">iOS Quick Look USDZ / Android WebXR</div>
+            <div className="text-[10px] text-muted-foreground">iOS Quick Look USDZ / Android WebXR</div>
           </div>
         </div>
 
         <button
           onClick={handleLaunch}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-md"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-role-accent text-white text-xs font-bold transition-all shadow-md"
         >
           <Eye className="w-4 h-4" />
           <span>{active ? 'AR Active' : 'Launch 3D Room View'}</span>

@@ -29,24 +29,24 @@ export default function AdminAuditPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#141416]">Platform Security & Operational Audit Log</h1>
-        <p className="text-xs text-[#66635B] mt-1">
+        <h1 className="text-2xl font-bold text-foreground">Platform Security & Operational Audit Log</h1>
+        <p className="text-xs text-muted-foreground mt-1">
           Immutable audit trail for compliance, role actions, and verification events.
         </p>
       </div>
 
       {error && (
-        <div className="p-3 text-xs bg-red-50 text-red-800 rounded-lg border border-red-200">
+        <div className="p-3 text-xs bg-[var(--status-error-soft)] text-[var(--status-error)] rounded-lg border border-[var(--status-error)]/30">
           {error}
         </div>
       )}
 
       {isLoading ? (
-        <div className="py-12 text-center text-xs text-[#66635B]">
+        <div className="py-12 text-center text-xs text-muted-foreground">
           Loading audit logs...
         </div>
       ) : logs.length === 0 ? (
-        <div className="bg-white rounded-xl border border-[#E5DFD3] p-8 text-center text-xs text-[#66635B]">
+        <div className="bg-card rounded-xl border border-border p-8 text-center text-xs text-muted-foreground">
           No operational audit logs recorded yet.
         </div>
       ) : (

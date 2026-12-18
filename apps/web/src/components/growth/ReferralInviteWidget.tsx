@@ -44,8 +44,8 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
       {/* Code Display & Action */}
       <div className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] flex items-center justify-between">
         <div>
-          <div className="text-[10px] text-[#66635B] uppercase font-bold">Your Referral Code</div>
-          <div className="text-xl font-extrabold text-[#E14D2A] tracking-wider">{referralCode}</div>
+          <div className="text-[10px] text-muted-foreground uppercase font-bold">Your Referral Code</div>
+          <div className="text-xl font-extrabold text-role-accent tracking-wider">{referralCode}</div>
         </div>
 
         <div className="flex gap-2">
@@ -57,7 +57,7 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-md"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-role-accent text-white text-xs font-bold transition-all shadow-md"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copied Link' : 'Copy Share Link'}</span>
@@ -67,9 +67,9 @@ export const ReferralInviteWidget: React.FC<ReferralInviteWidgetProps> = ({
 
       {/* QR Code Modal/Expandable */}
       {showQr && (
-        <div className="p-4 rounded-2xl bg-white text-[#141416] flex flex-col items-center space-y-2 shadow-xl animate-fade-in">
+        <div className="p-4 rounded-2xl bg-card text-foreground flex flex-col items-center space-y-2 shadow-xl animate-fade-in">
           <img src={qrCodeUrl} alt="Referral QR Code" className="w-40 h-40" />
-          <span className="text-xs font-bold text-[#3F3C36]">Scan to claim $25 credit</span>
+          <span className="text-xs font-bold text-text-secondary">Scan to claim $25 credit</span>
         </div>
       )}
 

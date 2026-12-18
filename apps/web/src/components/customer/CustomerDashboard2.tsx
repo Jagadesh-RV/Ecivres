@@ -45,7 +45,7 @@ export const CustomerDashboard2: React.FC<CustomerDashboard2Props> = ({
           {continueBooking && (
             <div className="mt-4 flex items-center justify-between p-4 rounded-2xl bg-[#E14D2A]/15 border border-[#E14D2A]/40 backdrop-blur-md">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-[#E14D2A] text-white">
+                <div className="p-2 rounded-xl bg-role-accent text-white">
                   <Clock className="w-5 h-5 animate-pulse" />
                 </div>
                 <div>
@@ -65,7 +65,7 @@ export const CustomerDashboard2: React.FC<CustomerDashboard2Props> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <Zap className="w-5 h-5 text-[#E14D2A]" />
+            <Zap className="w-5 h-5 text-role-accent" />
             <span>AI Quick Actions</span>
           </h3>
         </div>
@@ -76,10 +76,10 @@ export const CustomerDashboard2: React.FC<CustomerDashboard2Props> = ({
               onClick={() => onActionClick?.(qa)}
               className="p-5 rounded-2xl bg-[#141416]/80 border border-[#26282E] hover:border-[#E14D2A]/50 hover:bg-[#1C1D22]/60 text-left transition-all group flex items-center justify-between shadow-lg"
             >
-              <span className="text-sm font-semibold text-[#E5DFD3] group-hover:text-[#E14D2A]">
+              <span className="text-sm font-semibold text-[#E5DFD3] group-hover:text-role-accent">
                 {qa.label}
               </span>
-              <ShieldAlert className="w-4 h-4 text-[#66635B] group-hover:text-[#E14D2A]" />
+              <ShieldAlert className="w-4 h-4 text-muted-foreground group-hover:text-role-accent" />
             </button>
           ))}
         </div>

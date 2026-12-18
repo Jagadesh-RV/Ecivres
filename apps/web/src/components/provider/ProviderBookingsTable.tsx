@@ -66,11 +66,11 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5DFD3] shadow-2xs overflow-hidden">
-      <div className="p-5 border-b border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-card rounded-2xl border border-border shadow-2xs overflow-hidden">
+      <div className="p-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-extrabold text-[#141416]">Client Booking Requests</h3>
-          <p className="text-xs text-[#66635B] mt-0.5">Confirm incoming bookings, reschedule, or mark complete</p>
+          <h3 className="text-base font-extrabold text-foreground">Client Booking Requests</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">Confirm incoming bookings, reschedule, or mark complete</p>
         </div>
         <div className="flex items-center flex-wrap gap-1.5">
           {["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"].map((st) => {
@@ -82,8 +82,8 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                   statusFilter === st
-                    ? "bg-[#141416] text-[#FAF8F4] border-[#141416]"
-                    : "bg-[#FAF8F4] text-[#66635B] border-[#E5DFD3] hover:text-[#141416]"
+                    ? "bg-role-accent text-role-on-accent border-role-accent"
+                    : "bg-secondary text-muted-foreground border-border hover:text-foreground"
                 }`}
               >
                 {st} ({count})
@@ -94,13 +94,13 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-10 text-center text-[#66635B] text-sm">
+        <div className="p-10 text-center text-muted-foreground text-sm">
           No client bookings found for filter <span className="font-bold">{statusFilter}</span>.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm min-w-[680px]">
-            <thead className="bg-[#FAF8F4] border-b border-[#E5DFD3] text-[11px] font-bold text-[#66635B] uppercase tracking-wider">
+            <thead className="bg-secondary border-b border-border text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
               <tr>
                 <th className="px-5 py-3.5">Service</th>
                 <th className="px-5 py-3.5">Customer</th>
@@ -110,7 +110,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE4]">
+            <tbody className="divide-y divide-divider">
               {filtered.map((b) => {
                 const customerName = b.customer?.customerProfile?.firstName
                   ? `${b.customer.customerProfile.firstName} ${b.customer.customerProfile.lastName || ""}`.trim()
@@ -118,34 +118,34 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                 const customerEmail = b.customer?.email || b.customer?.user?.email;
 
                 return (
-                  <tr key={b.id} className="hover:bg-[#FAF8F4] transition-colors">
+                  <tr key={b.id} className="hover:bg-secondary transition-colors">
                     <td className="px-5 py-4">
-                      <p className="font-bold text-[#141416]">{b.service?.name || "Service Listing"}</p>
+                      <p className="font-bold text-foreground">{b.service?.name || "Service Listing"}</p>
                       {b.bookingType === "INSTANT" && (
-                        <span className="text-[10px] font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold uppercase text-[var(--status-warning)] bg-[var(--status-warning-soft)] px-2 py-0.5 rounded-full">
                           ⚡ Instant
                         </span>
                       )}
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-full bg-[#FFF1ED] text-[#C93F1E] border border-[#FAD4C8] flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                        <div className="h-8 w-8 rounded-full bg-role-surface text-role-deep border border-role-accent/25 flex items-center justify-center font-bold text-xs uppercase shrink-0">
                           {(customerName || customerEmail || "CU").substring(0, 2)}
                         </div>
                         <div className="min-w-0">
                           {customerName && (
-                            <p className="font-semibold text-[#141416] text-xs truncate">{customerName}</p>
+                            <p className="font-semibold text-foreground text-xs truncate">{customerName}</p>
                           )}
-                          <p className="text-xs text-[#66635B] inline-flex items-center gap-1 truncate">
+                          <p className="text-xs text-muted-foreground inline-flex items-center gap-1 truncate">
                             <Mail className="h-3 w-3 shrink-0" />
                             {customerEmail || "Customer"}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-4 text-xs text-[#57534E]">
+                    <td className="px-5 py-4 text-xs text-text-secondary">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-[#8A857B]" />
+                        <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                         {new Date(b.scheduledAt).toLocaleDateString("en-US", {
                           month: "short",
                           day: "numeric",
@@ -155,7 +155,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                         })}
                       </span>
                     </td>
-                    <td className="px-5 py-4 font-extrabold text-[#141416] tabular-nums">
+                    <td className="px-5 py-4 font-extrabold text-foreground tabular-nums">
                       ${b.service?.price?.toFixed(2) || "0.00"}
                     </td>
                     <td className="px-5 py-4">
@@ -173,7 +173,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                             </button>
                             <button
                               onClick={() => (onReject ? onReject(b.id) : onUpdateStatus?.(b.id, "CANCELLED"))}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[var(--status-error)] bg-[var(--status-error-soft)] hover:bg-red-100 rounded-lg transition-colors border border-[var(--status-error)]/30 cursor-pointer"
                             >
                               <XCircle className="h-3.5 w-3.5" /> Reject
                             </button>
@@ -182,7 +182,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                         {(b.status === "PENDING" || b.status === "CONFIRMED") && onReschedule && (
                           <button
                             onClick={() => onReschedule(b)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors border border-amber-200 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[var(--status-warning)] bg-[var(--status-warning-soft)] hover:bg-amber-100 rounded-lg transition-colors border border-[var(--status-warning)]/30 cursor-pointer"
                           >
                             <Clock className="h-3.5 w-3.5" /> Reschedule
                           </button>
@@ -190,7 +190,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                         {b.status === "CONFIRMED" && onUpdateStatus && (
                           <button
                             onClick={() => onUpdateStatus(b.id, "COMPLETED")}
-                            className="px-3 py-1.5 text-xs font-semibold text-white bg-[#141416] rounded-lg hover:bg-[#C93F1E] transition-colors cursor-pointer shadow-2xs"
+                            className="px-3 py-1.5 text-xs font-semibold text-white bg-[#141416] rounded-lg hover:bg-role-strong transition-colors cursor-pointer shadow-2xs"
                           >
                             Mark Completed
                           </button>

@@ -57,7 +57,7 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
 
   if (!service) {
     return (
-      <div className="p-8 text-center text-[#66635B] text-sm rounded-3xl bg-white border border-[#E5DFD3]">
+      <div className="p-8 text-center text-muted-foreground text-sm rounded-3xl bg-card border border-border">
         Service listing not found.
       </div>
     );
@@ -71,18 +71,18 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
         </Button>
       </Link>
 
-      <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#EFECE4] pb-6">
+      <div className="bg-card rounded-3xl border border-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-divider pb-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-role-accent bg-role-surface border border-role-accent/25 px-3 py-1 rounded-full">
               {service.category?.name || "Professional Service"}
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141416] mt-3">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground mt-3">
               {service.name}
             </h1>
-            <p className="text-xs text-[#66635B] mt-1.5 flex items-center gap-1.5">
+            <p className="text-xs text-muted-foreground mt-1.5 flex items-center gap-1.5">
               Offered by{" "}
-              <span className="font-bold text-[#141416] inline-flex items-center gap-1">
+              <span className="font-bold text-foreground inline-flex items-center gap-1">
                 <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
                 {service.provider?.businessName || "Verified Provider"}
               </span>
@@ -96,42 +96,42 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
           </div>
         </div>
 
-        <div className="border-b border-[#EFECE4] pb-6 space-y-3">
-          <h3 className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#66635B]">
+        <div className="border-b border-divider pb-6 space-y-3">
+          <h3 className="text-xs font-extrabold uppercase tracking-[0.08em] text-muted-foreground">
             Service Description
           </h3>
-          <p className="text-sm text-[#57534E] leading-relaxed">{service.description}</p>
+          <p className="text-sm text-text-secondary leading-relaxed">{service.description}</p>
           <div className="flex items-center gap-2 pt-1">
             <RatingStars rating={4.9} />
-            <span className="text-xs text-[#66635B] font-semibold">(24 verified customer reviews)</span>
+            <span className="text-xs text-muted-foreground font-semibold">(24 verified customer reviews)</span>
           </div>
         </div>
 
         <form onSubmit={handleBook} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-base font-extrabold text-[#141416] flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-[#E14D2A]" /> Schedule Appointment
+            <h3 className="text-base font-extrabold text-foreground flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-role-accent" /> Schedule Appointment
             </h3>
             <Link href="/customer/instant-booking">
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#E14D2A] hover:underline">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-role-accent hover:underline">
                 <Zap className="h-3.5 w-3.5" /> Need it right now? Book Instantly →
               </span>
             </Link>
           </div>
 
           {error && (
-            <div className="p-3.5 text-xs text-red-700 bg-red-50 rounded-xl border border-red-200 font-medium">
+            <div className="p-3.5 text-xs text-[var(--status-error)] bg-[var(--status-error-soft)] rounded-xl border border-[var(--status-error)]/30 font-medium">
               {error}
             </div>
           )}
 
           <div className="space-y-1.5 max-w-sm">
-            <label className="text-xs font-semibold text-[#57534E]">Select Date & Time</label>
+            <label className="text-xs font-semibold text-text-secondary">Select Date & Time</label>
             <input
               type="datetime-local"
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
-              className="w-full h-10 px-3.5 text-sm border border-[#DDD6C8] bg-[#FAF8F4]/70 rounded-xl focus:bg-white focus:outline-none focus:border-[#141416]"
+              className="w-full h-10 px-3.5 text-sm border border-border-strong bg-secondary rounded-xl focus:bg-card focus:outline-none focus:border-role-accent"
               required
             />
           </div>

@@ -46,12 +46,12 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
 }) => {
   if (currentStatus === "CANCELLED") {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-xl p-5 text-center">
-        <div className="inline-flex items-center justify-center w-10 h-10 bg-red-100 text-red-600 rounded-full mb-2 font-bold text-lg">
+      <div className="bg-[var(--status-error-soft)] border border-[var(--status-error)]/30 rounded-xl p-5 text-center">
+        <div className="inline-flex items-center justify-center w-10 h-10 bg-red-100 text-[var(--status-error)] rounded-full mb-2 font-bold text-lg">
           ✕
         </div>
-        <h4 className="text-base font-bold text-red-900">Booking Cancelled</h4>
-        <p className="text-xs text-red-700 mt-1">
+        <h4 className="text-base font-bold text-[var(--status-error)]">Booking Cancelled</h4>
+        <p className="text-xs text-[var(--status-error)] mt-1">
           This booking has been cancelled and cannot be further updated.
         </p>
       </div>
@@ -69,8 +69,8 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#E5DFD3] rounded-xl p-6 shadow-sm">
-      <h3 className="text-sm font-bold text-[#141416] mb-6 uppercase tracking-wider">
+    <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+      <h3 className="text-sm font-bold text-foreground mb-6 uppercase tracking-wider">
         Booking Lifecycle Timeline
       </h3>
 
@@ -84,7 +84,7 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
               {!isLast && (
                 <div
                   className={`hidden md:block absolute top-5 left-[50%] right-[-50%] h-0.5 z-0 transition-colors ${
-                    state === "completed" ? "bg-emerald-500" : "bg-[#EAE4D7]"
+                    state === "completed" ? "bg-emerald-500" : "bg-divider"
                   }`}
                 />
               )}
@@ -95,7 +95,7 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
                     ? "bg-emerald-600 text-white shadow-emerald-200"
                     : state === "current"
                     ? "bg-[#141416] text-white ring-4 ring-[#FAD4C8] animate-pulse"
-                    : "bg-[#EFECE4] text-[#8A857B] border border-[#E5DFD3]"
+                    : "bg-secondary text-muted-foreground border border-border"
                 }`}
               >
                 {state === "completed" ? "✓" : idx + 1}
@@ -105,15 +105,15 @@ export const BookingTimeline: React.FC<BookingTimelineProps> = ({
                 <p
                   className={`text-xs font-bold ${
                     state === "current"
-                      ? "text-[#E14D2A]"
+                      ? "text-role-accent"
                       : state === "completed"
-                      ? "text-emerald-700"
-                      : "text-[#66635B]"
+                      ? "text-[var(--status-success)]"
+                      : "text-muted-foreground"
                   }`}
                 >
                   {step.title}
                 </p>
-                <p className="text-[11px] text-[#8A857B] mt-0.5 max-w-[140px] leading-tight">
+                <p className="text-[11px] text-muted-foreground mt-0.5 max-w-[140px] leading-tight">
                   {step.description}
                 </p>
               </div>

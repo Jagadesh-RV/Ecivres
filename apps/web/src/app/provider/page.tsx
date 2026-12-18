@@ -52,13 +52,13 @@ export default function ProviderDashboardPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-28 rounded-3xl bg-[#EAE4D7]" />
+        <div className="h-28 rounded-3xl bg-divider" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-2xl bg-[#EFEAE0]" />
+            <div key={i} className="h-28 rounded-2xl bg-secondary" />
           ))}
         </div>
-        <div className="h-72 rounded-2xl bg-[#EFEAE0]" />
+        <div className="h-72 rounded-2xl bg-secondary" />
       </div>
     );
   }

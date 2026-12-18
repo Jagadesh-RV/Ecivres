@@ -97,12 +97,12 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
                   <span className="text-xs font-extrabold text-amber-400">+{m.rewardPoints} Pts</span>
                 </div>
                 <h3 className="text-base font-bold text-white">{m.title}</h3>
-                <p className="text-xs text-[#8A857B]">{m.description}</p>
+                <p className="text-xs text-muted-foreground">{m.description}</p>
               </div>
 
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] text-[#8A857B] font-semibold">
+                  <div className="flex justify-between text-[11px] text-muted-foreground font-semibold">
                     <span>Progress</span>
                     <span>
                       {m.currentCount} / {m.targetCount}
@@ -110,7 +110,7 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
                   </div>
                   <div className="w-full h-2 rounded-full bg-[#1F2127] overflow-hidden">
                     <div
-                      className={`h-full ${m.isCompleted ? 'bg-emerald-500' : 'bg-[#E14D2A]'}`}
+                      className={`h-full ${m.isCompleted ? 'bg-emerald-500' : 'bg-role-accent'}`}
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -122,7 +122,7 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
                     disabled={isClaimed}
                     className={`w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                       isClaimed
-                        ? 'bg-[#1F2127] text-[#66635B]'
+                        ? 'bg-[#1F2127] text-muted-foreground'
                         : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20'
                     }`}
                   >
@@ -130,7 +130,7 @@ export const CustomerMissionsHub: React.FC<CustomerMissionsHubProps> = ({
                     <span>{isClaimed ? 'Reward Claimed' : 'Claim Reward Points'}</span>
                   </button>
                 ) : (
-                  <div className="w-full py-2.5 text-center text-xs text-[#66635B] font-semibold bg-[#141416] rounded-xl">
+                  <div className="w-full py-2.5 text-center text-xs text-muted-foreground font-semibold bg-[#141416] rounded-xl">
                     In Progress
                   </div>
                 )}

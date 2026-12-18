@@ -51,7 +51,7 @@ export default function ProviderSupportPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#141416]"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-role-accent"></div>
       </div>
     );
   }
@@ -63,19 +63,19 @@ export default function ProviderSupportPage() {
           <h2 className="text-xl font-bold tracking-tight">Provider Partner Support & Appeals</h2>
           <p className="text-xs text-muted-foreground mt-1">Submit inquiries about payout disputes, booking issues, or account status.</p>
         </div>
-        <Button onClick={() => setIsModalOpen(true)} className="gap-2 bg-[#141416] hover:bg-[#C93F1E]">
+        <Button onClick={() => setIsModalOpen(true)} className="gap-2 bg-[#141416] hover:bg-role-strong">
           <PlusCircle className="h-4 w-4" /> Create Partner Ticket
         </Button>
       </div>
 
       {tickets.length === 0 ? (
         <div className="bg-card border rounded-2xl p-8 text-center space-y-4">
-          <div className="h-12 w-12 rounded-full bg-[#FFF1ED] flex items-center justify-center mx-auto text-[#E14D2A]">
+          <div className="h-12 w-12 rounded-full bg-role-surface flex items-center justify-center mx-auto text-role-accent">
             <LifeBuoy className="h-6 w-6" />
           </div>
           <h3 className="font-semibold text-lg">No Active Partner Tickets</h3>
           <p className="text-sm text-muted-foreground max-w-sm mx-auto">Have a dispute regarding payouts, ratings, or client bookings? Submit a ticket to partner support.</p>
-          <Button onClick={() => setIsModalOpen(true)} className="bg-[#141416] hover:bg-[#C93F1E]">Open Ticket</Button>
+          <Button onClick={() => setIsModalOpen(true)} className="bg-[#141416] hover:bg-role-strong">Open Ticket</Button>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -88,8 +88,8 @@ export default function ProviderSupportPage() {
                   onClick={() => setSelectedTicket(t)}
                   className={`p-4 rounded-xl border cursor-pointer transition-all ${
                     selectedTicket?.id === t.id
-                      ? "border-[#141416] bg-[#FFF1ED] shadow-xs"
-                      : "bg-card hover:border-[#DDD6C8]"
+                      ? "border-role-accent bg-role-surface shadow-xs"
+                      : "bg-card hover:border-border-strong"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">

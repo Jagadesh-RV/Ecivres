@@ -21,28 +21,28 @@ export const AdminStatsGrid: React.FC<AdminStatsGridProps> = ({ stats }) => {
       title: "Total Platform Users",
       value: stats.totalUsersCount,
       icon: Users,
-      badgeClass: "bg-[#F4EFE6] text-[#141416] border-[#E5DFD3]",
+      badgeClass: "bg-secondary text-foreground border-border",
       description: `${stats.totalCustomersCount} Customers · ${stats.totalProvidersCount} Providers`,
     },
     {
       title: "Gross Platform Volume",
       value: `$${stats.platformGrossVolume.toFixed(2)}`,
       icon: DollarSign,
-      badgeClass: "bg-teal-50 text-teal-700 border-teal-200",
+      badgeClass: "bg-[var(--status-success-soft)] text-[var(--status-success)] border-[var(--status-success)]/25",
       description: "Completed transaction volume",
     },
     {
       title: "Pending Verification",
       value: stats.pendingProvidersCount,
       icon: Clock,
-      badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+      badgeClass: "bg-[var(--status-warning-soft)] text-[var(--status-warning)] border-[var(--status-warning)]/25",
       description: "Partners awaiting approval",
     },
     {
       title: "Service Reservations",
       value: stats.totalBookingsCount,
       icon: ClipboardCheck,
-      badgeClass: "bg-[#FFF1ED] text-[#E14D2A] border-[#FAD4C8]",
+      badgeClass: "bg-role-soft text-role-deep border-role-accent/25",
       description: "Scheduled & instant bookings",
     },
   ];
@@ -54,10 +54,10 @@ export const AdminStatsGrid: React.FC<AdminStatsGridProps> = ({ stats }) => {
         return (
           <div
             key={index}
-            className="p-5 rounded-2xl border border-[#E5DFD3] bg-white shadow-2xs hover:shadow-md hover:border-[#141416]/25 transition-all duration-200 flex flex-col justify-between"
+            className="p-5 rounded-2xl border border-border bg-card shadow-2xs hover:shadow-md hover:border-role-accent/40 transition-all duration-200 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#66635B]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
                 {card.title}
               </span>
               <span className={`h-9 w-9 rounded-xl border flex items-center justify-center ${card.badgeClass}`}>
@@ -65,10 +65,10 @@ export const AdminStatsGrid: React.FC<AdminStatsGridProps> = ({ stats }) => {
               </span>
             </div>
             <div className="mt-4">
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#141416] tabular-nums">
+              <p className="text-2xl sm:text-3xl font-extrabold text-foreground tabular-nums">
                 {card.value}
               </p>
-              <p className="text-xs text-[#8A857B] mt-1">{card.description}</p>
+              <p className="text-xs text-muted-foreground mt-1">{card.description}</p>
             </div>
           </div>
         );

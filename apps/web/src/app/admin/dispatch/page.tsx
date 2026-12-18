@@ -86,32 +86,32 @@ export default function AdminDispatchMonitorPage() {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-[#E5DFD3] shadow-xs">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#66635B]">
+        <div className="p-5 rounded-2xl bg-card border border-border shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground">
             <span>ACTIVE REQUESTS</span>
-            <Activity className="h-4 w-4 text-[#E14D2A]" />
+            <Activity className="h-4 w-4 text-role-accent" />
           </div>
-          <p className="text-3xl font-extrabold text-[#141416] mt-3 tabular-nums">
+          <p className="text-3xl font-extrabold text-foreground mt-3 tabular-nums">
             {overview?.activeRequests?.length || 0}
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-[#E5DFD3] shadow-xs">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#66635B]">
+        <div className="p-5 rounded-2xl bg-card border border-border shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground">
             <span>ONLINE PROVIDERS</span>
             <Radio className="h-4 w-4 text-teal-600" />
           </div>
-          <p className="text-3xl font-extrabold text-teal-700 mt-3 tabular-nums">
+          <p className="text-3xl font-extrabold text-[var(--status-success)] mt-3 tabular-nums">
             {overview?.onlineProvidersCount || 0}
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-[#E5DFD3] shadow-xs">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#66635B]">
+        <div className="p-5 rounded-2xl bg-card border border-border shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground">
             <span>UNMATCHED / CANCELLED</span>
-            <AlertTriangle className="h-4 w-4 text-amber-600" />
+            <AlertTriangle className="h-4 w-4 text-[var(--status-warning)]" />
           </div>
-          <p className="text-3xl font-extrabold text-amber-700 mt-3 tabular-nums">
+          <p className="text-3xl font-extrabold text-[var(--status-warning)] mt-3 tabular-nums">
             {overview?.recentFailures?.length || 0}
           </p>
         </div>
@@ -127,50 +127,50 @@ export default function AdminDispatchMonitorPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-xs space-y-4">
+      <div className="bg-card rounded-3xl border border-border p-6 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <Sliders className="h-4 w-4 text-[#E14D2A]" />
-          <h3 className="text-base font-extrabold text-[#141416]">Dispatch Strategy & Fee Policy</h3>
+          <Sliders className="h-4 w-4 text-role-accent" />
+          <h3 className="text-base font-extrabold text-foreground">Dispatch Strategy & Fee Policy</h3>
         </div>
         <form onSubmit={handleSavePolicy} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
           <div className="lg:col-span-2">
-            <label className="font-semibold text-[#57534E] block mb-1.5">Strategy</label>
+            <label className="font-semibold text-text-secondary block mb-1.5">Strategy</label>
             <select
               value={strategy}
               onChange={(e) => setStrategy(e.target.value as any)}
-              className="w-full h-10 px-3 rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 font-medium text-[#141416]"
+              className="w-full h-10 px-3 rounded-xl border border-border-strong bg-secondary font-medium text-foreground"
             >
               <option value="CONTROLLED_SIMULTANEOUS">Controlled Simultaneous</option>
               <option value="SEQUENTIAL">Sequential</option>
             </select>
           </div>
           <div>
-            <label className="font-semibold text-[#57534E] block mb-1.5">Urgent Fee (₹)</label>
+            <label className="font-semibold text-text-secondary block mb-1.5">Urgent Fee (₹)</label>
             <input
               type="number"
               value={urgentFee}
               onChange={(e) => setUrgentFee(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums"
+              className="w-full h-10 px-3 rounded-xl border border-border-strong bg-secondary text-foreground tabular-nums"
             />
           </div>
           <div>
-            <label className="font-semibold text-[#57534E] block mb-1.5">Max Batch</label>
+            <label className="font-semibold text-text-secondary block mb-1.5">Max Batch</label>
             <input
               type="number"
               value={maxBatch}
               onChange={(e) => setMaxBatch(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums"
+              className="w-full h-10 px-3 rounded-xl border border-border-strong bg-secondary text-foreground tabular-nums"
             />
           </div>
           <div>
-            <label className="font-semibold text-[#57534E] block mb-1.5">Queue / Pro</label>
+            <label className="font-semibold text-text-secondary block mb-1.5">Queue / Pro</label>
             <input
               type="number"
               min={1}
               max={3}
               value={maxConcurrentJobs}
               onChange={(e) => setMaxConcurrentJobs(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums"
+              className="w-full h-10 px-3 rounded-xl border border-border-strong bg-secondary text-foreground tabular-nums"
             />
           </div>
           <div className="flex flex-col justify-end">
@@ -181,34 +181,34 @@ export default function AdminDispatchMonitorPage() {
         </form>
       </div>
 
-      <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-xs space-y-3">
-        <h3 className="text-base font-extrabold text-[#141416]">Live Instant Booking Requests</h3>
+      <div className="bg-card rounded-3xl border border-border p-6 shadow-xs space-y-3">
+        <h3 className="text-base font-extrabold text-foreground">Live Instant Booking Requests</h3>
         {overview?.activeRequests?.length ? (
-          <div className="divide-y divide-[#EFECE4] text-xs">
+          <div className="divide-y divide-divider text-xs">
             {overview.activeRequests.map((req: any) => (
               <div key={req.id} className="py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <strong className="text-sm text-[#141416]">{req.service?.name}</strong>
-                    <span className="text-[#8A857B]">({req.service?.category?.name})</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#141416] text-[#FAF8F4] font-bold text-[10px]">
+                    <strong className="text-sm text-foreground">{req.service?.name}</strong>
+                    <span className="text-muted-foreground">({req.service?.category?.name})</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-role-accent text-role-on-accent font-bold text-[10px]">
                       {req.status}
                     </span>
                   </div>
-                  <p className="text-[#66635B] mt-1">
+                  <p className="text-muted-foreground mt-1">
                     Customer: {req.customer?.email} · Radius: {req.currentRadiusKm} km · Offers:{" "}
                     {req.offers?.length || 0} · Assigned:{" "}
                     {req.assignedProvider?.businessName || "Matching..."}
                   </p>
                 </div>
-                <span className="text-sm font-extrabold text-[#141416] tabular-nums">
+                <span className="text-sm font-extrabold text-foreground tabular-nums">
                   ₹{req.estimatedTotal}
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-xs text-[#66635B] py-4">No active instant requests right now.</p>
+          <p className="text-xs text-muted-foreground py-4">No active instant requests right now.</p>
         )}
       </div>
     </div>

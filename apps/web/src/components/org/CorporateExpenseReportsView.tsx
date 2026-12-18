@@ -31,7 +31,7 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
       {/* Header */}
       <div className="flex items-center justify-between p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white shadow-xl">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#E14D2A]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-role-accent">
             <PieChart className="w-4 h-4" />
             <span>Corporate Financial Reports</span>
           </div>
@@ -39,7 +39,7 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
         </div>
         <button
           onClick={onDownloadCsv}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-md"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-role-accent text-white text-xs font-bold transition-all shadow-md"
         >
           <Download className="w-4 h-4" />
           <span>Export CSV Report</span>
@@ -65,17 +65,17 @@ export const CorporateExpenseReportsView: React.FC<CorporateExpenseReportsViewPr
         {departments.map((d, idx) => (
           <div key={idx} className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-3">
             <h3 className="text-sm font-bold text-white">{d.departmentName}</h3>
-            <div className="text-xl font-extrabold text-[#E14D2A]">
+            <div className="text-xl font-extrabold text-role-accent">
               ${d.currentSpend.toLocaleString()}{' '}
-              <span className="text-xs text-[#66635B] font-normal">/ ${d.monthlyLimit.toLocaleString()}</span>
+              <span className="text-xs text-muted-foreground font-normal">/ ${d.monthlyLimit.toLocaleString()}</span>
             </div>
             <div className="w-full h-1.5 rounded-full bg-[#1F2127] overflow-hidden">
               <div
-                className={`h-full ${d.percentageUsed > 85 ? 'bg-amber-400' : 'bg-[#E14D2A]'}`}
+                className={`h-full ${d.percentageUsed > 85 ? 'bg-amber-400' : 'bg-role-accent'}`}
                 style={{ width: `${d.percentageUsed}%` }}
               />
             </div>
-            <span className="text-[10px] text-[#8A857B] block">{d.percentageUsed}% of monthly limit utilized</span>
+            <span className="text-[10px] text-muted-foreground block">{d.percentageUsed}% of monthly limit utilized</span>
           </div>
         ))}
       </div>

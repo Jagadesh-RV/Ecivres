@@ -29,8 +29,8 @@ export const FavoriteButton: React.FC<FavoriteButtonProps> = ({
       aria-label="Save to favorites"
       className={`p-2 rounded-full transition-all duration-200 shadow-sm ${
         isFavorite
-          ? "bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 scale-110"
-          : "bg-white/80 text-[#8A857B] border border-[#E5DFD3] hover:text-red-500 hover:bg-white"
+          ? "bg-[var(--status-error-soft)] text-[var(--status-error)] border border-[var(--status-error)]/30 hover:bg-red-100 scale-110"
+          : "bg-white/80 text-muted-foreground border border-border hover:text-red-500 hover:bg-card"
       }`}
     >
       <span className="text-base">{isFavorite ? "❤️" : "🤍"}</span>

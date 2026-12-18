@@ -49,31 +49,31 @@ export const RescheduleBookingModal: React.FC<RescheduleBookingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4">
-        <div className="flex items-center justify-between border-b border-[#EFECE4] pb-3">
+      <div className="bg-card rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4">
+        <div className="flex items-center justify-between border-b border-divider pb-3">
           <div>
-            <h3 className="text-base font-bold text-[#141416]">Reschedule Booking</h3>
-            <p className="text-xs text-[#66635B]">{serviceName}</p>
+            <h3 className="text-base font-bold text-foreground">Reschedule Booking</h3>
+            <p className="text-xs text-muted-foreground">{serviceName}</p>
           </div>
-          <button onClick={onClose} className="text-[#8A857B] hover:text-[#57534E] text-lg leading-none">
+          <button onClick={onClose} className="text-muted-foreground hover:text-text-secondary text-lg leading-none">
             ✕
           </button>
         </div>
 
         {error && (
-          <div className="p-3 text-xs bg-red-50 text-red-800 rounded-lg border border-red-200">
+          <div className="p-3 text-xs bg-[var(--status-error-soft)] text-[var(--status-error)] rounded-lg border border-[var(--status-error)]/30">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#3F3C36]">Select New Date & Time</label>
+            <label className="text-xs font-semibold text-text-secondary">Select New Date & Time</label>
             <input
               type="datetime-local"
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-white"
+              className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 bg-card"
               required
             />
           </div>
@@ -82,7 +82,7 @@ export const RescheduleBookingModal: React.FC<RescheduleBookingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-[#57534E] hover:text-[#1C1D22] border border-[#DDD6C8] rounded-lg"
+              className="px-4 py-2 text-xs font-semibold text-text-secondary hover:text-foreground border border-border-strong rounded-lg"
             >
               Cancel
             </button>
