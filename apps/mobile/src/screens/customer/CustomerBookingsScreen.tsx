@@ -136,6 +136,20 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
             <Text style={[styles.viewButtonText, { color: colors.text }]}>View Service</Text>
           </TouchableOpacity>
 
+          <TouchableOpacity
+            style={[styles.viewButton, { backgroundColor: colors.primarySoft }]}
+            onPress={() =>
+              navigation.navigate('BookingChat', {
+                bookingId: item.id,
+                recipientId: item.service?.provider?.userId,
+                recipientLabel: item.service?.provider?.businessName || 'Specialist',
+                role: 'customer',
+              })
+            }
+          >
+            <Text style={[styles.viewButtonText, { color: colors.primary }]}>Chat</Text>
+          </TouchableOpacity>
+
           {isConfirmed && item.payment?.status === 'PENDING' && (
             <TouchableOpacity 
               style={[styles.payButton, { backgroundColor: colors.success }]}

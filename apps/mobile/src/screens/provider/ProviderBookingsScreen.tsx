@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, RefreshControl, Alert, Modal, TextInput } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { ScreenContainer, Card, Badge, Button } from '../../components/ui';
 import { typography, spacing } from '../../theme';
 import { useAppTheme } from '../../stores/themeStore';
 import client from '../../services/api/client';
 
 export const ProviderBookingsScreen = () => {
+  const navigation = useNavigation<any>();
   const { colors } = useAppTheme('provider');
   const [bookings, setBookings] = useState<any[]>([]);
   const [refreshing, setRefreshing] = useState(false);
@@ -147,6 +149,19 @@ export const ProviderBookingsScreen = () => {
                   title="Mark Completed"
                   size="sm"
                   onPress={() => handleUpdateStatus(item.id, 'COMPLETED')}
+                />
+                <Button
+                  title="Chat"
+                  size="sm"
+                  variant="outline"
+                  onPress={() =>
+                    navigation.navigate('BookingChat', {
+                      bookingId: item.id,
+                      recipientId: item.customerId,
+                      recipientLabel: item.customer?.email || 'Customer',
+                      role: 'provider',
+                    })
+                  }
                 />
               </View>
             )}

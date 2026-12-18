@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { io, Socket } from "socket.io-client";
 import { MessageSquare, RefreshCw, Send } from "lucide-react";
 import { toast } from "sonner";
 import { client } from "../../lib/axios";
@@ -28,10 +29,12 @@ export const BookingChatPanel: React.FC<BookingChatPanelProps> = ({
   recipientLabel = "Booking Partner",
 }) => {
   const currentUserId = useAuthStore((s: any) => s.user?.id);
+  const accessToken = useAuthStore((s: any) => s.token || s.accessToken);
   const [messages, setMessages] = useState<ChatMessageRecord[]>([]);
   const [draft, setDraft] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
+  const [socketLive, setSocketLive] = useState(false);
 
   const loadMessages = useCallback(async () => {
     try {
@@ -48,9 +51,45 @@ export const BookingChatPanel: React.FC<BookingChatPanelProps> = ({
 
   useEffect(() => {
     loadMessages();
-    const interval = setInterval(loadMessages, 6000);
-    return () => clearInterval(interval);
-  }, [loadMessages]);
+
+    const apiOrigin = String(
+      client.defaults.baseURL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000",
+    ).replace(/\/api\/v\d+\/?$/, "");
+
+    let socket: Socket | null = null;
+    try {
+      socket = io(`${apiOrigin}/realtime`, {
+        transports: ["websocket", "polling"],
+        auth: accessToken ? { token: accessToken } : undefined,
+      });
+
+      socket.on("connect", () => {
+        setSocketLive(true);
+        socket?.emit("joinBookingRoom", { bookingId });
+        if (currentUserId) {
+          socket?.emit("joinUserRoom", { userId: currentUserId });
+        }
+      });
+
+      socket.on("disconnect", () => setSocketLive(false));
+
+      socket.on("chat.message", (incoming: ChatMessageRecord) => {
+        if (!incoming) return;
+        if (incoming.bookingId && incoming.bookingId !== bookingId) return;
+        setMessages((prev) =>
+          prev.some((m) => m.id === incoming.id) ? prev : [...prev, incoming],
+        );
+      });
+    } catch {
+      setSocketLive(false);
+    }
+
+    const fallbackInterval = setInterval(loadMessages, 20000);
+    return () => {
+      clearInterval(fallbackInterval);
+      socket?.disconnect();
+    };
+  }, [loadMessages, bookingId, currentUserId, accessToken]);
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,7 +102,9 @@ export const BookingChatPanel: React.FC<BookingChatPanelProps> = ({
         ...(recipientId ? { recipientId } : {}),
         content: trimmed,
       });
-      setMessages((prev) => [...prev, res.data]);
+      setMessages((prev) =>
+        prev.some((m) => m.id === res.data?.id) ? prev : [...prev, res.data],
+      );
       setDraft("");
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Failed to send message");
@@ -80,9 +121,25 @@ export const BookingChatPanel: React.FC<BookingChatPanelProps> = ({
             <MessageSquare className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-extrabold text-foreground">
-              Booking Messages · {recipientLabel}
-            </h3>
+            <div className="flex items-center gap-2">
+              <h3 className="text-sm font-extrabold text-foreground">
+                Booking Messages · {recipientLabel}
+              </h3>
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  socketLive
+                    ? "bg-[var(--status-success-soft)] text-[var(--status-success)]"
+                    : "bg-secondary text-muted-foreground"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    socketLive ? "bg-[var(--status-success)]" : "bg-muted-foreground"
+                  }`}
+                />
+                {socketLive ? "Live" : "Sync"}
+              </span>
+            </div>
             <p className="text-[11px] text-muted-foreground">
               Direct coordinator thread persisted for this reservation
             </p>

@@ -15,6 +15,7 @@ import { CustomerCouponsScreen } from '../screens/customer/CustomerCouponsScreen
 import { CustomerSettingsScreen } from '../screens/customer/CustomerSettingsScreen';
 import { EditProfileScreen } from '../screens/profile/EditProfileScreen';
 import { ReferralInviteScreen } from '../screens/growth/ReferralInviteScreen';
+import { BookingChatScreen } from '../screens/common/BookingChatScreen';
 import { CustomerStackParamList } from './types';
 import { useAppTheme } from '../stores/themeStore';
 import { EcivreSEmblemSvg } from '../components/brand/EcivreSLogo';
@@ -50,6 +51,7 @@ export const CustomerNavigator = () => {
       <Stack.Screen name="CustomerSettings" component={CustomerSettingsScreen} options={{ title: 'Account Settings' }} />
       <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: 'Edit Profile' }} />
       <Stack.Screen name="ReferralInvite" component={ReferralInviteScreen} options={{ title: 'Invite & Earn' }} />
+      <Stack.Screen name="BookingChat" component={BookingChatScreen} options={{ title: 'Booking Messages' }} />
     </Stack.Navigator>
   );
 };

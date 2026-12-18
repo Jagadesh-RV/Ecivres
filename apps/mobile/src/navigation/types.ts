@@ -14,6 +14,12 @@ export type CustomerStackParamList = {
   CustomerSettings: undefined;
   EditProfile: undefined;
   ReferralInvite: undefined;
+  BookingChat: {
+    bookingId: string;
+    recipientId?: string;
+    recipientLabel?: string;
+    role?: 'customer' | 'provider';
+  };
 };
 
 export type ProviderStackParamList = {
@@ -28,6 +34,12 @@ export type ProviderStackParamList = {
   ProviderPayouts: undefined;
   EditProfile: undefined;
   Notifications: undefined;
+  BookingChat: {
+    bookingId: string;
+    recipientId?: string;
+    recipientLabel?: string;
+    role?: 'customer' | 'provider';
+  };
 };
 
 export type AdminStackParamList = {

@@ -10,6 +10,7 @@ import { ProviderEarningsScreen } from '../screens/provider/ProviderEarningsScre
 import { ProviderPayoutScreen } from '../screens/provider/ProviderPayoutScreen';
 import { EditProfileScreen } from '../screens/profile/EditProfileScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
+import { BookingChatScreen } from '../screens/common/BookingChatScreen';
 import { ProviderStackParamList } from './types';
 import { useAppTheme } from '../stores/themeStore';
 import { EcivreSEmblemSvg } from '../components/brand/EcivreSLogo';
@@ -40,6 +41,7 @@ export const ProviderNavigator = () => {
       <Stack.Screen name="ProviderPayouts" component={ProviderPayoutScreen} options={{ title: 'Payouts' }} />
       <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: 'Partner Profile' }} />
       <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
+      <Stack.Screen name="BookingChat" component={BookingChatScreen} options={{ title: 'Client Chat' }} />
     </Stack.Navigator>
   );
 };
