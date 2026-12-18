@@ -23,6 +23,11 @@ describe('BookingsController', () => {
             acceptBooking: jest.fn().mockResolvedValue({ id: 'b-100', status: 'CONFIRMED' }),
             rejectBooking: jest.fn().mockResolvedValue({ id: 'b-100', status: 'CANCELLED' }),
             completeBooking: jest.fn().mockResolvedValue({ id: 'b-100', status: 'COMPLETED' }),
+            getInvoice: jest.fn().mockResolvedValue({
+              invoiceNumber: 'INV-B-100',
+              bookingId: 'b-100',
+              totalAmount: 135.63,
+            }),
           },
         },
         {

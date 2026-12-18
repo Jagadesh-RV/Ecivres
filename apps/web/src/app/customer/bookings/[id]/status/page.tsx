@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, FileText, Printer } from "lucide-react";
 import { client } from "../../../../../lib/axios";
 import { Button } from "../../../../../components/ui/button";
 import { PageHeader, PageSkeleton } from "../../../../../components/ui/page-header";
@@ -15,6 +15,7 @@ export default function CustomerBookingStatusPage() {
   const bookingId = params.id as string;
 
   const [booking, setBooking] = useState<any>(null);
+  const [invoice, setInvoice] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -23,8 +24,12 @@ export default function CustomerBookingStatusPage() {
     const fetchBooking = async () => {
       try {
         setLoading(true);
-        const res = await client.get(`/bookings/${bookingId}`);
-        setBooking(res.data);
+        const [bookingRes, invoiceRes] = await Promise.all([
+          client.get(`/bookings/${bookingId}`),
+          client.get(`/bookings/${bookingId}/invoice`).catch(() => ({ data: null })),
+        ]);
+        setBooking(bookingRes.data);
+        setInvoice(invoiceRes.data);
       } catch (err) {
         console.error("Failed to fetch booking details", err);
       } finally {
@@ -176,6 +181,58 @@ export default function CustomerBookingStatusPage() {
         recipientId={booking.service?.provider?.userId}
         recipientLabel={booking.service?.provider?.businessName || "Assigned Specialist"}
       />
+
+      {invoice && (
+        <div className="bg-card border border-border rounded-3xl p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-divider pb-3">
+            <div className="flex items-center gap-2.5">
+              <div className="h-9 w-9 rounded-xl bg-role-surface border border-role-accent/25 text-role-accent flex items-center justify-center">
+                <FileText className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-extrabold text-foreground">
+                  Itemized Tax Invoice · {invoice.invoiceNumber}
+                </h3>
+                <p className="text-[11px] text-muted-foreground">
+                  Issued {new Date(invoice.issuedAt).toLocaleString()} · {invoice.paymentMethod} ({invoice.paymentStatus})
+                </p>
+              </div>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              onClick={() => typeof window !== "undefined" && window.print()}
+            >
+              <Printer className="h-3.5 w-3.5" />
+              Print Receipt
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="bg-secondary p-3 rounded-xl border border-border">
+              <span className="text-muted-foreground block">Base Service</span>
+              <span className="font-bold text-foreground tabular-nums">${Number(invoice.subtotal || 0).toFixed(2)}</span>
+            </div>
+            <div className="bg-secondary p-3 rounded-xl border border-border">
+              <span className="text-muted-foreground block">Urgent / Cancel Fees</span>
+              <span className="font-bold text-foreground tabular-nums">
+                ${(Number(invoice.urgentFee || 0) + Number(invoice.cancellationFeeApplied || 0)).toFixed(2)}
+              </span>
+            </div>
+            <div className="bg-secondary p-3 rounded-xl border border-border">
+              <span className="text-muted-foreground block">Tax ({invoice.taxRatePercent}%)</span>
+              <span className="font-bold text-foreground tabular-nums">${Number(invoice.taxAmount || 0).toFixed(2)}</span>
+            </div>
+            <div className="bg-role-surface p-3 rounded-xl border border-role-accent/30">
+              <span className="text-role-deep block font-semibold">Total Billed</span>
+              <span className="font-extrabold text-role-deep text-sm tabular-nums">
+                ${Number(invoice.totalAmount || 0).toFixed(2)}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

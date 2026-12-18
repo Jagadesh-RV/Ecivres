@@ -550,5 +550,81 @@ export class BookingsService {
 
     return updated;
   }
+
+  async getInvoice(bookingId: string, userId?: string, role?: string) {
+    const booking = await this.prisma.booking.findUnique({
+      where: { id: bookingId },
+      include: {
+        payment: true,
+        customer: {
+          include: {
+            customerProfile: true,
+          },
+        },
+        service: {
+          include: {
+            provider: true,
+            category: true,
+          },
+        },
+      },
+    });
+
+    if (!booking) {
+      throw new NotFoundException('Booking not found');
+    }
+
+    const privilegedRoles = ['ADMIN', 'SUPER_ADMIN', 'OPERATIONS', 'SUPPORT'];
+    if (
+      userId &&
+      booking.customerId !== userId &&
+      booking.service?.provider?.userId !== userId &&
+      !privilegedRoles.includes(String(role || '').toUpperCase())
+    ) {
+      throw new ForbiddenException('You do not have permission to access this invoice');
+    }
+
+    const subtotal = Number((booking.service?.price || 0).toFixed(2));
+    const urgentFee = Number((booking.urgentFee || 0).toFixed(2));
+    const cancellationFeeApplied = Number((booking.cancellationFeeApplied || 0).toFixed(2));
+    const taxRate = Number(process.env.MARKETPLACE_TAX_RATE || 0.085);
+    const taxableAmount = subtotal + urgentFee + cancellationFeeApplied;
+    const taxAmount = Number((taxableAmount * taxRate).toFixed(2));
+    const billedAmount = booking.payment?.amount ?? subtotal;
+    const discountAmount = Math.max(0, Number((subtotal - billedAmount).toFixed(2)));
+    const platformFee = Number((subtotal * 0.1).toFixed(2));
+    const totalAmount = Number(
+      (subtotal + urgentFee + cancellationFeeApplied + taxAmount - discountAmount).toFixed(2),
+    );
+
+    const customerName = booking.customer?.customerProfile
+      ? `${booking.customer.customerProfile.firstName || ''} ${booking.customer.customerProfile.lastName || ''}`.trim()
+      : booking.customer?.email || 'Customer';
+
+    return {
+      invoiceNumber: `INV-${booking.id.slice(0, 8).toUpperCase()}`,
+      bookingId: booking.id,
+      bookingStatus: booking.status,
+      serviceName: booking.service?.name || 'Service',
+      categoryName: booking.service?.category?.name || null,
+      providerName: booking.service?.provider?.businessName || 'Verified Provider',
+      customerName,
+      serviceAddress: booking.serviceAddress || null,
+      scheduledAt: booking.scheduledAt,
+      paymentMethod: booking.paymentMethod || 'ONLINE',
+      paymentStatus: booking.payment?.status || 'PENDING',
+      transactionId: booking.payment?.transactionId || null,
+      subtotal,
+      urgentFee,
+      cancellationFeeApplied,
+      taxRatePercent: Number((taxRate * 100).toFixed(2)),
+      taxAmount,
+      discountAmount,
+      platformFee,
+      totalAmount,
+      currency: process.env.MARKETPLACE_CURRENCY || 'USD',
+      issuedAt: booking.completedAt || booking.createdAt || new Date(),
+    };
+  }
 }
 

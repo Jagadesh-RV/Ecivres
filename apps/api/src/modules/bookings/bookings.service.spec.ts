@@ -232,6 +232,37 @@ describe('BookingsService', () => {
       BadRequestException,
     );
   });
+
+  it('should compute real itemized tax invoice for authorized booking participant', async () => {
+    (prisma.booking as any).findUnique = jest.fn().mockResolvedValue({
+      id: 'b_inv_1234',
+      customerId: 'cust_1',
+      status: 'COMPLETED',
+      paymentMethod: 'ONLINE',
+      urgentFee: 25,
+      cancellationFeeApplied: 0,
+      serviceAddress: '42 MG Road',
+      scheduledAt: new Date('2026-12-18T10:00:00Z'),
+      createdAt: new Date('2026-12-18T09:00:00Z'),
+      completedAt: new Date('2026-12-18T11:30:00Z'),
+      service: {
+        name: 'AC Servicing',
+        price: 100,
+        provider: { userId: 'prov_1', businessName: 'CoolAir Pros' },
+        category: { name: 'HVAC' },
+      },
+      payment: { amount: 100, status: 'SUCCESS', transactionId: 'pi_test_123' },
+      customer: { email: 'cust@example.com', customerProfile: { firstName: 'Rohan', lastName: 'K' } },
+    });
+
+    const inv = await service.getInvoice('b_inv_1234', 'cust_1', 'CUSTOMER');
+    expect(inv.invoiceNumber).toBe('INV-B_INV_12');
+    expect(inv.subtotal).toBe(100);
+    expect(inv.urgentFee).toBe(25);
+    expect(inv.taxAmount).toBe(10.63);
+    expect(inv.totalAmount).toBe(135.63);
+    expect(inv.paymentStatus).toBe('SUCCESS');
+  });
 });
 
 
