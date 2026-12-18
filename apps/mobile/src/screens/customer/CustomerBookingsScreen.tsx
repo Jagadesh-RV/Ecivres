@@ -120,6 +120,9 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
         {Array.isArray(item.photoUrls) && item.photoUrls.length > 0 ? (
           <Text style={styles.detailLine}>Photos attached: {item.photoUrls.length}</Text>
         ) : null}
+        {item.servicePin && item.status !== 'COMPLETED' && item.status !== 'CANCELLED' ? (
+          <Text style={styles.pinBadge}>Arrival PIN: {item.servicePin}</Text>
+        ) : null}
         <Text style={styles.price}>${item.service.price}</Text>
 
         <View style={styles.actions}>
@@ -228,6 +231,18 @@ const styles = StyleSheet.create({
   providerName: { fontSize: 14, color: '#4b5563', marginBottom: 4 },
   date: { fontSize: 14, color: '#6b7280', marginBottom: 6 },
   detailLine: { fontSize: 13, color: '#374151', marginBottom: 4 },
+  pinBadge: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#263D3C',
+    backgroundColor: '#DCEAE7',
+    alignSelf: 'flex-start',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+    marginBottom: 8,
+    overflow: 'hidden',
+  },
   price: { fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 12 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   viewButton: { backgroundColor: '#e5e7eb', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 },
