@@ -6,6 +6,7 @@ import {
   resolveMobileThemeRole,
 } from '../src/theme/tokens';
 import { useThemeStore } from '../src/stores/themeStore';
+import { isPrivilegedUser, extractUserRoles, useAuthStore } from '../src/stores/authStore';
 
 describe('Porcelain & Ink Design System (Mobile & Shared Contract)', () => {
   it('enforces exact Porcelain & Ink brand palette', () => {
@@ -77,5 +78,18 @@ describe('Porcelain & Ink Design System (Mobile & Shared Contract)', () => {
     expect(useThemeStore.getState().appearance).toBe('light');
     await useThemeStore.getState().setAppearance('system');
     expect(useThemeStore.getState().appearance).toBe('system');
+  });
+
+  it('recognizes privileged/admin roles across mobile multi-portal routing', async () => {
+    expect(isPrivilegedUser({ role: 'ADMIN' })).toBe(true);
+    expect(isPrivilegedUser({ roles: ['SUPER_ADMIN'] })).toBe(true);
+    expect(isPrivilegedUser({ roles: ['SUPPORT_LEAD'] })).toBe(true);
+    expect(isPrivilegedUser({ role: 'CUSTOMER' })).toBe(false);
+    expect(extractUserRoles({ role: 'provider', roles: ['PROVIDER'] })).toContain('PROVIDER');
+
+    await useAuthStore.getState().login({ id: 'a1', role: 'ADMIN' }, 'tok', 'ref', 'ADMIN');
+    expect(useAuthStore.getState().isProfileComplete).toBe(true);
+    expect(useAuthStore.getState().portalScope).toBe('ADMIN');
+    await useAuthStore.getState().logout();
   });
 });

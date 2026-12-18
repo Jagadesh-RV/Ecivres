@@ -12,9 +12,11 @@ import Svg, {
 import { useAppTheme } from '../../stores/themeStore';
 
 export type MobileLogoVariant = 'emblem' | 'app-icon' | 'compact' | 'full';
+export type MobileLogoTone = 'auto' | 'light' | 'dark';
 
 interface EcivreSLogoProps {
   variant?: MobileLogoVariant;
+  tone?: MobileLogoTone;
   size?: number;
   subtitle?: string;
   showTagline?: boolean;
@@ -162,17 +164,20 @@ export const EcivreSEmblemSvg: React.FC<{
 
 export const EcivreSLogo: React.FC<EcivreSLogoProps> = ({
   variant = 'compact',
+  tone = 'auto',
   size = 44,
   subtitle = 'DISCOVER · CONNECT · TRADE',
   showTagline = true,
   style,
 }) => {
-  const { surfaces, brand, isDark } = useAppTheme();
+  const { surfaces, brand, isDark: themeIsDark } = useAppTheme();
+  const isDark = tone === 'dark' || (tone === 'light' ? false : themeIsDark);
+  const titleColor = isDark ? '#F1F0EA' : surfaces.textPrimary;
 
   if (variant === 'emblem' || variant === 'app-icon') {
     return (
       <View style={style}>
-        <EcivreSEmblemSvg size={size} appIcon={variant === 'app-icon'} />
+        <EcivreSEmblemSvg size={size} tone={tone} appIcon={variant === 'app-icon'} />
       </View>
     );
   }
@@ -201,7 +206,7 @@ export const EcivreSLogo: React.FC<EcivreSLogoProps> = ({
               fill={isDark ? '#E7CCA4' : '#A1845C'}
             />
           </Svg>
-          <Text style={[styles.fullTitle, { color: surfaces.textPrimary }]}>EcivreS</Text>
+          <Text style={[styles.fullTitle, { color: titleColor }]}>EcivreS</Text>
           {showTagline && (
             <Text style={[styles.fullTagline, { color: brand.antiqueBrass }]}>{subtitle}</Text>
           )}
@@ -214,7 +219,7 @@ export const EcivreSLogo: React.FC<EcivreSLogoProps> = ({
     <View style={[styles.compactRow, style]}>
       <EcivreSEmblemSvg size={size} appIcon />
       <View style={styles.compactTextCol}>
-        <Text style={[styles.compactTitle, { color: surfaces.textPrimary }]}>EcivreS</Text>
+        <Text style={[styles.compactTitle, { color: titleColor }]}>EcivreS</Text>
         {showTagline && (
           <Text style={[styles.compactSub, { color: brand.antiqueBrass }]}>{subtitle}</Text>
         )}

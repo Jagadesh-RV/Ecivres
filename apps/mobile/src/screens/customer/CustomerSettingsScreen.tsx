@@ -59,76 +59,94 @@ export const CustomerSettingsScreen = ({ navigation }: any) => {
 
         {/* Profile Card */}
         <Card variant="outlined" style={styles.card}>
-          <Text style={styles.cardTitle}>Personal Profile</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>Personal Profile</Text>
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>First Name</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>First Name</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
               value={firstName}
               onChangeText={setFirstName}
               placeholder="First Name"
+              placeholderTextColor={colors.textMuted}
             />
           </View>
 
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Last Name</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Last Name</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
               value={lastName}
               onChangeText={setLastName}
               placeholder="Last Name"
+              placeholderTextColor={colors.textMuted}
             />
           </View>
 
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Phone Number</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Phone Number</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
               value={phone}
               onChangeText={setPhone}
               placeholder="+1 (555) 000-0000"
+              placeholderTextColor={colors.textMuted}
               keyboardType="phone-pad"
             />
           </View>
 
-          <TouchableOpacity style={styles.saveButton} onPress={handleUpdateProfile} disabled={isUpdating}>
-            <Text style={styles.saveButtonText}>{isUpdating ? 'Saving...' : 'Save Profile'}</Text>
+          <TouchableOpacity
+            style={[styles.saveButton, { backgroundColor: colors.primary }]}
+            onPress={handleUpdateProfile}
+            disabled={isUpdating}
+          >
+            <Text style={[styles.saveButtonText, { color: colors.onPrimary }]}>
+              {isUpdating ? 'Saving...' : 'Save Profile'}
+            </Text>
           </TouchableOpacity>
         </Card>
 
         {/* Password Security Card */}
         <Card variant="outlined" style={styles.card}>
-          <Text style={styles.cardTitle}>Security & Password</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>Security & Password</Text>
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Current Password</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Current Password</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
               value={currentPassword}
               onChangeText={setCurrentPassword}
               placeholder="••••••••"
+              placeholderTextColor={colors.textMuted}
               secureTextEntry
             />
           </View>
 
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>New Password</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>New Password</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
               value={newPassword}
               onChangeText={setNewPassword}
               placeholder="••••••••"
+              placeholderTextColor={colors.textMuted}
               secureTextEntry
             />
           </View>
 
-          <TouchableOpacity style={styles.passwordButton} onPress={handleChangePassword} disabled={isUpdating}>
-            <Text style={styles.passwordButtonText}>Update Password</Text>
+          <TouchableOpacity
+            style={[styles.passwordButton, { backgroundColor: colors.surfaceSecondary, borderColor: colors.border, borderWidth: 1 }]}
+            onPress={handleChangePassword}
+            disabled={isUpdating}
+          >
+            <Text style={[styles.passwordButtonText, { color: colors.text }]}>Update Password</Text>
           </TouchableOpacity>
         </Card>
 
         {/* Logout Button */}
-        <TouchableOpacity style={styles.logoutButton} onPress={logout}>
-          <Text style={styles.logoutButtonText}>Log Out</Text>
+        <TouchableOpacity
+          style={[styles.logoutButton, { backgroundColor: colors.dangerSoft, borderColor: colors.danger }]}
+          onPress={logout}
+        >
+          <Text style={[styles.logoutButtonText, { color: colors.danger }]}>Log Out</Text>
         </TouchableOpacity>
       </ScrollView>
     </ScreenContainer>

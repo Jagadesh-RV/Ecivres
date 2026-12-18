@@ -53,7 +53,7 @@ export const RegisterScreen = () => {
     <ScreenContainer>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.brandBanner}>
-          <EcivreSLogo variant="compact" size={40} subtitle="DISCOVER · CONNECT · TRADE" />
+          <EcivreSLogo variant="compact" tone="dark" size={40} subtitle="DISCOVER · CONNECT · TRADE" />
           <Text style={styles.title}>Create Account</Text>
           <Text style={styles.subtitle}>Book instant dispatch or grow your partner business</Text>
         </View>

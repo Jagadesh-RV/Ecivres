@@ -1,14 +1,24 @@
 import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
-import { useAuthStore } from '../stores/authStore';
+import { useAuthStore, extractUserRoles, isPrivilegedUser } from '../stores/authStore';
+import { useAppTheme } from '../stores/themeStore';
 import { AuthNavigator } from './AuthNavigator';
 import { CustomerNavigator } from './CustomerNavigator';
 import { ProviderNavigator } from './ProviderNavigator';
+import { AdminNavigator } from './AdminNavigator';
 import { ProfileSetupNavigator } from './ProfileSetupNavigator';
 
 export const AppNavigator = () => {
-  const { isAuthenticated, user, isProfileComplete, isLoading, restoreSession } = useAuthStore();
+  const {
+    isAuthenticated,
+    user,
+    portalScope,
+    isProfileComplete,
+    isLoading,
+    restoreSession,
+  } = useAuthStore();
+  const { colors } = useAppTheme();
 
   useEffect(() => {
     restoreSession();
@@ -17,8 +27,8 @@ export const AppNavigator = () => {
   const getNavigator = () => {
     if (isLoading) {
       return (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#0000ff" />
+        <View style={[styles.loadingContainer, { backgroundColor: colors.background }]}>
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       );
     }
@@ -26,25 +36,24 @@ export const AppNavigator = () => {
     if (!isAuthenticated || !user) {
       return <AuthNavigator />;
     }
-    
+
     if (!isProfileComplete) {
       return <ProfileSetupNavigator />;
     }
-    
-    // Convert role to uppercase if it's stored differently or just check generic string match
-    // Actually the backend returns uppercase roles (e.g. 'PROVIDER') based on seed
-    if (user.roles?.includes('PROVIDER') || user.roles?.includes('provider')) {
+
+    const roles = extractUserRoles(user);
+    if (portalScope === 'ADMIN' || (portalScope !== 'CUSTOMER' && portalScope !== 'PROVIDER' && isPrivilegedUser(user))) {
+      return <AdminNavigator />;
+    }
+
+    if (portalScope === 'PROVIDER' || (portalScope !== 'CUSTOMER' && roles.includes('PROVIDER'))) {
       return <ProviderNavigator />;
     }
-    
+
     return <CustomerNavigator />;
   };
 
-  return (
-    <NavigationContainer>
-      {getNavigator()}
-    </NavigationContainer>
-  );
+  return <NavigationContainer>{getNavigator()}</NavigationContainer>;
 };
 
 const styles = StyleSheet.create({
