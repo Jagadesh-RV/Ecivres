@@ -1,4 +1,10 @@
-import { Injectable, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+  BadRequestException,
+  ForbiddenException,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 
@@ -245,31 +251,86 @@ export class UsersService {
     };
   }
 
-  async getCustomerAddresses(userId: string) {
-    return [
-      {
-        id: 'addr-1',
-        userId,
-        label: 'Home',
-        streetAddress: '742 Evergreen Terrace',
-        city: 'Springfield',
-        state: 'IL',
-        postalCode: '62704',
-        isDefault: true,
-      },
-    ];
-  }
-
-  async addCustomerAddress(userId: string, dto: any) {
+  private formatAddressRecord(addr: any) {
     return {
-      id: `addr-${Date.now()}`,
-      userId,
-      ...dto,
-      isDefault: dto.isDefault || false,
+      id: addr.id,
+      userId: addr.userId,
+      label: addr.label,
+      addressLine: addr.addressLine,
+      streetAddress: addr.addressLine,
+      landmark: addr.landmark ?? null,
+      state: addr.landmark ?? '',
+      city: addr.city ?? '',
+      postalCode: addr.postalCode ?? '',
+      latitude: addr.latitude,
+      longitude: addr.longitude,
+      isDefault: Boolean(addr.isDefault),
+      createdAt: addr.createdAt,
+      updatedAt: addr.updatedAt,
     };
   }
 
+  async getCustomerAddresses(userId: string) {
+    const records = await this.prisma.customerAddress.findMany({
+      where: { userId },
+      orderBy: [{ isDefault: 'desc' }, { createdAt: 'desc' }],
+    });
+    return records.map((addr) => this.formatAddressRecord(addr));
+  }
+
+  async addCustomerAddress(userId: string, dto: any) {
+    const resolvedLine = String(dto?.addressLine ?? dto?.streetAddress ?? '').trim();
+    if (!resolvedLine) {
+      throw new BadRequestException('Street address is required');
+    }
+
+    const resolvedLandmark = String(dto?.landmark ?? dto?.state ?? '').trim() || null;
+    const resolvedCity = String(dto?.city ?? '').trim() || null;
+    const resolvedPostalCode = String(dto?.postalCode ?? '').trim() || null;
+    const resolvedLabel = String(dto?.label ?? '').trim() || 'Home';
+    const isDefault = Boolean(dto?.isDefault);
+
+    const latNum = Number(dto?.latitude);
+    const lngNum = Number(dto?.longitude);
+    const latitude = Number.isFinite(latNum) ? latNum : 0;
+    const longitude = Number.isFinite(lngNum) ? lngNum : 0;
+
+    if (isDefault) {
+      await this.prisma.customerAddress.updateMany({
+        where: { userId, isDefault: true },
+        data: { isDefault: false },
+      });
+    }
+
+    const created = await this.prisma.customerAddress.create({
+      data: {
+        userId,
+        label: resolvedLabel,
+        addressLine: resolvedLine,
+        landmark: resolvedLandmark,
+        city: resolvedCity,
+        postalCode: resolvedPostalCode,
+        latitude,
+        longitude,
+        isDefault,
+      },
+    });
+
+    return this.formatAddressRecord(created);
+  }
+
   async deleteCustomerAddress(userId: string, addressId: string) {
-    return { message: `Address ${addressId} removed successfully` };
+    const existing = await this.prisma.customerAddress.findUnique({
+      where: { id: addressId },
+    });
+    if (!existing) {
+      throw new NotFoundException('Address not found');
+    }
+    if (existing.userId !== userId) {
+      throw new ForbiddenException('You can only delete your own saved addresses.');
+    }
+
+    await this.prisma.customerAddress.delete({ where: { id: addressId } });
+    return { deleted: true, id: addressId, message: `Address ${addressId} removed successfully` };
   }
 }

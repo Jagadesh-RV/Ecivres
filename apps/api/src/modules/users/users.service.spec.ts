@@ -40,6 +40,13 @@ describe('UsersService', () => {
       userRole: {
         upsert: jest.fn(),
       },
+      customerAddress: {
+        findMany: jest.fn(),
+        findUnique: jest.fn(),
+        create: jest.fn(),
+        updateMany: jest.fn(),
+        delete: jest.fn(),
+      },
       $transaction: jest.fn((callback) => callback(prismaService)),
     };
 
@@ -154,21 +161,68 @@ describe('UsersService', () => {
   });
 
   describe('getCustomerAddresses', () => {
-    it('should return list of customer delivery addresses', async () => {
+    it('should return empty list when customer has no saved addresses (no fake defaults)', async () => {
+      prismaService.customerAddress.findMany.mockResolvedValue([]);
       const result = await service.getCustomerAddresses('user-1');
 
-      expect(result).toHaveLength(1);
-      expect(result[0].label).toEqual('Home');
+      expect(result).toEqual([]);
+      expect(prismaService.customerAddress.findMany).toHaveBeenCalledWith({
+        where: { userId: 'user-1' },
+        orderBy: [{ isDefault: 'desc' }, { createdAt: 'desc' }],
+      });
     });
   });
 
   describe('addCustomerAddress', () => {
-    it('should add a new address entry', async () => {
-      const dto = { label: 'Office', streetAddress: '100 Tech Blvd', city: 'Austin', state: 'TX', postalCode: '78701' };
+    it('should persist a real address entry in Prisma and return normalized fields', async () => {
+      const dto = {
+        label: 'Office',
+        streetAddress: '100 Tech Blvd',
+        city: 'Austin',
+        state: 'TX',
+        postalCode: '78701',
+        isDefault: true,
+      };
+      prismaService.customerAddress.updateMany.mockResolvedValue({ count: 0 });
+      prismaService.customerAddress.create.mockResolvedValue({
+        id: 'addr-db-1',
+        userId: 'user-1',
+        label: 'Office',
+        addressLine: '100 Tech Blvd',
+        landmark: 'TX',
+        city: 'Austin',
+        postalCode: '78701',
+        latitude: 0,
+        longitude: 0,
+        isDefault: true,
+      });
+
       const result = await service.addCustomerAddress('user-1', dto);
 
-      expect(result.label).toEqual('Office');
+      expect(prismaService.customerAddress.updateMany).toHaveBeenCalled();
+      expect(prismaService.customerAddress.create).toHaveBeenCalled();
+      expect(result.id).toEqual('addr-db-1');
+      expect(result.streetAddress).toEqual('100 Tech Blvd');
+      expect(result.addressLine).toEqual('100 Tech Blvd');
       expect(result.city).toEqual('Austin');
+      expect(result.isDefault).toBe(true);
+    });
+  });
+
+  describe('deleteCustomerAddress', () => {
+    it('should delete an owned saved address from Prisma', async () => {
+      prismaService.customerAddress.findUnique.mockResolvedValue({
+        id: 'addr-db-1',
+        userId: 'user-1',
+      });
+      prismaService.customerAddress.delete.mockResolvedValue({ id: 'addr-db-1' });
+
+      const result = await service.deleteCustomerAddress('user-1', 'addr-db-1');
+
+      expect(prismaService.customerAddress.delete).toHaveBeenCalledWith({
+        where: { id: 'addr-db-1' },
+      });
+      expect(result.deleted).toBe(true);
     });
   });
 });
