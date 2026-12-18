@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Button, ScreenContainer, ThemeModeSelector } from '../../components/ui';
 import { EcivreSLogo } from '../../components/brand/EcivreSLogo';
 import { useAppTheme } from '../../stores/themeStore';
+import { HERO_VISUALS, resolveCategoryVisual } from '../../theme/visuals';
 import { spacing } from '../../theme';
 
 const PORTALS = [
@@ -89,7 +90,9 @@ export const WelcomeScreen = () => {
         </View>
 
         {/* Ink Telemetry Showcase Card */}
-        <View style={styles.inkCard}>
+        <View style={[styles.inkCard, { overflow: 'hidden' }]}>
+          <Image source={HERO_VISUALS.location} style={styles.inkBackdrop} resizeMode="cover" />
+          <View style={styles.inkBackdropScrim} />
           <View style={styles.inkTopRow}>
             <Text style={styles.inkLabel}>LIVE DISPATCH RADAR</Text>
             <Text style={styles.inkChip}>1km → 40km</Text>
@@ -106,8 +109,9 @@ export const WelcomeScreen = () => {
           {POPULAR_VERTICALS.map((item) => (
             <View
               key={item}
-              style={[styles.chip, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              style={[styles.chipVisualCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
             >
+              <Image source={resolveCategoryVisual(item)} style={styles.chipVisualImg} resizeMode="cover" />
               <Text style={[styles.chipText, { color: colors.text }]}>{item}</Text>
             </View>
           ))}
@@ -228,6 +232,23 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#2B3435',
     marginBottom: spacing.lg,
+  },
+  inkBackdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.45 },
+  inkBackdropScrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(20, 24, 25, 0.58)' },
+  chipVisualCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingRight: 12,
+    paddingLeft: 4,
+    paddingVertical: 4,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  chipVisualImg: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
   },
   inkTopRow: {
     flexDirection: 'row',

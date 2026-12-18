@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAuthStore } from '../../stores/authStore';
 import { CustomerStackParamList } from '../../navigation/types';
 import { useAppTheme } from '../../stores/themeStore';
 import { ThemeModeSelector } from '../../components/ui';
 import { EcivreSEmblemSvg } from '../../components/brand/EcivreSLogo';
+import { HERO_VISUALS } from '../../theme/visuals';
 import client from '../../services/api/client';
 
 type Props = {
@@ -57,7 +58,9 @@ export const CustomerDashboard = ({ navigation }: Props) => {
 
   return (
     <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.heroCard, { backgroundColor: '#252B2C' }]}>
+      <View style={[styles.heroCard, { backgroundColor: '#252B2C', overflow: 'hidden' }]}>
+        <Image source={HERO_VISUALS.customer} style={styles.heroBackdrop} resizeMode="cover" />
+        <View style={styles.heroBackdropScrim} />
         <View style={styles.heroTopRow}>
           <View style={[styles.heroBadge, { backgroundColor: 'rgba(82, 124, 122, 0.25)', borderColor: 'rgba(143, 186, 180, 0.45)' }]}>
             <Text style={[styles.heroBadgeText, { color: '#8FBAB4' }]}>CUSTOMER · MINERAL TEAL</Text>
@@ -192,6 +195,8 @@ const styles = StyleSheet.create({
     shadowRadius: 18,
     elevation: 6,
   },
+  heroBackdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.24 },
+  heroBackdropScrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(20, 24, 25, 0.55)' },
   heroTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
