@@ -12,6 +12,15 @@ import { Toaster } from "@/components/ui/sonner";
 export const metadata: Metadata = {
   title: "EcivreS — Porcelain & Ink Service Marketplace",
   description: "Minimal, multi-role on-demand and scheduled services platform.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+  },
 };
 
 const THEME_INIT_SCRIPT = `
