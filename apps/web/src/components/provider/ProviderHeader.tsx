@@ -6,6 +6,7 @@ import { Menu, Plus, Zap, LogOut } from "lucide-react";
 import { useAuthStore } from "../../stores/auth-store";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { NotificationBellDropdown } from "../notifications/NotificationBellDropdown";
+import { EcivreSEmblemSvg } from "../brand/EcivreSLogo";
 
 interface ProviderHeaderProps {
   businessName?: string;
@@ -32,6 +33,7 @@ export const ProviderHeader: React.FC<ProviderHeaderProps> = ({
             <Menu className="h-5 w-5" />
           </button>
         )}
+        <EcivreSEmblemSvg size={30} appIcon className="md:hidden" />
         <div>
           <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-foreground truncate max-w-[180px] sm:max-w-none">
             {title}

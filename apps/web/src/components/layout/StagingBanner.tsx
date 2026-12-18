@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import { EcivreSEmblemSvg } from "../brand/EcivreSLogo";
 
 export function StagingBanner() {
   const [mounted, setMounted] = useState(false);
@@ -25,6 +26,7 @@ export function StagingBanner() {
       className="bg-brand-ink text-brand-porcelain px-4 py-1 text-[11px] font-medium flex items-center justify-between border-b border-white/10"
     >
       <div className="flex items-center gap-2 mx-auto sm:mx-0">
+        <EcivreSEmblemSvg size={16} tone="dark" />
         <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/10 text-brand-porcelain border border-white/15 text-[10px] font-bold uppercase tracking-wider">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-online)] animate-pulse" />
           {env}

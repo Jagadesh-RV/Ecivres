@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, Dimensions, FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Button, ScreenContainer } from '../../components/ui';
-import { colors, typography, spacing, radius } from '../../theme';
+import { EcivreSLogo } from '../../components/brand/EcivreSLogo';
+import { colors, typography, spacing } from '../../theme';
 
 const { width } = Dimensions.get('window');
 
@@ -58,8 +59,9 @@ export const OnboardingScreen = () => {
         }}
         renderItem={({ item }) => (
           <View style={styles.slide}>
-            {/* Image Placeholder */}
-            <View style={styles.imagePlaceholder} />
+            <View style={styles.brandOrbitalCard}>
+              <EcivreSLogo variant="app-icon" size={132} />
+            </View>
             <View style={styles.textContainer}>
               <Text style={styles.title}>{item.title}</Text>
               <Text style={styles.description}>{item.description}</Text>
@@ -106,11 +108,15 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     paddingTop: spacing.xxl * 2,
   },
-  imagePlaceholder: {
-    width: 250,
-    height: 250,
-    borderRadius: radius.round,
-    backgroundColor: colors.surfaceHighlight,
+  brandOrbitalCard: {
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    borderWidth: 1,
+    borderColor: '#A1845C',
+    backgroundColor: '#1C2223',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: spacing.xxl,
   },
   textContainer: {

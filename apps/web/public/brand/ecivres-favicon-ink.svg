@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="ecivres-fav-ink-title">
+  <title id="ecivres-fav-ink-title">EcivreS Favicon (Ink)</title>
+  <defs>
+    <linearGradient id="fiBrass" x1="10" y1="46" x2="54" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C6B40" />
+      <stop offset="50%" stop-color="#F6DFBF" />
+      <stop offset="100%" stop-color="#C7A77B" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#181E1F" stroke="#C7A77B" stroke-width="2" />
+  <path d="M 15 28 C 18 16, 30 11, 46 10 C 42 16, 38 19, 30 22 C 24 24, 20 27, 18 31 Z" fill="#F8F7F4" />
+  <path d="M 16 40 C 19 49, 27 54, 37 54 C 45 53, 51 47, 53 39 C 47 43, 41 45, 33 44 C 25 43, 21 41, 18 37 Z" fill="#EAE4D9" />
+  <path d="M 11 38 C 17 28, 30 22, 49 18 C 43 23, 37 27, 28 31 C 20 34, 15 37, 13 42 Z" fill="url(#fiBrass)" />
+  <path d="M 13 45 C 24 52, 46 47, 52 29" stroke="url(#fiBrass)" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M 48 8 L 49.6 12.4 L 54 14 L 49.6 15.6 L 48 20 L 46.4 15.6 L 42 14 L 46.4 12.4 Z" fill="#F6DFBF" />
+</svg>

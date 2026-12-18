@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuthStore } from '../../stores/authStore';
 import { Button, TextInput, PasswordInput, ScreenContainer } from '../../components/ui';
+import { EcivreSLogo } from '../../components/brand/EcivreSLogo';
 import { colors, typography, spacing } from '../../theme';
 import client from '../../services/api/client';
 
@@ -52,7 +53,7 @@ export const RegisterScreen = () => {
     <ScreenContainer>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.brandBanner}>
-          <Text style={styles.brandBadge}>JOIN ECIVRES</Text>
+          <EcivreSLogo variant="compact" size={40} subtitle="DISCOVER · CONNECT · TRADE" />
           <Text style={styles.title}>Create Account</Text>
           <Text style={styles.subtitle}>Book instant dispatch or grow your partner business</Text>
         </View>

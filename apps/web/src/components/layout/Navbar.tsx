@@ -6,6 +6,7 @@ import { Zap, ShieldCheck, ArrowRight } from "lucide-react";
 import { useAuthStore } from "../../stores/auth-store";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../ui/ThemeToggle";
+import { EcivreSLogo } from "../brand/EcivreSLogo";
 import { UserNav } from "./UserNav";
 import { NotificationBell } from "./NotificationBell";
 
@@ -32,19 +33,8 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border glass-panel">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="relative h-9 w-9 rounded-xl bg-brand-ink text-[#F8F7F4] dark:bg-brand-brass dark:text-[#141819] flex items-center justify-center font-black text-base shadow-xs group-hover:scale-105 transition-transform">
-              E
-              <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-brand-brass dark:bg-brand-porcelain ring-2 ring-background" />
-            </span>
-            <div className="flex flex-col">
-              <span className="text-lg font-extrabold tracking-[-0.03em] text-foreground leading-none">
-                EcivreS
-              </span>
-              <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-brand-brass">
-                Porcelain &amp; Ink
-              </span>
-            </div>
+          <Link href="/" className="group transition-transform hover:scale-[1.02]">
+            <EcivreSLogo variant="compact" size="sm" subtitle="Discover · Connect · Trade" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">

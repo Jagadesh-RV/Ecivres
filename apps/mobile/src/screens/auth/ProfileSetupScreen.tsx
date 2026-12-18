@@ -1,7 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { EcivreSLogo } from '../../components/brand/EcivreSLogo';
+import { useAppTheme } from '../../stores/themeStore';
 
 export default function ProfileSetupScreen({ navigation }: any) {
+  const { colors } = useAppTheme('brand');
 
   const handleSelectRole = (role: 'Customer' | 'Provider') => {
     if (role === 'Customer') {
@@ -12,9 +15,10 @@ export default function ProfileSetupScreen({ navigation }: any) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Welcome!</Text>
-      <Text style={styles.subtitle}>How would you like to use EcivreS?</Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <EcivreSLogo variant="compact" size={42} subtitle="DISCOVER · CONNECT · TRADE" style={{ alignSelf: 'center', marginBottom: 20 }} />
+      <Text style={[styles.title, { color: colors.text }]}>Welcome!</Text>
+      <Text style={[styles.subtitle, { color: colors.textMuted }]}>How would you like to use EcivreS?</Text>
       
       <TouchableOpacity 
         style={styles.card} 

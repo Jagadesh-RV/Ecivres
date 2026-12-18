@@ -23,6 +23,7 @@ import { useAuthStore } from "../../stores/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { EcivreSLogo } from "@/components/brand/EcivreSLogo";
 
 interface PortalLoginViewProps {
   portal: PortalScope;
@@ -141,6 +142,7 @@ export function PortalLoginView({ portal }: PortalLoginViewProps) {
     <div className="min-h-[calc(100vh-140px)] grid grid-cols-1 lg:grid-cols-12 hero-mesh">
       <div className="hidden lg:flex lg:col-span-5 ink-panel p-12 flex-col justify-between border-r border-[#2B3435]">
         <div className="space-y-6">
+          <EcivreSLogo variant="full" tone="dark" size="lg" />
           <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-bold ${meta.accentBg}`}>
             <ShieldCheck className="h-3.5 w-3.5" /> {meta.badge}
           </div>
@@ -163,6 +165,9 @@ export function PortalLoginView({ portal }: PortalLoginViewProps) {
 
       <div className="lg:col-span-7 flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md rounded-3xl bg-card border border-border shadow-xl shadow-black/5 p-7 sm:p-9 space-y-6">
+          <div className="flex justify-center lg:hidden">
+            <EcivreSLogo variant="compact" size="sm" subtitle="Discover · Connect · Trade" />
+          </div>
           <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-secondary border border-border text-xs font-semibold">
             <Link
               href="/login/customer"
