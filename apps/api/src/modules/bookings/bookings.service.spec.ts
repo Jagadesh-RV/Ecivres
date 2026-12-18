@@ -87,13 +87,34 @@ describe('BookingsService', () => {
     ).rejects.toThrow(NotFoundException);
   });
 
-  it('should create booking', async () => {
+  it('should create booking with problem details, photo attachments, and location', async () => {
     (prisma.booking as any).findFirst = jest.fn().mockResolvedValue(null);
     await service.create('user1', {
       serviceId: 'srv1',
       scheduledAt: '2026-10-10T10:00:00Z',
+      problemDescription: 'Bathroom tap leaking continuously since morning',
+      photoUrls: ['https://cdn.ecivres.local/tap-leak.jpg'],
+      serviceAddress: '42 MG Road, Bengaluru',
+      landmark: 'Opposite Central Park',
+      instructions: 'Call on intercom 302',
+      latitude: 12.9716,
+      longitude: 77.5946,
+      paymentMethod: 'CASH',
     });
-    expect(prisma.booking.create).toHaveBeenCalled();
+    expect(prisma.booking.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          problemDescription: 'Bathroom tap leaking continuously since morning',
+          photoUrls: ['https://cdn.ecivres.local/tap-leak.jpg'],
+          serviceAddress: '42 MG Road, Bengaluru',
+          landmark: 'Opposite Central Park',
+          instructions: 'Call on intercom 302',
+          customerLat: 12.9716,
+          customerLng: 77.5946,
+          paymentMethod: 'CASH',
+        }),
+      }),
+    );
   });
 
   it('should throw BadRequestException when time slot has booking conflict', async () => {

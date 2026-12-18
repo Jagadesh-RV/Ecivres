@@ -108,6 +108,18 @@ export const CustomerBookingsScreen = ({ navigation }: any) => {
         <Text style={styles.date}>
           {new Date(item.scheduledAt).toLocaleString()}
         </Text>
+        {item.problemDescription ? (
+          <Text style={styles.detailLine}>Issue: {item.problemDescription}</Text>
+        ) : null}
+        {item.serviceAddress ? (
+          <Text style={styles.detailLine}>
+            Location: {item.serviceAddress}
+            {item.landmark ? ` (${item.landmark})` : ''}
+          </Text>
+        ) : null}
+        {Array.isArray(item.photoUrls) && item.photoUrls.length > 0 ? (
+          <Text style={styles.detailLine}>Photos attached: {item.photoUrls.length}</Text>
+        ) : null}
         <Text style={styles.price}>${item.service.price}</Text>
 
         <View style={styles.actions}>
@@ -214,7 +226,8 @@ const styles = StyleSheet.create({
   paymentPending: { backgroundColor: '#ffedd5', color: '#ea580c' },
   paymentSuccess: { backgroundColor: '#d1fae5', color: '#059669' },
   providerName: { fontSize: 14, color: '#4b5563', marginBottom: 4 },
-  date: { fontSize: 14, color: '#6b7280', marginBottom: 8 },
+  date: { fontSize: 14, color: '#6b7280', marginBottom: 6 },
+  detailLine: { fontSize: 13, color: '#374151', marginBottom: 4 },
   price: { fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 12 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   viewButton: { backgroundColor: '#e5e7eb', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 4 },

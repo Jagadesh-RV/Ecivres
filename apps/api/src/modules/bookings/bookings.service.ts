@@ -52,11 +52,49 @@ export class BookingsService {
       throw new BadRequestException('The selected time slot is already booked for this service');
     }
 
+    let resolvedAddress = createBookingDto.serviceAddress?.trim() || null;
+    let resolvedLandmark = createBookingDto.landmark?.trim() || null;
+    let resolvedLat =
+      typeof createBookingDto.latitude === 'number' && Number.isFinite(createBookingDto.latitude)
+        ? createBookingDto.latitude
+        : null;
+    let resolvedLng =
+      typeof createBookingDto.longitude === 'number' && Number.isFinite(createBookingDto.longitude)
+        ? createBookingDto.longitude
+        : null;
+
+    if (createBookingDto.addressId && (this.prisma as any).customerAddress?.findFirst) {
+      const saved = await this.prisma.customerAddress.findFirst({
+        where: { id: createBookingDto.addressId, userId },
+      });
+      if (saved) {
+        if (!resolvedAddress) resolvedAddress = saved.addressLine;
+        if (!resolvedLandmark && saved.landmark) resolvedLandmark = saved.landmark;
+        if (resolvedLat === null && saved.latitude !== 0) resolvedLat = saved.latitude;
+        if (resolvedLng === null && saved.longitude !== 0) resolvedLng = saved.longitude;
+      }
+    }
+
+    const resolvedProblem =
+      createBookingDto.problemDescription?.trim() || createBookingDto.notes?.trim() || null;
+    const resolvedPhotos = Array.isArray(createBookingDto.photoUrls)
+      ? createBookingDto.photoUrls.filter((p) => typeof p === 'string' && p.trim().length > 0).slice(0, 5)
+      : [];
+
     const newBooking = await this.prisma.booking.create({
       data: {
-        customerId: customer.user.id, // Booking expects user ID based on schema `customer User @relation(...)` wait, schema says `customerId String`, `customer User`. So customerId is User ID.
+        customerId: customer.user.id,
         serviceId: service.id,
         scheduledAt: new Date(createBookingDto.scheduledAt),
+        bookingType: 'SCHEDULED',
+        paymentMethod: createBookingDto.paymentMethod || 'ONLINE',
+        problemDescription: resolvedProblem,
+        photoUrls: resolvedPhotos.length > 0 ? resolvedPhotos : undefined,
+        serviceAddress: resolvedAddress,
+        landmark: resolvedLandmark,
+        instructions: createBookingDto.instructions?.trim() || null,
+        customerLat: resolvedLat,
+        customerLng: resolvedLng,
         payment: {
           create: {
             amount: service.price,
@@ -79,10 +117,11 @@ export class BookingsService {
       const providerUserId = service.provider.userId;
       const clientName = customer.firstName ? `${customer.firstName} ${customer.lastName || ''}` : 'A customer';
       const dateStr = newBooking.scheduledAt ? new Date(newBooking.scheduledAt).toLocaleString() : '';
+      const locationNote = resolvedAddress ? ` at ${resolvedAddress}` : '';
       await this.notificationsService.create(
         providerUserId,
         'New Booking Request',
-        `${clientName} has booked your service "${service.name}"${dateStr ? ' for ' + dateStr : ''}`,
+        `${clientName} has booked your service "${service.name}"${dateStr ? ' for ' + dateStr : ''}${locationNote}`,
       );
     } catch (err) {
       console.error('Failed to send booking notification', err);
