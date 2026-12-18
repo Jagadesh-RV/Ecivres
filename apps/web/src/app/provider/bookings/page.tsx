@@ -9,6 +9,7 @@ import { ProviderBookingsTable, ProviderBookingItem } from "../../../components/
 import { ProviderRescheduleModal } from "../../../components/provider/ProviderRescheduleModal";
 import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 import { Button } from "../../../components/ui/button";
+import { BookingChatPanel } from "../../../components/chat/BookingChatPanel";
 
 export default function ProviderBookingsPage() {
   const [bookings, setBookings] = useState<ProviderBookingItem[]>([]);
@@ -18,6 +19,7 @@ export default function ProviderBookingsPage() {
   const [rejectReason, setRejectReason] = useState("");
   const [verifyingBooking, setVerifyingBooking] = useState<ProviderBookingItem | null>(null);
   const [pinInput, setPinInput] = useState("");
+  const [chatBooking, setChatBooking] = useState<ProviderBookingItem | null>(null);
 
   const fetchBookings = async () => {
     try {
@@ -133,6 +135,7 @@ export default function ProviderBookingsPage() {
           setVerifyingBooking(b);
           setPinInput("");
         }}
+        onOpenChat={(b) => setChatBooking(b)}
       />
 
       {rejectingId && (
@@ -193,6 +196,27 @@ export default function ProviderBookingsPage() {
               </Button>
               <Button variant="brand" size="sm" onClick={submitPinVerification}>
                 Verify &amp; Start
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {chatBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141416]/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg space-y-3">
+            <BookingChatPanel
+              bookingId={chatBooking.id}
+              recipientId={chatBooking.customerId}
+              recipientLabel={
+                chatBooking.customer?.customerProfile?.firstName
+                  ? `${chatBooking.customer.customerProfile.firstName} ${chatBooking.customer.customerProfile.lastName || ""}`.trim()
+                  : chatBooking.customer?.email || "Customer"
+              }
+            />
+            <div className="flex justify-end">
+              <Button variant="outline" size="sm" onClick={() => setChatBooking(null)}>
+                Close Chat
               </Button>
             </div>
           </div>

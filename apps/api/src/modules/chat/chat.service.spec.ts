@@ -46,4 +46,16 @@ describe('ChatService', () => {
     const history = await service.getConversationHistory('user-1', 'user-2');
     expect(history.length).toBeGreaterThanOrEqual(2);
   });
+
+  it('should filter conversation history by bookingId', async () => {
+    await service.sendMessage('user-1', {
+      bookingId: 'bk-99',
+      recipientId: 'user-2',
+      content: 'At the front gate now',
+    });
+
+    const thread = await service.getConversationHistory('user-1', undefined, 50, 'bk-99');
+    expect(thread).toHaveLength(1);
+    expect(thread[0].content).toBe('At the front gate now');
+  });
 });

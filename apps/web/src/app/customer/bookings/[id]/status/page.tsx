@@ -7,6 +7,7 @@ import { client } from "../../../../../lib/axios";
 import { Button } from "../../../../../components/ui/button";
 import { PageHeader, PageSkeleton } from "../../../../../components/ui/page-header";
 import { BookingTimeline, BookingLifecycleStatus } from "../../../../../components/bookings/BookingTimeline";
+import { BookingChatPanel } from "../../../../../components/chat/BookingChatPanel";
 
 export default function CustomerBookingStatusPage() {
   const params = useParams();
@@ -169,6 +170,12 @@ export default function CustomerBookingStatusPage() {
           )}
         </div>
       </div>
+
+      <BookingChatPanel
+        bookingId={booking.id}
+        recipientId={booking.service?.provider?.userId}
+        recipientLabel={booking.service?.provider?.businessName || "Assigned Specialist"}
+      />
     </div>
   );
 }

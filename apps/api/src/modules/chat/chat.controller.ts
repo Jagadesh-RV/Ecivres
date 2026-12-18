@@ -18,12 +18,13 @@ export class ChatController {
   }
 
   @Get('messages')
-  @ApiOperation({ summary: 'Get conversation history with another user' })
+  @ApiOperation({ summary: 'Get conversation history by booking or user' })
   async getConversationHistory(
     @CurrentUser() user: any,
-    @Query('otherUserId') otherUserId: string,
+    @Query('otherUserId') otherUserId?: string,
+    @Query('bookingId') bookingId?: string,
     @Query('limit') limit?: number,
   ) {
-    return this.chatService.getConversationHistory(user.id, otherUserId, limit);
+    return this.chatService.getConversationHistory(user.id, otherUserId, limit, bookingId);
   }
 }

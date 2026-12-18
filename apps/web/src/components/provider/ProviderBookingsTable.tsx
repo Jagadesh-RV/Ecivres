@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, CheckCircle2, Clock, Mail, XCircle, MapPin, KeyRound } from "lucide-react";
+import { Calendar, CheckCircle2, Clock, Mail, XCircle, MapPin, KeyRound, MessageSquare } from "lucide-react";
 import { Badge } from "../ui/badge";
 
 export interface ProviderBookingItem {
   id: string;
+  customerId?: string;
   status: "PENDING" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
   scheduledAt: string;
   bookingType?: string;
@@ -44,6 +45,7 @@ interface ProviderBookingsTableProps {
   onReject?: (id: string) => void;
   onReschedule?: (booking: ProviderBookingItem) => void;
   onVerifyPin?: (booking: ProviderBookingItem) => void;
+  onOpenChat?: (booking: ProviderBookingItem) => void;
 }
 
 export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
@@ -53,6 +55,7 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
   onReject,
   onReschedule,
   onVerifyPin,
+  onOpenChat,
 }) => {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
 
@@ -250,6 +253,15 @@ export const ProviderBookingsTable: React.FC<ProviderBookingsTableProps> = ({
                             className="px-3 py-1.5 text-xs font-semibold text-white bg-[#141416] rounded-lg hover:bg-role-strong transition-colors cursor-pointer shadow-2xs"
                           >
                             Mark Completed
+                          </button>
+                        )}
+                        {onOpenChat && (
+                          <button
+                            onClick={() => onOpenChat(b)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-foreground bg-secondary hover:bg-card rounded-lg transition-colors border border-border cursor-pointer"
+                            title="Open reservation chat"
+                          >
+                            <MessageSquare className="h-3.5 w-3.5" /> Chat
                           </button>
                         )}
                         {b.status === "COMPLETED" && (
