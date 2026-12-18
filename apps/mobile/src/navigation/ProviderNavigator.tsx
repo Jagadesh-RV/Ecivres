@@ -7,17 +7,21 @@ import { ProviderServicesScreen } from '../screens/provider/ProviderServicesScre
 import { ProviderServiceFormScreen } from '../screens/provider/ProviderServiceFormScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { ProviderStackParamList } from './types';
+import { useAppTheme } from '../stores/themeStore';
 
 const Stack = createNativeStackNavigator<ProviderStackParamList>();
 
 export const ProviderNavigator = () => {
+  const { colors } = useAppTheme('provider');
+
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        headerStyle: { backgroundColor: '#141416' },
-        headerTitleStyle: { fontWeight: '800', color: '#FAF8F4' },
-        headerTintColor: '#FF8A6B',
+        headerStyle: { backgroundColor: colors.surface },
+        headerTitleStyle: { fontWeight: '800', color: colors.text },
+        headerTintColor: colors.primary,
+        headerShadowVisible: false,
       }}
     >
       <Stack.Screen name="ProviderDashboard" component={ProviderDashboard} options={{ title: 'Provider Dashboard' }} />

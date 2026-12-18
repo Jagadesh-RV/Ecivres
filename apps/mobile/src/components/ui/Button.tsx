@@ -1,6 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, ActivityIndicator, TouchableOpacityProps } from 'react-native';
-import { colors, typography, spacing, radius } from '../../theme';
+import { typography, spacing, radius } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -17,6 +18,7 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
+  const { colors } = useAppTheme();
   const isPrimary = variant === 'primary';
   const isSecondary = variant === 'secondary';
   const isOutline = variant === 'outline';
@@ -31,7 +33,7 @@ export const Button: React.FC<ButtonProps> = ({
   const getTextColor = () => {
     if (disabled) return colors.textMuted;
     if (isOutline || variant === 'ghost') return colors.primary;
-    return colors.textInverse;
+    return colors.onPrimary;
   };
 
   return (
@@ -39,8 +41,8 @@ export const Button: React.FC<ButtonProps> = ({
       style={[
         styles.container,
         { backgroundColor: getBackgroundColor() },
-        isPrimary && !disabled && styles.primaryShadow,
-        isOutline && styles.outlineBorder,
+        isPrimary && !disabled && [styles.primaryShadow, { shadowColor: colors.primary }],
+        isOutline && [styles.outlineBorder, { borderColor: colors.primary }],
         style,
       ]}
       disabled={disabled || isLoading}
@@ -66,7 +68,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   primaryShadow: {
-    shadowColor: '#141416',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
@@ -79,6 +80,5 @@ const styles = StyleSheet.create({
   },
   outlineBorder: {
     borderWidth: 1.5,
-    borderColor: colors.primary,
   },
 });

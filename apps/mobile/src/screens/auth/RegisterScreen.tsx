@@ -148,12 +148,12 @@ const styles = StyleSheet.create({
   brandBanner: {
     marginTop: spacing.md,
     marginBottom: spacing.xl,
-    backgroundColor: '#141416',
+    backgroundColor: '#252B2C',
     borderRadius: 24,
     padding: 22,
   },
   brandBadge: {
-    color: '#5EEAD4',
+    color: '#C7A77B',
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1.2,

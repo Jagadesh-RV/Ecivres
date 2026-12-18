@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert } from 'react-native';
-import { ScreenContainer, Card } from '../../components/ui';
-import { colors, typography, spacing } from '../../theme';
+import { ScreenContainer, Card, ThemeModeSelector } from '../../components/ui';
+import { typography, spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 import { useAuthStore } from '../../stores/authStore';
 import client from '../../services/api/client';
 
 export const CustomerSettingsScreen = ({ navigation }: any) => {
+  const { colors } = useAppTheme('customer');
   const { user, logout, fetchCurrentUser } = useAuthStore();
   const [firstName, setFirstName] = useState(user?.customerProfile?.firstName || '');
   const [lastName, setLastName] = useState(user?.customerProfile?.lastName || '');
@@ -49,9 +51,11 @@ export const CustomerSettingsScreen = ({ navigation }: any) => {
     <ScreenContainer style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.header}>
-          <Text style={styles.title}>Account & Settings</Text>
-          <Text style={styles.email}>{user?.email}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Account &amp; Settings</Text>
+          <Text style={[styles.email, { color: colors.textMuted }]}>{user?.email}</Text>
         </View>
+
+        <ThemeModeSelector />
 
         {/* Profile Card */}
         <Card variant="outlined" style={styles.card}>
@@ -145,12 +149,10 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: typography.fontFamily.bold,
     fontSize: typography.fontSize.xxl,
-    color: colors.primary,
   },
   email: {
     fontFamily: typography.fontFamily.medium,
     fontSize: typography.fontSize.sm,
-    color: colors.textMuted,
     marginTop: 2,
   },
   card: {
@@ -160,7 +162,6 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontFamily: typography.fontFamily.bold,
     fontSize: typography.fontSize.md,
-    color: colors.text,
     marginBottom: spacing.xs,
   },
   inputGroup: {
@@ -169,11 +170,10 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: typography.fontFamily.semibold,
     fontSize: typography.fontSize.xs,
-    color: colors.text,
   },
   input: {
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: '#E2DDD3',
     borderRadius: spacing.xs,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   saveButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: '#527C7A',
     paddingVertical: spacing.sm,
     borderRadius: spacing.xs,
     alignItems: 'center',
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   passwordButton: {
-    backgroundColor: '#374151',
+    backgroundColor: '#252B2C',
     paddingVertical: spacing.sm,
     borderRadius: spacing.xs,
     alignItems: 'center',

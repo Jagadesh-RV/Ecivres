@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
-import { ScreenContainer, Card, Badge } from '../../components/ui';
-import { colors, typography, spacing } from '../../theme';
+import { ScreenContainer, Card, Badge, ThemeModeSelector } from '../../components/ui';
+import { typography, spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 import client from '../../services/api/client';
 
 export const AdminHomeScreen = () => {
+  const { colors } = useAppTheme('admin');
   const [stats, setStats] = useState<any>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -32,27 +34,29 @@ export const AdminHomeScreen = () => {
     <ScreenContainer style={styles.container}>
       <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
         <View style={styles.header}>
-          <Text style={styles.title}>Governance Console</Text>
-          <Text style={styles.subtitle}>System activity & platform performance</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Governance Console</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>System activity &amp; platform performance</Text>
         </View>
+
+        <ThemeModeSelector />
 
         {stats && (
           <View style={styles.grid}>
             <Card variant="outlined" style={styles.card}>
-              <Text style={styles.cardLabel}>Platform Users</Text>
-              <Text style={styles.cardValue}>{stats.totalUsersCount}</Text>
-              <Text style={styles.cardDesc}>{stats.totalCustomersCount} Customers / {stats.totalProvidersCount} Providers</Text>
+              <Text style={[styles.cardLabel, { color: colors.textMuted }]}>Platform Users</Text>
+              <Text style={[styles.cardValue, { color: colors.text }]}>{stats.totalUsersCount}</Text>
+              <Text style={[styles.cardDesc, { color: colors.textMuted }]}>{stats.totalCustomersCount} Customers / {stats.totalProvidersCount} Providers</Text>
             </Card>
 
             <Card variant="outlined" style={styles.card}>
-              <Text style={styles.cardLabel}>Gross Volume</Text>
-              <Text style={styles.cardValue}>${stats.platformGrossVolume?.toFixed(2)}</Text>
-              <Text style={styles.cardDesc}>Completed booking volume</Text>
+              <Text style={[styles.cardLabel, { color: colors.textMuted }]}>Gross Volume</Text>
+              <Text style={[styles.cardValue, { color: colors.text }]}>${stats.platformGrossVolume?.toFixed(2)}</Text>
+              <Text style={[styles.cardDesc, { color: colors.textMuted }]}>Completed booking volume</Text>
             </Card>
 
             <Card variant="outlined" style={styles.card}>
-              <Text style={styles.cardLabel}>Pending Verification</Text>
-              <Text style={styles.cardValue}>{stats.pendingProvidersCount}</Text>
+              <Text style={[styles.cardLabel, { color: colors.textMuted }]}>Pending Verification</Text>
+              <Text style={[styles.cardValue, { color: colors.text }]}>{stats.pendingProvidersCount}</Text>
               <Badge label="Awaiting Review" variant="warning" />
             </Card>
           </View>
@@ -73,12 +77,10 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: typography.fontFamily.bold,
     fontSize: typography.fontSize.xxl,
-    color: colors.primary,
   },
   subtitle: {
     fontFamily: typography.fontFamily.medium,
     fontSize: typography.fontSize.sm,
-    color: colors.textMuted,
     marginTop: 2,
   },
   grid: {
@@ -91,18 +93,15 @@ const styles = StyleSheet.create({
   cardLabel: {
     fontFamily: typography.fontFamily.semibold,
     fontSize: typography.fontSize.xs,
-    color: colors.textMuted,
     textTransform: 'uppercase',
   },
   cardValue: {
     fontFamily: typography.fontFamily.bold,
     fontSize: typography.fontSize.xl,
-    color: colors.text,
     marginVertical: spacing.xs,
   },
   cardDesc: {
     fontFamily: typography.fontFamily.regular,
     fontSize: typography.fontSize.xs,
-    color: colors.textMuted,
   },
 });

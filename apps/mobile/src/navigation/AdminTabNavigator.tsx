@@ -2,20 +2,22 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { AdminHomeScreen } from '../screens/admin/AdminHomeScreen';
 import { EditProfileScreen } from '../screens/profile/EditProfileScreen';
-import { colors } from '../theme';
+import { useAppTheme } from '../stores/themeStore';
 
 const Tab = createBottomTabNavigator();
 
 export const AdminTabNavigator = () => {
+  const { colors } = useAppTheme('admin');
+
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.danger,
+        tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
           borderTopColor: colors.border,
-          backgroundColor: colors.background,
+          backgroundColor: colors.surface,
         },
       }}
     >

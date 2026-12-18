@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, ViewStyle, SafeAreaView } from 'react-native';
-import { colors, spacing } from '../../theme';
+import { spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 
 interface ScreenContainerProps {
   children: React.ReactNode;
@@ -8,18 +9,16 @@ interface ScreenContainerProps {
   padding?: boolean;
 }
 
-export const ScreenContainer: React.FC<ScreenContainerProps> = ({ 
-  children, 
-  style, 
-  padding = true 
+export const ScreenContainer: React.FC<ScreenContainerProps> = ({
+  children,
+  style,
+  padding = true,
 }) => {
+  const { colors } = useAppTheme();
+
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={[
-        styles.container, 
-        padding && styles.padding,
-        style
-      ]}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
+      <View style={[styles.container, padding && styles.padding, style]}>
         {children}
       </View>
     </SafeAreaView>
@@ -29,7 +28,6 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.background,
   },
   container: {
     flex: 1,

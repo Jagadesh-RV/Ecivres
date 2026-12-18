@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, ViewStyle, TouchableOpacity, StyleProp } from 'react-native';
-import { colors, spacing } from '../../theme';
+import { spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 
 export interface CardProps {
   children: React.ReactNode;
@@ -15,6 +16,8 @@ export const Card: React.FC<CardProps> = ({
   style,
   variant = 'elevated',
 }) => {
+  const { colors, isDark } = useAppTheme();
+
   const getVariantStyle = (): ViewStyle => {
     switch (variant) {
       case 'outlined':
@@ -27,9 +30,9 @@ export const Card: React.FC<CardProps> = ({
           backgroundColor: colors.surface,
           borderWidth: 1,
           borderColor: colors.border,
-          shadowColor: '#141416',
+          shadowColor: isDark ? '#000000' : '#252B2C',
           shadowOffset: { width: 0, height: 4 },
-          shadowOpacity: 0.06,
+          shadowOpacity: isDark ? 0.25 : 0.06,
           shadowRadius: 12,
           elevation: 3,
         };
