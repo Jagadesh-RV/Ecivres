@@ -24,6 +24,7 @@ import { Button } from "../../../../components/ui/button";
 import { RatingStars } from "../../../../components/ui/RatingStars";
 import { PageSkeleton } from "../../../../components/ui/page-header";
 import { InteractiveOsmMap } from "../../../../components/Maps/InteractiveOsmMap";
+import { PlacesAutocompleteInput } from "../../../../components/Maps/PlacesAutocompleteInput";
 
 async function compressImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -88,6 +89,8 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
   const [searchQuery, setSearchQuery] = useState("");
   const [isLocating, setIsLocating] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"ONLINE" | "CASH">("ONLINE");
+  const [repeatFrequency, setRepeatFrequency] = useState<"ONE_TIME" | "WEEKLY" | "BIWEEKLY" | "MONTHLY">("ONE_TIME");
+  const [repeatCount, setRepeatCount] = useState(3);
 
   useEffect(() => {
     Promise.all([
@@ -254,7 +257,7 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
     setIsBooking(true);
     setError("");
     try {
-      await client.post("/bookings", {
+      const basePayload = {
         serviceId: resolvedParams.id,
         scheduledAt: parsedSchedule.toISOString(),
         problemDescription: problemDescription.trim(),
@@ -265,8 +268,19 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
         ...(hasCustomPin ? { latitude, longitude } : {}),
         ...(selectedAddressId ? { addressId: selectedAddressId } : {}),
         paymentMethod,
-      });
-      toast.success("Scheduled booking confirmed with your problem & location details!");
+      };
+
+      if (repeatFrequency === "ONE_TIME") {
+        await client.post("/bookings", basePayload);
+        toast.success("Scheduled booking confirmed with your problem & location details!");
+      } else {
+        await client.post("/bookings/recurring", {
+          ...basePayload,
+          frequency: repeatFrequency,
+          occurrences: repeatCount,
+        });
+        toast.success(`${repeatCount} recurring ${repeatFrequency.toLowerCase()} bookings scheduled!`);
+      }
       router.push("/customer/bookings");
     } catch (err: any) {
       const msg = err.response?.data?.message;
@@ -420,6 +434,47 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
                   <Banknote className="h-3.5 w-3.5" /> Cash After Service
                 </button>
               </div>
+
+              <div className="pt-2 space-y-1.5">
+                <label className="text-xs font-semibold text-text-secondary">
+                  Repeat Schedule
+                </label>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(["ONE_TIME", "WEEKLY", "BIWEEKLY", "MONTHLY"] as const).map((freq) => (
+                    <button
+                      key={freq}
+                      type="button"
+                      onClick={() => setRepeatFrequency(freq)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${
+                        repeatFrequency === freq
+                          ? "bg-role-accent text-role-on-accent border-role-accent"
+                          : "bg-card text-text-secondary border-border hover:border-role-accent"
+                      }`}
+                    >
+                      {freq === "ONE_TIME"
+                        ? "One-time"
+                        : freq === "WEEKLY"
+                          ? "Weekly"
+                          : freq === "BIWEEKLY"
+                            ? "Bi-weekly"
+                            : "Monthly"}
+                    </button>
+                  ))}
+                  {repeatFrequency !== "ONE_TIME" && (
+                    <select
+                      value={repeatCount}
+                      onChange={(e) => setRepeatCount(Number(e.target.value))}
+                      className="h-7 px-2 rounded-full border border-border bg-card text-[11px] font-bold text-foreground"
+                    >
+                      {[2, 3, 4, 6, 8].map((n) => (
+                        <option key={n} value={n}>
+                          {n} visits
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
 
@@ -557,16 +612,24 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
               </div>
             )}
 
-            <div className="flex gap-2">
-              <input
-                type="text"
+            <div className="flex flex-col sm:flex-row gap-2">
+              <PlacesAutocompleteInput
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search area, street, or city on map..."
-                className="flex-1 h-9 px-3.5 text-xs text-foreground border border-border-strong bg-card rounded-xl focus:outline-none focus:border-role-accent"
+                onChangeText={setSearchQuery}
+                placeholder="Type street, area, or landmark for live suggestions..."
+                onSelectPlace={(place) => {
+                  setSearchQuery(place.description);
+                  setServiceAddress(place.description);
+                  if (typeof place.latitude === "number" && typeof place.longitude === "number") {
+                    setLatitude(place.latitude);
+                    setLongitude(place.longitude);
+                    setHasCustomPin(true);
+                    setSelectedAddressId(undefined);
+                  }
+                }}
               />
-              <Button type="button" variant="outline" size="sm" onClick={handleSearchLocation} disabled={isLocating}>
-                <Search className="h-3.5 w-3.5" /> Search Map
+              <Button type="button" variant="outline" size="sm" onClick={handleSearchLocation} disabled={isLocating} className="shrink-0 h-10">
+                <Search className="h-3.5 w-3.5" /> Pin Area
               </Button>
             </div>
 

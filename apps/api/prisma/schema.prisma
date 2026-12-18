@@ -164,6 +164,8 @@ model Booking {
   instructions           String?
   problemDescription     String?
   photoUrls              Json?
+  servicePin             String?
+  pinVerifiedAt          DateTime?
   scheduledAt            DateTime
   completedAt            DateTime?
   createdAt              DateTime      @default(now())

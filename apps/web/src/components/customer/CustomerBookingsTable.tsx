@@ -6,9 +6,11 @@ import { Calendar, Clock, Building2, MapPin } from "lucide-react";
 
 export interface BookingItem {
   id: string;
-  status: "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
+  status: "PENDING" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
   scheduledAt: string;
   bookingType?: string;
+  servicePin?: string | null;
+  pinVerifiedAt?: string | null;
   problemDescription?: string | null;
   photoUrls?: string[] | null;
   serviceAddress?: string | null;
@@ -48,6 +50,8 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
     switch (status) {
       case "CONFIRMED":
         return "success";
+      case "IN_PROGRESS":
+        return "primary";
       case "PENDING":
         return "warning";
       case "COMPLETED":
@@ -67,7 +71,7 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
           <p className="text-xs text-muted-foreground mt-0.5">Filter by reservation status</p>
         </div>
         <div className="flex items-center flex-wrap gap-1.5">
-          {["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"].map((st) => {
+          {["ALL", "PENDING", "CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"].map((st) => {
             const count =
               st === "ALL" ? bookings.length : bookings.filter((b) => b.status === st).length;
             return (
@@ -163,8 +167,23 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
                   <td className="px-5 py-4 font-extrabold text-foreground tabular-nums">
                     ${b.service?.price?.toFixed(2) || "0.00"}
                   </td>
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4 space-y-1.5">
                     <Badge label={b.status} variant={getBadgeVariant(b.status)} size="sm" />
+                    {b.servicePin && b.status !== "COMPLETED" && b.status !== "CANCELLED" && (
+                      <div>
+                        <span
+                          className="inline-flex items-center gap-1 rounded-md bg-role-surface border border-role-accent/30 px-2 py-0.5 text-[11px] font-mono font-extrabold tracking-widest text-role-deep"
+                          title="Share this 4-digit PIN with your specialist upon arrival"
+                        >
+                          PIN: {b.servicePin}
+                        </span>
+                      </div>
+                    )}
+                    {b.pinVerifiedAt && (
+                      <div className="text-[10px] font-bold text-[var(--status-success)]">
+                        Arrival Verified
+                      </div>
+                    )}
                   </td>
                   <td className="px-5 py-4 text-right space-x-2">
                     {(b.status === "PENDING" || b.status === "CONFIRMED") && (

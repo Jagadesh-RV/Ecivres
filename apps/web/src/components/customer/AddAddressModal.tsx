@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { MapPin } from "lucide-react";
 import { client } from "../../lib/axios";
 import { Button } from "../ui/button";
+import { PlacesAutocompleteInput } from "../Maps/PlacesAutocompleteInput";
 
 interface AddAddressModalProps {
   isOpen: boolean;
@@ -119,6 +120,25 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-text-secondary">
+              Quick Search Address (OpenStreetMap)
+            </label>
+            <PlacesAutocompleteInput
+              placeholder="Search neighborhood, street, or city..."
+              onSelectPlace={(place) => {
+                if (place.streetAddress) setStreetAddress(place.streetAddress);
+                if (place.city) setCity(place.city);
+                if (place.state) setState(place.state);
+                if (place.postalCode) setPostalCode(place.postalCode);
+                if (typeof place.latitude === "number" && typeof place.longitude === "number") {
+                  setLatitude(place.latitude);
+                  setLongitude(place.longitude);
+                }
+              }}
+            />
+          </div>
+
           <div className="space-y-1">
             <label className="text-xs font-semibold text-text-secondary">Address Label</label>
             <select

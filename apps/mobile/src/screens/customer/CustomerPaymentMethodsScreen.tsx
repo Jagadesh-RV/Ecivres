@@ -9,8 +9,10 @@ import {
   Alert,
 } from 'react-native';
 import { client } from '../../lib/axios';
+import { useAppTheme } from '../../stores/themeStore';
 
 export const CustomerPaymentMethodsScreen: React.FC = () => {
+  const { colors } = useAppTheme('customer');
   const [methods, setMethods] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -59,17 +61,19 @@ export const CustomerPaymentMethodsScreen: React.FC = () => {
 
   if (loading) {
     return (
-      <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#4F46E5" />
+      <View style={[styles.centerContainer, { backgroundColor: colors.background }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Payment Methods</Text>
-        <Text style={styles.subtitle}>Saved payment sources for fast checkout</Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
+        <Text style={[styles.title, { color: colors.text }]}>Payment Methods</Text>
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+          Saved payment sources & post-service settlement preferences
+        </Text>
       </View>
 
       <FlatList
@@ -78,43 +82,47 @@ export const CustomerPaymentMethodsScreen: React.FC = () => {
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyText}>No saved payment methods found.</Text>
+            <Text style={[styles.emptyText, { color: colors.textMuted }]}>
+              No saved payment methods found.
+            </Text>
           </View>
         }
         renderItem={({ item }) => (
           <View
             style={[
               styles.card,
-              item.isDefault && styles.defaultCard,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+              item.isDefault && { borderColor: colors.primary, borderWidth: 2 },
             ]}
           >
             <View style={styles.cardTopRow}>
-              <Text style={styles.brandText}>💳 {item.brand}</Text>
+              <Text style={[styles.brandText, { color: colors.text }]}>{item.brand}</Text>
               {item.isDefault ? (
-                <View style={styles.defaultBadge}>
-                  <Text style={styles.defaultBadgeText}>DEFAULT</Text>
+                <View style={[styles.defaultBadge, { backgroundColor: colors.primarySoft }]}>
+                  <Text style={[styles.defaultBadgeText, { color: colors.primary }]}>DEFAULT</Text>
                 </View>
               ) : (
                 <TouchableOpacity onPress={() => handleSetDefault(item.id)}>
-                  <Text style={styles.setDefaultText}>Set Default</Text>
+                  <Text style={[styles.setDefaultText, { color: colors.primary }]}>Set Default</Text>
                 </TouchableOpacity>
               )}
             </View>
 
-            <Text style={styles.cardNumber}>•••• •••• •••• {item.last4}</Text>
+            <Text style={[styles.cardNumber, { color: colors.text }]}>
+              •••• •••• •••• {item.last4}
+            </Text>
 
             <View style={styles.cardBottomRow}>
-              <Text style={styles.cardholder}>{item.cardholderName}</Text>
-              <Text style={styles.expDate}>
+              <Text style={[styles.cardholder, { color: colors.textSecondary }]}>
+                {item.cardholderName}
+              </Text>
+              <Text style={[styles.expDate, { color: colors.textMuted }]}>
                 Exp {String(item.expMonth).padStart(2, '0')}/{item.expYear}
               </Text>
             </View>
 
-            <TouchableOpacity
-              onPress={() => handleDelete(item.id)}
-              style={styles.deleteButton}
-            >
-              <Text style={styles.deleteText}>Remove Card</Text>
+            <TouchableOpacity onPress={() => handleDelete(item.id)} style={styles.deleteButton}>
+              <Text style={[styles.deleteText, { color: colors.danger }]}>Remove Card</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -124,87 +132,29 @@ export const CustomerPaymentMethodsScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F9FAFB',
-  },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F9FAFB',
-  },
-  header: {
-    padding: 16,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#111827',
-  },
-  subtitle: {
-    fontSize: 12,
-    color: '#6B7280',
-    marginTop: 4,
-  },
-  listContent: {
-    padding: 16,
-  },
-  emptyContainer: {
-    padding: 32,
-    alignItems: 'center',
-  },
-  emptyText: {
-    fontSize: 14,
-    color: '#9CA3AF',
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-  },
-  defaultCard: {
-    borderColor: '#6366F1',
-    borderWidth: 2,
-  },
+  container: { flex: 1 },
+  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  header: { padding: 16, borderBottomWidth: 1 },
+  title: { fontSize: 20, fontWeight: '800' },
+  subtitle: { fontSize: 12, marginTop: 4 },
+  listContent: { padding: 16 },
+  emptyContainer: { padding: 32, alignItems: 'center' },
+  emptyText: { fontSize: 14 },
+  card: { borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1 },
   cardTopRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
   },
-  brandText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#374151',
-  },
-  defaultBadge: {
-    backgroundColor: '#EEF2FF',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-  },
-  defaultBadgeText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#4F46E5',
-  },
-  setDefaultText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#6366F1',
-  },
+  brandText: { fontSize: 14, fontWeight: '700' },
+  defaultBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+  defaultBadgeText: { fontSize: 10, fontWeight: '800' },
+  setDefaultText: { fontSize: 12, fontWeight: '700' },
   cardNumber: {
     fontSize: 18,
     fontFamily: 'monospace',
     fontWeight: '700',
-    color: '#111827',
     letterSpacing: 1.5,
     marginBottom: 12,
   },
@@ -214,20 +164,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 12,
   },
-  cardholder: {
-    fontSize: 12,
-    color: '#4B5563',
-  },
-  expDate: {
-    fontSize: 12,
-    color: '#4B5563',
-  },
-  deleteButton: {
-    alignSelf: 'flex-end',
-  },
-  deleteText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#EF4444',
-  },
+  cardholder: { fontSize: 12 },
+  expDate: { fontSize: 12 },
+  deleteButton: { alignSelf: 'flex-end' },
+  deleteText: { fontSize: 12, fontWeight: '700' },
 });

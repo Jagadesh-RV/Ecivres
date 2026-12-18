@@ -4,6 +4,7 @@ import {
   BadRequestException,
   ForbiddenException,
 } from '@nestjs/common';
+import * as crypto from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateBookingDto } from './dto/booking.dto';
 import { UpdateBookingStatusDto, BookingStatus } from './dto/update-booking.dto';
@@ -19,6 +20,10 @@ export class BookingsService {
     private eventsGateway: EventsGateway,
     private pushDispatcherService: PushDispatcherService,
   ) {}
+
+  private generateServicePin(): string {
+    return crypto.randomInt(1000, 10000).toString();
+  }
 
   async create(userId: string, createBookingDto: CreateBookingDto) {
     const customer = await this.prisma.customerProfile.findUnique({
@@ -95,6 +100,7 @@ export class BookingsService {
         instructions: createBookingDto.instructions?.trim() || null,
         customerLat: resolvedLat,
         customerLng: resolvedLng,
+        servicePin: this.generateServicePin(),
         payment: {
           create: {
             amount: service.price,
@@ -165,7 +171,12 @@ export class BookingsService {
       throw new ForbiddenException('You do not have permission to view this booking');
     }
 
-    return booking;
+    const isCustomer = booking.customerId === userId;
+    return {
+      ...booking,
+      servicePin: isCustomer ? booking.servicePin : undefined,
+      pinVerified: Boolean(booking.pinVerifiedAt),
+    };
   }
 
   async findAllForCustomer(userId: string) {
@@ -193,7 +204,7 @@ export class BookingsService {
       throw new BadRequestException('User does not have a provider profile');
     }
 
-    return this.prisma.booking.findMany({
+    const bookings = await this.prisma.booking.findMany({
       where: {
         service: {
           providerId: provider.id,
@@ -214,6 +225,11 @@ export class BookingsService {
       },
       orderBy: { scheduledAt: 'asc' },
     });
+
+    return bookings.map(({ servicePin: _pin, ...rest }) => ({
+      ...rest,
+      pinVerified: Boolean(rest.pinVerifiedAt),
+    }));
   }
 
   async updateStatus(bookingId: string, userId: string, updateDto: UpdateBookingStatusDto) {
@@ -310,6 +326,76 @@ export class BookingsService {
 
   async acceptBooking(bookingId: string, userId: string) {
     return this.updateStatus(bookingId, userId, { status: 'CONFIRMED' as any });
+  }
+
+  async verifyPin(bookingId: string, userId: string, pin: string) {
+    const provider = await this.prisma.providerProfile.findUnique({
+      where: { userId },
+    });
+
+    if (!provider) {
+      throw new BadRequestException('User does not have a provider profile');
+    }
+
+    const booking = await this.prisma.booking.findUnique({
+      where: { id: bookingId },
+      include: { service: true },
+    });
+
+    if (!booking) {
+      throw new NotFoundException('Booking not found');
+    }
+
+    if (booking.service.providerId !== provider.id) {
+      throw new ForbiddenException('You do not have permission to verify PIN for this booking');
+    }
+
+    if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
+      throw new BadRequestException(
+        `Cannot verify arrival PIN when booking status is ${booking.status}`,
+      );
+    }
+
+    if (!booking.servicePin || booking.servicePin !== pin.trim()) {
+      throw new BadRequestException('Invalid 4-digit customer verification PIN');
+    }
+
+    const updated = await this.prisma.booking.update({
+      where: { id: bookingId },
+      data: {
+        status: 'IN_PROGRESS',
+        pinVerifiedAt: new Date(),
+      },
+      include: {
+        payment: true,
+        customer: {
+          include: {
+            customerProfile: true,
+          },
+        },
+        service: true,
+      },
+    });
+
+    try {
+      await this.notificationsService.create(
+        updated.customerId,
+        'Service Started',
+        `Arrival verified for "${updated.service.name}". Your specialist has begun work.`,
+      );
+    } catch (err) {
+      console.error('Failed to send PIN verification notification', err);
+    }
+
+    try {
+      this.eventsGateway.emitBookingStarted(updated);
+      this.eventsGateway.emitBookingUpdate(updated.id, updated);
+    } catch (err) {
+      console.error('Failed to emit realtime booking start event', err);
+    }
+
+    const { servicePin: _pin, ...sanitized } = updated;
+    return { ...sanitized, pinVerified: true };
   }
 
   async rejectBooking(bookingId: string, userId: string, reason?: string) {

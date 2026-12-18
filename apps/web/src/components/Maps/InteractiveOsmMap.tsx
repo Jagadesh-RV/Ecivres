@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 export interface MapProviderPin {
   id: string;
@@ -22,6 +22,7 @@ interface InteractiveOsmMapProps {
   onSelectLocation?: (lat: number, lng: number) => void;
   providers?: MapProviderPin[];
   assignedProviderPin?: MapProviderPin | null;
+  routeCoords?: Array<{ lat: number; lng: number }>;
   searchRadiusKm?: number;
 }
 
@@ -54,9 +55,49 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
   onSelectLocation,
   providers = [],
   assignedProviderPin = null,
+  routeCoords,
   searchRadiusKm,
 }) => {
   const TILE_SIZE = 256;
+  const [osrmRouteCoords, setOsrmRouteCoords] = useState<Array<{ lat: number; lng: number }>>([]);
+
+  useEffect(() => {
+    if (Array.isArray(routeCoords) && routeCoords.length >= 2) {
+      setOsrmRouteCoords(routeCoords);
+      return;
+    }
+    if (!assignedProviderPin) {
+      setOsrmRouteCoords([]);
+      return;
+    }
+
+    let cancelled = false;
+    const ctrl = new AbortController();
+    fetch(
+      `https://router.project-osrm.org/route/v1/driving/${assignedProviderPin.longitude},${assignedProviderPin.latitude};${centerLng},${centerLat}?overview=full&geometries=geojson`,
+      { signal: ctrl.signal },
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        const coords = data?.routes?.[0]?.geometry?.coordinates;
+        if (Array.isArray(coords) && coords.length >= 2) {
+          setOsrmRouteCoords(
+            coords.map((pair: [number, number]) => ({ lat: pair[1], lng: pair[0] })),
+          );
+        } else {
+          setOsrmRouteCoords([]);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setOsrmRouteCoords([]);
+      });
+
+    return () => {
+      cancelled = true;
+      ctrl.abort();
+    };
+  }, [assignedProviderPin?.latitude, assignedProviderPin?.longitude, centerLat, centerLng, routeCoords]);
 
   const mapState = useMemo(() => {
     const clampedZoom = Math.min(17, Math.max(9, zoom));
@@ -156,7 +197,7 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
           )}
 
           {/* Route line between customer center and live assigned provider */}
-          {assignedOffset && (
+          {(assignedOffset || osrmRouteCoords.length >= 2) && (
             <svg
               style={{
                 position: "absolute",
@@ -167,15 +208,33 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
               }}
               className="pointer-events-none"
             >
-              <line
-                x1={500}
-                y1={500}
-                x2={500 + assignedOffset.x}
-                y2={500 + assignedOffset.y}
-                stroke="#527C7A"
-                strokeWidth="3"
-                strokeDasharray="6 4"
-              />
+              {osrmRouteCoords.length >= 2 ? (
+                <polyline
+                  points={osrmRouteCoords
+                    .map((pt) => {
+                      const o = mapState.toOffset(pt.lat, pt.lng);
+                      return `${500 + o.x},${500 + o.y}`;
+                    })
+                    .join(" ")}
+                  fill="none"
+                  stroke="#527C7A"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ) : (
+                assignedOffset && (
+                  <line
+                    x1={500}
+                    y1={500}
+                    x2={500 + assignedOffset.x}
+                    y2={500 + assignedOffset.y}
+                    stroke="#527C7A"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                )
+              )}
             </svg>
           )}
 

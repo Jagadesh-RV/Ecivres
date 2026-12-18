@@ -9,6 +9,7 @@ import { AddAddressModal } from "../../../components/customer/AddAddressModal";
 import { Button } from "../../../components/ui/button";
 import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 import { EmptyState } from "../../../components/ui/EmptyState";
+import { HERO_VISUALS } from "../../../lib/brand-visuals";
 
 export default function CustomerAddressesPage() {
   const [addresses, setAddresses] = useState<any[]>([]);
@@ -66,6 +67,30 @@ export default function CustomerAddressesPage() {
           {error}
         </div>
       )}
+
+      <div className="relative overflow-hidden rounded-3xl ink-panel border border-[#2B3435] p-6 text-[#F1F0EA] shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <img
+          src={HERO_VISUALS.location}
+          alt="Saved service dispatch map grid"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141819]/92 via-[#141819]/70 to-transparent" />
+        <div className="relative z-10 space-y-1">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C7A77B]">
+            Precision Dispatch Pinpoints
+          </span>
+          <h3 className="text-lg font-extrabold tracking-tight">
+            One-Tap Arrival Coordinates
+          </h3>
+          <p className="text-xs text-[#C7C9C4] max-w-md">
+            Your saved home, studio, and office pins feed directly into the 1 km → 40 km nearby specialist radar.
+          </p>
+        </div>
+        <Button onClick={() => setIsModalOpen(true)} variant="brand" size="sm" className="relative z-10 shrink-0 rounded-full">
+          <Plus className="h-3.5 w-3.5" />
+          Pin New Address
+        </Button>
+      </div>
 
       {addresses.length === 0 ? (
         <EmptyState

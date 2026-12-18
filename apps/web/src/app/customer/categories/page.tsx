@@ -8,6 +8,7 @@ import { client } from "../../../lib/axios";
 import { PageHeader, PageSkeleton } from "../../../components/ui/page-header";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { Button } from "../../../components/ui/button";
+import { resolveCategoryVisual } from "../../../lib/brand-visuals";
 
 export interface CategoryItem {
   id: string;
@@ -60,21 +61,31 @@ export default function CustomerCategoriesPage() {
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="group bg-card rounded-2xl border border-border p-6 shadow-xs hover:shadow-lg hover:border-role-accent/25 transition-all duration-200 flex flex-col justify-between"
+              className="group overflow-hidden bg-card rounded-2xl border border-border shadow-xs hover:shadow-lg hover:border-role-accent/35 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                <div className="w-11 h-11 rounded-xl bg-role-surface border border-role-accent/25 text-role-accent flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                  <Tags className="h-5 w-5" />
+                <div className="relative h-32 w-full overflow-hidden border-b border-border/60">
+                  <img
+                    src={resolveCategoryVisual(cat.name)}
+                    alt={cat.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141819]/75 via-[#141819]/20 to-transparent" />
+                  <div className="absolute bottom-3 left-4 w-9 h-9 rounded-xl bg-role-surface/90 border border-role-accent/30 text-role-accent flex items-center justify-center backdrop-blur-sm">
+                    <Tags className="h-4 w-4" />
+                  </div>
                 </div>
-                <h3 className="text-base font-extrabold text-foreground group-hover:text-role-deep transition-colors">
-                  {cat.name}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 line-clamp-3 leading-relaxed">
-                  {cat.description || "Top-rated verified professionals available in this category."}
-                </p>
+                <div className="p-5 pb-0">
+                  <h3 className="text-base font-extrabold text-foreground group-hover:text-role-deep transition-colors">
+                    {cat.name}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1.5 line-clamp-3 leading-relaxed">
+                    {cat.description || "Top-rated verified professionals available in this category."}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-divider flex items-center justify-between">
+              <div className="m-5 mt-5 pt-4 border-t border-divider flex items-center justify-between">
                 <span className="text-xs font-semibold text-muted-foreground tabular-nums">
                   {cat._count?.services || 0} Services Listed
                 </span>
