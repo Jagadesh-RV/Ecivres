@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { ScreenContainer } from '../../components/ui';
 import { useAppTheme } from '../../stores/themeStore';
