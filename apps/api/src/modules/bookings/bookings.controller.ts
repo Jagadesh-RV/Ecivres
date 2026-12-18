@@ -1,7 +1,9 @@
-import { Controller, Post, Body, Get, UseGuards, Patch, Param } from '@nestjs/common';
+import { Controller, Post, Body, Get, UseGuards, Patch, Param, Optional } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { BookingsService } from './bookings.service';
+import { RecurringBookingService } from './recurring-booking.service';
 import { CreateBookingDto } from './dto/booking.dto';
+import { CreateRecurringBookingDto } from './dto/create-recurring-booking.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { UpdateBookingStatusDto } from './dto/update-booking.dto';
@@ -15,7 +17,10 @@ import { Roles } from '../../common/decorators/roles.decorator';
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
 export class BookingsController {
-  constructor(private readonly bookingsService: BookingsService) {}
+  constructor(
+    private readonly bookingsService: BookingsService,
+    @Optional() private readonly recurringBookingService?: RecurringBookingService,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Create a booking' })
@@ -24,6 +29,18 @@ export class BookingsController {
     @Body() createBookingDto: CreateBookingDto,
   ) {
     return this.bookingsService.create(user.id, createBookingDto);
+  }
+
+  @Post('recurring')
+  @ApiOperation({ summary: 'Create a recurring multi-session booking series' })
+  async createRecurring(
+    @CurrentUser() user: any,
+    @Body() dto: CreateRecurringBookingDto,
+  ) {
+    if (!this.recurringBookingService) {
+      return this.bookingsService.create(user.id, dto);
+    }
+    return this.recurringBookingService.createRecurringSchedule(user.id, dto);
   }
 
   @Get()
