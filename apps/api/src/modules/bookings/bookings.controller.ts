@@ -6,6 +6,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { UpdateBookingStatusDto } from './dto/update-booking.dto';
 import { CancelBookingDto } from './dto/cancel-booking.dto';
+import { VerifyPinDto } from './dto/verify-pin.dto';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 
@@ -75,6 +76,18 @@ export class BookingsController {
   @ApiOperation({ summary: 'Accept an incoming booking request (Provider only)' })
   async acceptBooking(@CurrentUser() user: any, @Param('id') bookingId: string) {
     return this.bookingsService.acceptBooking(bookingId, user.id);
+  }
+
+  @Post(':id/verify-pin')
+  @UseGuards(RolesGuard)
+  @Roles('PROVIDER')
+  @ApiOperation({ summary: 'Verify customer 4-digit arrival PIN and start service (Provider only)' })
+  async verifyArrivalPin(
+    @CurrentUser() user: any,
+    @Param('id') bookingId: string,
+    @Body() verifyPinDto: VerifyPinDto,
+  ) {
+    return this.bookingsService.verifyPin(bookingId, user.id, verifyPinDto.pin);
   }
 
   @Patch(':id/reject')
