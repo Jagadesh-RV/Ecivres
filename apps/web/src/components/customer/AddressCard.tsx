@@ -5,10 +5,14 @@ import React from "react";
 export interface AddressItem {
   id: string;
   label: string;
-  streetAddress: string;
-  city: string;
-  state: string;
-  postalCode: string;
+  streetAddress?: string;
+  addressLine?: string;
+  city?: string;
+  state?: string;
+  landmark?: string;
+  postalCode?: string;
+  latitude?: number;
+  longitude?: number;
   isDefault?: boolean;
 }
 
@@ -18,6 +22,10 @@ interface AddressCardProps {
 }
 
 export const AddressCard: React.FC<AddressCardProps> = ({ address, onDelete }) => {
+  const street = address.streetAddress || address.addressLine || "";
+  const stateOrLandmark = address.state || address.landmark || "";
+  const locality = [address.city, stateOrLandmark, address.postalCode].filter(Boolean).join(", ");
+
   return (
     <div className="bg-card rounded-xl border border-border p-5 shadow-sm space-y-3 relative">
       <div className="flex items-center justify-between">
@@ -32,17 +40,15 @@ export const AddressCard: React.FC<AddressCardProps> = ({ address, onDelete }) =
       </div>
 
       <div>
-        <p className="text-sm font-bold text-foreground">{address.streetAddress}</p>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          {address.city}, {address.state} {address.postalCode}
-        </p>
+        <p className="text-sm font-bold text-foreground">{street}</p>
+        {locality && <p className="text-xs text-muted-foreground mt-0.5">{locality}</p>}
       </div>
 
-      {onDelete && !address.isDefault && (
+      {onDelete && (
         <div className="pt-2 border-t border-divider text-right">
           <button
             onClick={() => onDelete(address.id)}
-            className="text-xs font-semibold text-[var(--status-error)] hover:underline"
+            className="text-xs font-semibold text-[var(--status-error)] hover:underline cursor-pointer"
           >
             Remove Address
           </button>
