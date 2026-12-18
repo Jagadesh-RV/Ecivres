@@ -5,6 +5,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { CustomerStackParamList } from '../../navigation/types';
 import { useAppTheme } from '../../stores/themeStore';
 import { ThemeModeSelector } from '../../components/ui';
+import { EcivreSEmblemSvg } from '../../components/brand/EcivreSLogo';
 
 type Props = {
   navigation: NativeStackNavigationProp<CustomerStackParamList, 'CustomerDashboard'>;
@@ -20,8 +21,11 @@ export const CustomerDashboard = ({ navigation }: Props) => {
   return (
     <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.heroCard, { backgroundColor: '#252B2C' }]}>
-        <View style={[styles.heroBadge, { backgroundColor: 'rgba(82, 124, 122, 0.25)', borderColor: 'rgba(143, 186, 180, 0.45)' }]}>
-          <Text style={[styles.heroBadgeText, { color: '#8FBAB4' }]}>CUSTOMER · MINERAL TEAL</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+          <View style={[styles.heroBadge, { marginBottom: 0, backgroundColor: 'rgba(82, 124, 122, 0.25)', borderColor: 'rgba(143, 186, 180, 0.45)' }]}>
+            <Text style={[styles.heroBadgeText, { color: '#8FBAB4' }]}>CUSTOMER · MINERAL TEAL</Text>
+          </View>
+          <EcivreSEmblemSvg size={32} tone="dark" />
         </View>
         <Text style={styles.heroTitle}>Welcome, {firstName}</Text>
         <Text style={styles.heroSubtitle}>
