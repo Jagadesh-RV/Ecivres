@@ -30,11 +30,11 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({ users 
   });
 
   return (
-    <div className="bg-white rounded-xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-      <div className="p-4 border-b border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+      <div className="p-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-bold text-[#141416]">Registered Platform Users</h3>
-          <p className="text-xs text-[#66635B]">Overview of all registered accounts, roles, and profiles.</p>
+          <h3 className="text-base font-bold text-foreground">Registered Platform Users</h3>
+          <p className="text-xs text-muted-foreground">Overview of all registered accounts, roles, and profiles.</p>
         </div>
         <div className="flex items-center space-x-2">
           {["ALL", "CUSTOMER", "PROVIDER", "ADMIN"].map((r) => (
@@ -44,7 +44,7 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({ users 
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 roleFilter === r
                   ? "bg-[#141416] text-white"
-                  : "bg-[#EFECE4] text-[#57534E] hover:bg-[#EAE4D7]"
+                  : "bg-secondary text-text-secondary hover:bg-divider"
               }`}
             >
               {r}
@@ -54,13 +54,13 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({ users 
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-8 text-center text-[#66635B] text-sm">
+        <div className="p-8 text-center text-muted-foreground text-sm">
           No user accounts found matching this filter.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#FAF8F4] border-b border-[#E5DFD3] text-xs text-[#66635B] uppercase">
+            <thead className="bg-secondary border-b border-border text-xs text-muted-foreground uppercase">
               <tr>
                 <th className="px-6 py-3 font-semibold">User Email</th>
                 <th className="px-6 py-3 font-semibold">Assigned Roles</th>
@@ -69,12 +69,12 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({ users 
                 <th className="px-6 py-3 font-semibold text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5DFD3]">
+            <tbody className="divide-y divide-border">
               {filtered.map((u) => {
                 const roles = u.userRoles?.map((r) => r.role?.name).filter(Boolean) || ["CUSTOMER"];
                 return (
-                  <tr key={u.id} className="hover:bg-[#FAF8F4] transition-colors">
-                    <td className="px-6 py-4 font-semibold text-[#141416]">{u.email}</td>
+                  <tr key={u.id} className="hover:bg-secondary transition-colors">
+                    <td className="px-6 py-4 font-semibold text-foreground">{u.email}</td>
                     <td className="px-6 py-4">
                       <div className="flex flex-wrap gap-1">
                         {roles.map((role) => (
@@ -82,10 +82,10 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({ users 
                             key={role}
                             className={`px-2 py-0.5 text-xs font-bold rounded-full ${
                               role === "ADMIN"
-                                ? "bg-red-100 text-red-700"
+                                ? "bg-red-100 text-[var(--status-error)]"
                                 : role === "PROVIDER"
-                                ? "bg-[#FFF1ED] text-[#C93F1E]"
-                                : "bg-green-100 text-green-700"
+                                ? "bg-role-surface text-role-deep"
+                                : "bg-green-100 text-[var(--status-success)]"
                             }`}
                           >
                             {role}
@@ -93,11 +93,11 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({ users 
                         ))}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-xs text-[#57534E]">
+                    <td className="px-6 py-4 text-xs text-text-secondary">
                       {u.customerProfile && <span className="mr-2">👤 Customer</span>}
                       {u.providerProfile && <span>🏢 Provider</span>}
                     </td>
-                    <td className="px-6 py-4 text-xs text-[#66635B]">
+                    <td className="px-6 py-4 text-xs text-muted-foreground">
                       {new Date(u.createdAt).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",

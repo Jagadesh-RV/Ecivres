@@ -57,13 +57,13 @@ export default function AdminDisputesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-[#141416]">Disputes & Support Ticket Moderation</h2>
-        <p className="text-xs text-[#66635B] mt-1">Review user disputes, manage ticket status, and resolve financial or booking conflicts.</p>
+        <h2 className="text-xl font-bold tracking-tight text-foreground">Disputes & Support Ticket Moderation</h2>
+        <p className="text-xs text-muted-foreground mt-1">Review user disputes, manage ticket status, and resolve financial or booking conflicts.</p>
       </div>
 
       {tickets.length === 0 ? (
         <div className="bg-card border rounded-2xl p-8 text-center space-y-4">
-          <div className="h-12 w-12 rounded-full bg-red-50 flex items-center justify-center mx-auto text-red-600">
+          <div className="h-12 w-12 rounded-full bg-[var(--status-error-soft)] flex items-center justify-center mx-auto text-[var(--status-error)]">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <h3 className="font-semibold text-lg">No Pending Disputes</h3>
@@ -81,7 +81,7 @@ export default function AdminDisputesPage() {
                   className={`p-4 rounded-xl border cursor-pointer transition-all ${
                     selectedTicket?.id === t.id
                       ? "border-red-600 bg-red-50/50 shadow-xs"
-                      : "bg-card hover:border-[#DDD6C8]"
+                      : "bg-card hover:border-border-strong"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
@@ -89,7 +89,7 @@ export default function AdminDisputesPage() {
                     <TicketStatusBadge status={t.status} />
                   </div>
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span className="uppercase text-[10px] font-bold text-red-600 bg-red-100 px-1.5 py-0.5 rounded">{t.priority}</span>
+                    <span className="uppercase text-[10px] font-bold text-[var(--status-error)] bg-red-100 px-1.5 py-0.5 rounded">{t.priority}</span>
                     <span>{new Date(t.createdAt).toLocaleDateString()}</span>
                   </div>
                 </div>

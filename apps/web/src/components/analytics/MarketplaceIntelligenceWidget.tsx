@@ -27,7 +27,7 @@ export const MarketplaceIntelligenceWidget: React.FC<MarketplaceIntelligenceWidg
     <div className="w-full p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white space-y-5 shadow-xl">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-[#E14D2A]" />
+          <BarChart3 className="w-5 h-5 text-role-accent" />
           <h3 className="text-lg font-bold">Marketplace Demand Heatmaps</h3>
         </div>
         <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
@@ -40,13 +40,13 @@ export const MarketplaceIntelligenceWidget: React.FC<MarketplaceIntelligenceWidg
           <div key={p.zipCode} className="p-4 rounded-2xl bg-[#141416] border border-[#26282E] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#E14D2A]" />
+                <MapPin className="w-3.5 h-3.5 text-role-accent" />
                 {p.regionName}
               </span>
-              <span className="text-[10px] text-[#66635B]">{p.zipCode}</span>
+              <span className="text-[10px] text-muted-foreground">{p.zipCode}</span>
             </div>
             <div className="text-lg font-extrabold text-amber-400">{p.demandIntensity}% Demand Surge</div>
-            <div className="text-[11px] text-[#8A857B]">Top Need: {p.topCategoryNeeded}</div>
+            <div className="text-[11px] text-muted-foreground">Top Need: {p.topCategoryNeeded}</div>
           </div>
         ))}
       </div>

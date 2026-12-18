@@ -360,15 +360,15 @@ export default function CustomerInstantBookingPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-white border border-[#E5DFD3] p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl bg-card border border-border p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-role-accent bg-role-surface border border-role-accent/25 px-3 py-0.5 rounded-full">
             <Zap className="h-3 w-3" /> On-Demand Dispatch
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] mt-1.5">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground mt-1.5">
             Instant Service Booking
           </h1>
-          <p className="text-xs text-[#66635B] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Real-time nearby provider dispatch (1 km → 40 km expansion) with live arrival tracking.
           </p>
         </div>
@@ -388,10 +388,10 @@ export default function CustomerInstantBookingPage() {
               }}
               className={`px-3 py-1.5 rounded-full font-semibold transition-all border ${
                 step === item.num
-                  ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
+                  ? "bg-role-accent text-role-on-accent border-role-accent shadow-xs"
                   : step > item.num
-                    ? "bg-teal-50 text-teal-800 border-teal-200 cursor-pointer hover:bg-teal-100"
-                    : "bg-[#FAF8F4] text-[#66635B] border-[#E5DFD3] cursor-default"
+                    ? "bg-[var(--status-success-soft)] text-[var(--status-success)] border-[var(--status-success)]/30 cursor-pointer hover:bg-[var(--status-success-soft)]"
+                    : "bg-secondary text-muted-foreground border-border cursor-default"
               }`}
             >
               {item.num}. {item.label}
@@ -401,7 +401,7 @@ export default function CustomerInstantBookingPage() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
+        <div className="p-3.5 rounded-2xl bg-[var(--status-error-soft)] border border-[var(--status-error)]/30 text-[var(--status-error)] text-xs font-medium flex flex-wrap items-center justify-between gap-2">
           <span>{error}</span>
           <Button size="xs" variant="outline" onClick={loadInitialData}>
             Retry
@@ -417,7 +417,7 @@ export default function CustomerInstantBookingPage() {
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground">
                 Service Category
               </label>
               <div className="flex flex-wrap gap-2">
@@ -430,8 +430,8 @@ export default function CustomerInstantBookingPage() {
                       onClick={() => setSelectedCategoryId(cat.id)}
                       className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                         active
-                          ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
-                          : "bg-[#FAF8F4] text-[#57534E] border-[#E5DFD3] hover:border-[#141416] hover:text-[#141416]"
+                          ? "bg-role-accent text-role-on-accent border-role-accent shadow-xs"
+                          : "bg-secondary text-text-secondary border-border hover:border-role-accent hover:text-foreground"
                       }`}
                     >
                       {cat.name}
@@ -442,11 +442,11 @@ export default function CustomerInstantBookingPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground">
                 Choose Instant Service
               </label>
               {filteredServices.length === 0 ? (
-                <div className="p-5 rounded-2xl border border-dashed border-[#DDD6C8] bg-[#FAF8F4] text-xs text-[#66635B]">
+                <div className="p-5 rounded-2xl border border-dashed border-border-strong bg-secondary text-xs text-muted-foreground">
                   No services listed in this category yet. Select another category above.
                 </div>
               ) : (
@@ -460,15 +460,15 @@ export default function CustomerInstantBookingPage() {
                         onClick={() => setSelectedServiceId(svc.id)}
                         className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                           isSelected
-                            ? "bg-[#141416] text-[#FAF8F4] border-[#141416] ring-2 ring-[#E14D2A]/40 shadow-md"
-                            : "bg-white text-[#141416] border-[#E5DFD3] hover:border-[#141416]"
+                            ? "bg-role-accent text-role-on-accent border-role-accent ring-2 ring-ring/30 shadow-md"
+                            : "bg-card text-foreground border-border hover:border-role-accent"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <span className="font-bold text-sm leading-snug">{svc.name}</span>
                           <span
                             className={`text-xs font-extrabold tabular-nums shrink-0 ${
-                              isSelected ? "text-[#FF8A6B]" : "text-[#E14D2A]"
+                              isSelected ? "text-[#FF8A6B]" : "text-role-accent"
                             }`}
                           >
                             ₹{svc.price}
@@ -476,14 +476,14 @@ export default function CustomerInstantBookingPage() {
                         </div>
                         <div
                           className={`flex items-center justify-between text-[11px] ${
-                            isSelected ? "text-[#C5C1B8]" : "text-[#66635B]"
+                            isSelected ? "text-[#C5C1B8]" : "text-muted-foreground"
                           }`}
                         >
                           <span className="inline-flex items-center gap-1">
                             <Clock className="h-3 w-3" /> {svc.duration} mins
                           </span>
                           <span className="inline-flex items-center gap-1 font-semibold">
-                            <Zap className="h-3 w-3 text-[#E14D2A]" /> Instant
+                            <Zap className="h-3 w-3 text-role-accent" /> Instant
                           </span>
                         </div>
                       </button>
@@ -494,7 +494,7 @@ export default function CustomerInstantBookingPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground">
                 Describe the issue or work needed
               </label>
               <textarea
@@ -502,40 +502,40 @@ export default function CustomerInstantBookingPage() {
                 value={issueDescription}
                 onChange={(e) => setIssueDescription(e.target.value)}
                 placeholder="e.g. Main fuse tripping repeatedly, urgent inspection needed..."
-                className="w-full p-3.5 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:border-[#141416] focus:ring-2 focus:ring-[#E14D2A]/15"
+                className="w-full p-3.5 text-sm rounded-xl border border-border-strong bg-secondary text-foreground placeholder:text-muted-foreground focus:bg-card focus:outline-none focus:border-role-accent focus:ring-2 focus:ring-ring/25"
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#57534E]">Units / People / Items</label>
+                <label className="text-xs font-semibold text-text-secondary">Units / People / Items</label>
                 <input
                   type="number"
                   min={1}
                   max={20}
                   value={quantity}
                   onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums focus:bg-white focus:outline-none focus:border-[#141416]"
+                  className="w-full h-10 px-3 text-sm rounded-xl border border-border-strong bg-secondary text-foreground tabular-nums focus:bg-card focus:outline-none focus:border-role-accent"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#57534E]">Preferred Service Details</label>
+                <label className="text-xs font-semibold text-text-secondary">Preferred Service Details</label>
                 <input
                   type="text"
                   value={requirementsNote}
                   onChange={(e) => setRequirementsNote(e.target.value)}
                   placeholder="e.g. Bring ladder & spare MCB"
-                  className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:border-[#141416]"
+                  className="w-full h-10 px-3 text-sm rounded-xl border border-border-strong bg-secondary text-foreground placeholder:text-muted-foreground focus:bg-card focus:outline-none focus:border-role-accent"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#57534E]">Optional Photo URLs (comma-separated)</label>
+                <label className="text-xs font-semibold text-text-secondary">Optional Photo URLs (comma-separated)</label>
                 <input
                   type="text"
                   value={photoUrlsText}
                   onChange={(e) => setPhotoUrlsText(e.target.value)}
                   placeholder="https://..."
-                  className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] placeholder:text-[#8A857B] focus:bg-white focus:outline-none focus:border-[#141416]"
+                  className="w-full h-10 px-3 text-sm rounded-xl border border-border-strong bg-secondary text-foreground placeholder:text-muted-foreground focus:bg-card focus:outline-none focus:border-role-accent"
                 />
               </div>
             </div>
@@ -567,7 +567,7 @@ export default function CustomerInstantBookingPage() {
           <CardContent className="space-y-4">
             <div className="p-4 rounded-2xl obsidian-panel text-[#FAF8F4] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Compass className="h-4 w-4 text-[#E14D2A] shrink-0" />
+                <Compass className="h-4 w-4 text-role-accent shrink-0" />
                 <span className="text-[#C5C1B8]">
                   EcivreS uses your GPS or map pin solely to discover nearby verified providers and estimate arrival time.
                 </span>
@@ -586,14 +586,14 @@ export default function CustomerInstantBookingPage() {
             </div>
 
             {locationError && (
-              <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-xs">
+              <div className="p-3 bg-[var(--status-warning-soft)] border border-[var(--status-warning)]/30 text-[var(--status-warning)] rounded-xl text-xs">
                 {locationError}
               </div>
             )}
 
             {savedAddresses.length > 0 && (
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+                <label className="text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground">
                   Saved Addresses
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -607,9 +607,9 @@ export default function CustomerInstantBookingPage() {
                         setCustomerAddress(addr.addressLine);
                         setLandmark(addr.landmark || "");
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E5DFD3] bg-[#FAF8F4] hover:border-[#141416] hover:bg-white text-xs font-semibold text-[#141416] transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-secondary hover:border-role-accent hover:bg-card text-xs font-semibold text-foreground transition-all cursor-pointer"
                     >
-                      <MapPin className="h-3 w-3 text-[#E14D2A]" />
+                      <MapPin className="h-3 w-3 text-role-accent" />
                       {addr.label}: {addr.addressLine}
                     </button>
                   ))}
@@ -623,7 +623,7 @@ export default function CustomerInstantBookingPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search area / street / landmark..."
-                className="flex-1 h-10 px-3.5 text-xs rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] focus:bg-white focus:outline-none focus:border-[#141416]"
+                className="flex-1 h-10 px-3.5 text-xs rounded-xl border border-border-strong bg-secondary text-foreground focus:bg-card focus:outline-none focus:border-role-accent"
               />
               <Button type="button" variant="outline" size="sm" onClick={handleSearchAddress}>
                 Search Location
@@ -631,7 +631,7 @@ export default function CustomerInstantBookingPage() {
             </div>
 
             {searchResults.length > 0 && (
-              <div className="border border-[#E5DFD3] rounded-2xl divide-y divide-[#EFECE4] bg-white text-xs overflow-hidden shadow-md">
+              <div className="border border-border rounded-2xl divide-y divide-divider bg-card text-xs overflow-hidden shadow-md">
                 {searchResults.map((r) => (
                   <button
                     key={r.placeId}
@@ -644,7 +644,7 @@ export default function CustomerInstantBookingPage() {
                       }
                       setSearchResults([]);
                     }}
-                    className="w-full text-left px-4 py-2.5 hover:bg-[#FAF8F4] text-[#141416] font-medium cursor-pointer"
+                    className="w-full text-left px-4 py-2.5 hover:bg-secondary text-foreground font-medium cursor-pointer"
                   >
                     {r.description}
                   </button>
@@ -668,33 +668,33 @@ export default function CustomerInstantBookingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#57534E]">Confirmed Street Address *</label>
+                <label className="text-xs font-semibold text-text-secondary">Confirmed Street Address *</label>
                 <input
                   type="text"
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   placeholder="House/Flat No, Building, Street"
-                  className="w-full h-10 px-3.5 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] focus:bg-white focus:outline-none focus:border-[#141416]"
+                  className="w-full h-10 px-3.5 text-sm rounded-xl border border-border-strong bg-secondary text-foreground focus:bg-card focus:outline-none focus:border-role-accent"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#57534E]">Landmark & Access Instructions</label>
+                <label className="text-xs font-semibold text-text-secondary">Landmark & Access Instructions</label>
                 <input
                   type="text"
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="Near Metro Gate 2, Ring bell twice"
-                  className="w-full h-10 px-3.5 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] focus:bg-white focus:outline-none focus:border-[#141416]"
+                  className="w-full h-10 px-3.5 text-sm rounded-xl border border-border-strong bg-secondary text-foreground focus:bg-card focus:outline-none focus:border-role-accent"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#66635B] cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
               <input
                 type="checkbox"
                 checked={saveAddressChecked}
                 onChange={(e) => setSaveAddressChecked(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#E14D2A]"
+                className="h-4 w-4 rounded accent-[var(--role-accent)]"
               />
               Save this address to my address book
             </label>
@@ -729,7 +729,7 @@ export default function CustomerInstantBookingPage() {
               zoom={13}
             />
 
-            <p className="text-[11px] text-[#66635B] flex items-center gap-1.5">
+            <p className="text-[11px] text-muted-foreground flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-teal-600 shrink-0" />
               Privacy protection active: map pins reflect approximate provider zones before acceptance. Exact GPS tracking begins once a provider accepts.
             </p>
@@ -739,21 +739,21 @@ export default function CustomerInstantBookingPage() {
                 {discovery.providers.map((p: any) => (
                   <div
                     key={p.providerId}
-                    className="p-4 rounded-2xl border border-[#E5DFD3] bg-[#FAF8F4] flex items-center justify-between gap-3 hover:border-[#141416] transition-colors"
+                    className="p-4 rounded-2xl border border-border bg-secondary flex items-center justify-between gap-3 hover:border-role-accent transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-[#141416]">{p.businessName}</span>
+                        <span className="font-bold text-sm text-foreground">{p.businessName}</span>
                         {p.isVerified && (
-                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-bold">
+                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[var(--status-success-soft)] border border-[var(--status-success)]/30 text-[var(--status-success)] font-bold">
                             <ShieldCheck className="h-3 w-3" /> Verified
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#66635B] mt-1 tabular-nums">
+                      <p className="text-xs text-muted-foreground mt-1 tabular-nums">
                         ★ {p.ratingAverage.toFixed(1)} ({p.ratingCount} reviews) · ~{p.distanceKm} km away
                       </p>
-                      <p className="text-xs text-teal-700 font-semibold mt-0.5 tabular-nums">
+                      <p className="text-xs text-[var(--status-success)] font-semibold mt-0.5 tabular-nums">
                         Est. Arrival: {p.estimatedTotalArrivalMinutes} mins
                         {p.estimatedWaitMinutes > 0
                           ? ` (includes ~${p.estimatedWaitMinutes}m current job wait, Queue ${p.activeJobCount}/${p.maxConcurrentJobs})`
@@ -761,14 +761,14 @@ export default function CustomerInstantBookingPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-base font-extrabold text-[#141416] tabular-nums">₹{p.servicePrice}</span>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#66635B]">{p.availabilityStatus}</p>
+                      <span className="text-base font-extrabold text-foreground tabular-nums">₹{p.servicePrice}</span>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{p.availabilityStatus}</p>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[var(--status-warning-soft)] border border-[var(--status-warning)]/30 text-[var(--status-warning)] text-xs leading-relaxed">
                 No idle providers appeared in the initial preview, but clicking{" "}
                 <strong>Review & Confirm</strong> will automatically expand the live dispatch radar from{" "}
                 <strong>1 km → 3 km → 5 km → 10 km → 20 km → 40 km</strong> for 5 minutes!
@@ -795,28 +795,28 @@ export default function CustomerInstantBookingPage() {
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-              <div className="p-5 rounded-2xl bg-[#FAF8F4] border border-[#E5DFD3] space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#E14D2A]">
+              <div className="p-5 rounded-2xl bg-secondary border border-border space-y-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-[0.08em] text-role-accent">
                   Booking Summary
                 </h4>
-                <p className="text-[#141416]">
-                  <span className="text-[#66635B]">Service:</span>{" "}
+                <p className="text-foreground">
+                  <span className="text-muted-foreground">Service:</span>{" "}
                   <strong>{selectedService?.name}</strong> (x{quantity})
                 </p>
-                <p className="text-[#141416]">
-                  <span className="text-[#66635B]">Address:</span> {customerAddress}
+                <p className="text-foreground">
+                  <span className="text-muted-foreground">Address:</span> {customerAddress}
                 </p>
                 {landmark && (
-                  <p className="text-[#141416]">
-                    <span className="text-[#66635B]">Landmark:</span> {landmark}
+                  <p className="text-foreground">
+                    <span className="text-muted-foreground">Landmark:</span> {landmark}
                   </p>
                 )}
-                <p className="text-[#141416]">
-                  <span className="text-[#66635B]">Dispatch Mode:</span>{" "}
+                <p className="text-foreground">
+                  <span className="text-muted-foreground">Dispatch Mode:</span>{" "}
                   <span className="font-mono text-xs">{discovery?.dispatchStrategy || "CONTROLLED_SIMULTANEOUS"}</span> (1–40 km expansion)
                 </p>
-                <p className="text-[#141416]">
-                  <span className="text-[#66635B]">Est. Matching Time:</span> 20–90 seconds
+                <p className="text-foreground">
+                  <span className="text-muted-foreground">Est. Matching Time:</span> 20–90 seconds
                 </p>
               </div>
 
@@ -846,7 +846,7 @@ export default function CustomerInstantBookingPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-[0.06em] text-[#66635B]">
+              <label className="text-xs font-bold uppercase tracking-[0.06em] text-muted-foreground">
                 Preferred Payment Method (Settled After Service Completion)
               </label>
               <div className="flex flex-wrap gap-3">
@@ -857,8 +857,8 @@ export default function CustomerInstantBookingPage() {
                     onClick={() => setPaymentMethod(m)}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       paymentMethod === m
-                        ? "bg-[#141416] text-[#FAF8F4] border-[#141416] shadow-xs"
-                        : "bg-white text-[#57534E] border-[#DDD6C8] hover:border-[#141416]"
+                        ? "bg-role-accent text-role-on-accent border-role-accent shadow-xs"
+                        : "bg-card text-text-secondary border-border-strong hover:border-role-accent"
                     }`}
                   >
                     {m === "CASH" ? (
@@ -868,7 +868,7 @@ export default function CustomerInstantBookingPage() {
                       </>
                     ) : (
                       <>
-                        <CreditCard className="h-4 w-4 text-[#E14D2A]" />
+                        <CreditCard className="h-4 w-4 text-role-accent" />
                         Pay Online After Service
                       </>
                     )}
@@ -877,8 +877,8 @@ export default function CustomerInstantBookingPage() {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DFD3] text-xs text-[#66635B]">
-              <strong className="text-[#141416]">Cancellation Policy:</strong> Free cancellation before a provider accepts. Cancelling after provider acceptance 3 times without an excused reason adds a ₹50 cancellation fee to your next booking.
+            <div className="p-3.5 rounded-2xl bg-secondary border border-border text-xs text-muted-foreground">
+              <strong className="text-foreground">Cancellation Policy:</strong> Free cancellation before a provider accepts. Cancelling after provider acceptance 3 times without an excused reason adds a ₹50 cancellation fee to your next booking.
             </div>
 
             <div className="flex justify-between pt-2">
@@ -906,7 +906,7 @@ export default function CustomerInstantBookingPage() {
             <CardHeader>
               <CardTitle className="text-lg flex flex-wrap items-center justify-between gap-2">
                 <span>Live Dispatch Status: {activeRequest.status.replace(/_/g, " ")}</span>
-                <span className="text-xs px-3 py-1 rounded-full bg-[#141416] text-[#FAF8F4] font-bold tabular-nums">
+                <span className="text-xs px-3 py-1 rounded-full bg-role-accent text-role-on-accent font-bold tabular-nums">
                   Search Radius: {activeRequest.currentRadiusKm} km
                 </span>
               </CardTitle>
@@ -916,7 +916,7 @@ export default function CustomerInstantBookingPage() {
                 <div className="p-6 rounded-2xl obsidian-panel text-[#FAF8F4] border border-[#26282E] text-center space-y-3">
                   <div className="relative w-14 h-14 mx-auto flex items-center justify-center">
                     <span className="absolute inset-0 rounded-full bg-[#E14D2A]/40 animate-ping" />
-                    <span className="relative h-9 w-9 rounded-full bg-[#E14D2A] text-white flex items-center justify-center shadow-lg">
+                    <span className="relative h-9 w-9 rounded-full bg-role-accent text-white flex items-center justify-center shadow-lg">
                       <Zap className="h-4 w-4" />
                     </span>
                   </div>
@@ -932,8 +932,8 @@ export default function CustomerInstantBookingPage() {
               )}
 
               {["EXPIRED", "NO_PROVIDER_FOUND"].includes(activeRequest.status) && (
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs text-amber-900 font-medium">
+                <div className="p-4 rounded-2xl bg-[var(--status-warning-soft)] border border-[var(--status-warning)]/30 flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs text-[var(--status-warning)] font-medium">
                     No nearby provider accepted within the search deadline. You can retry matching immediately.
                   </div>
                   <Button size="sm" variant="accent" onClick={handleRetryRequest}>
@@ -943,14 +943,14 @@ export default function CustomerInstantBookingPage() {
               )}
 
               {activeRequest.assignedProvider && (
-                <div className="p-4 rounded-2xl bg-teal-50/90 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-2xl bg-[var(--status-success-soft)] border border-[var(--status-success)]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-bold text-teal-800 uppercase tracking-[0.1em]">Assigned Provider</p>
-                    <h3 className="text-lg font-extrabold text-[#141416] flex items-center gap-1.5 mt-0.5">
+                    <p className="text-[10px] font-bold text-[var(--status-success)] uppercase tracking-[0.1em]">Assigned Provider</p>
+                    <h3 className="text-lg font-extrabold text-foreground flex items-center gap-1.5 mt-0.5">
                       {activeRequest.assignedProvider.businessName}
                       <CheckCircle2 className="h-4 w-4 text-teal-600" />
                     </h3>
-                    <p className="text-xs text-[#57534E] tabular-nums">
+                    <p className="text-xs text-text-secondary tabular-nums">
                       ★ {activeRequest.assignedProvider.ratingAverage?.toFixed(1)} · ETA:{" "}
                       <strong>
                         {liveProviderPin?.etaMinutes ?? activeRequest.estimatedArrivalMinutes ?? 12} mins
@@ -960,16 +960,16 @@ export default function CustomerInstantBookingPage() {
                         : ""}
                     </p>
                     {activeRequest.assignedProvider.phone && (
-                      <p className="text-xs text-teal-900 font-semibold mt-1 inline-flex items-center gap-1">
+                      <p className="text-xs text-[var(--status-success)] font-semibold mt-1 inline-flex items-center gap-1">
                         <Phone className="h-3 w-3" /> Contact: {activeRequest.assignedProvider.phone}
                       </p>
                     )}
                   </div>
                   <div className="text-right">
-                    <span className="text-lg font-extrabold text-[#141416] tabular-nums">
+                    <span className="text-lg font-extrabold text-foreground tabular-nums">
                       ₹{activeRequest.estimatedTotal?.toFixed(2)}
                     </span>
-                    <p className="text-xs text-[#66635B]">Method: {activeRequest.paymentMethod}</p>
+                    <p className="text-xs text-muted-foreground">Method: {activeRequest.paymentMethod}</p>
                   </div>
                 </div>
               )}
@@ -982,12 +982,12 @@ export default function CustomerInstantBookingPage() {
               />
 
               {activeRequest.status === "COMPLETED" && (
-                <div className="p-5 rounded-2xl bg-[#FAF8F4] border-2 border-[#141416] space-y-3">
-                  <h4 className="font-extrabold text-sm text-[#141416]">
+                <div className="p-5 rounded-2xl bg-secondary border-2 border-role-accent space-y-3">
+                  <h4 className="font-extrabold text-sm text-foreground">
                     Service Completed — Choose Payment Settlement (₹{activeRequest.estimatedTotal?.toFixed(2)})
                   </h4>
                   {activeRequest.booking?.payment?.status === "SUCCESS" || settlementMsg ? (
-                    <p className="text-xs font-bold text-teal-700 inline-flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-[var(--status-success)] inline-flex items-center gap-1.5">
                       <CheckCircle2 className="h-4 w-4" /> {settlementMsg || "Payment Confirmed & Settled"}
                     </p>
                   ) : (
@@ -1004,15 +1004,15 @@ export default function CustomerInstantBookingPage() {
               )}
 
               {!["COMPLETED", "CANCELLED", "EXPIRED"].includes(activeRequest.status) && (
-                <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-[#EFECE4]">
+                <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-divider">
                   <input
                     type="text"
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder="Optional cancellation reason..."
-                    className="flex-1 h-9 px-3 text-xs rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]"
+                    className="flex-1 h-9 px-3 text-xs rounded-xl border border-border-strong bg-secondary"
                   />
-                  <Button variant="outline" size="sm" onClick={handleCancelRequest} className="text-red-600 border-red-200 hover:bg-red-50">
+                  <Button variant="outline" size="sm" onClick={handleCancelRequest} className="text-[var(--status-error)] border-[var(--status-error)]/30 hover:bg-[var(--status-error-soft)]">
                     Cancel Instant Booking
                   </Button>
                 </div>
@@ -1027,11 +1027,11 @@ export default function CustomerInstantBookingPage() {
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {activeRequest.events.map((ev: any) => (
-                  <div key={ev.id} className="flex justify-between border-b border-[#EFECE4] pb-2">
-                    <span className="font-semibold text-[#141416]">
+                  <div key={ev.id} className="flex justify-between border-b border-divider pb-2">
+                    <span className="font-semibold text-foreground">
                       {ev.eventType} ({ev.fromStatus || "START"} → {ev.toStatus})
                     </span>
-                    <span className="text-[#8A857B] font-mono">
+                    <span className="text-muted-foreground font-mono">
                       {new Date(ev.createdAt).toLocaleTimeString()}
                     </span>
                   </div>
@@ -1047,15 +1047,15 @@ export default function CustomerInstantBookingPage() {
           <CardHeader>
             <CardTitle className="text-base">Recent Instant Requests</CardTitle>
           </CardHeader>
-          <CardContent className="divide-y divide-[#EFECE4] text-xs">
+          <CardContent className="divide-y divide-divider text-xs">
             {myRequests.map((r) => (
               <div key={r.id} className="py-3 flex items-center justify-between gap-3">
                 <div>
-                  <span className="font-bold text-[#141416]">{r.service?.name}</span>
-                  <span className="ml-2 px-2.5 py-0.5 rounded-full bg-[#EFECE4] text-[#141416] font-bold text-[10px]">
+                  <span className="font-bold text-foreground">{r.service?.name}</span>
+                  <span className="ml-2 px-2.5 py-0.5 rounded-full bg-secondary text-foreground font-bold text-[10px]">
                     {r.status}
                   </span>
-                  <p className="text-[#66635B] mt-0.5">{r.customerAddress}</p>
+                  <p className="text-muted-foreground mt-0.5">{r.customerAddress}</p>
                 </div>
                 <Button
                   size="sm"

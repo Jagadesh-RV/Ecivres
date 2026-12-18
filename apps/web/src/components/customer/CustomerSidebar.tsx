@@ -61,23 +61,23 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
   const sidebarContent = (
     <div className="flex flex-col justify-between h-full p-4">
       <div className="space-y-5">
-        <div className="px-2 py-2 flex items-center justify-between border-b border-[#E5DFD3]">
+        <div className="px-2 py-2 flex items-center justify-between border-b border-border">
           <div className="flex items-center gap-2.5">
-            <span className="relative h-8 w-8 rounded-xl bg-[#141416] text-[#FAF8F4] flex items-center justify-center font-black text-xs">
+            <span className="relative h-8 w-8 rounded-xl bg-role-accent text-role-on-accent flex items-center justify-center font-black text-xs">
               E
-              <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#E14D2A]" />
+              <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-brand-brass ring-2 ring-surface" />
             </span>
             <div>
-              <h2 className="text-xs font-extrabold text-[#141416] uppercase tracking-[0.08em] leading-none">
+              <h2 className="text-xs font-extrabold text-foreground uppercase tracking-[0.08em] leading-none">
                 EcivreS
               </h2>
-              <span className="text-[10px] text-[#66635B] font-semibold">Customer Concierge</span>
+              <span className="text-[10px] text-role-accent font-semibold">Customer · Mineral Teal</span>
             </div>
           </div>
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
-              className="md:hidden text-[#66635B] hover:text-[#141416] p-1 rounded-lg"
+              className="md:hidden text-muted-foreground hover:text-foreground p-1 rounded-lg"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -96,20 +96,20 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
                 onClick={onCloseMobile}
                 className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? "bg-[#141416] text-[#FAF8F4] font-semibold shadow-sm"
+                    ? "bg-role-accent text-role-on-accent font-semibold shadow-xs"
                     : item.highlight
-                      ? "bg-[#FFF1ED] text-[#C93F1E] border border-[#FAD4C8] hover:bg-[#FFE4DC]"
-                      : "text-[#57534E] hover:bg-[#EFECE4] hover:text-[#141416]"
+                      ? "bg-role-surface text-role-deep border border-role-accent/25 hover:bg-role-soft"
+                      : "text-text-secondary hover:bg-secondary hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
                     className={`h-4 w-4 shrink-0 ${
                       isActive
-                        ? "text-[#FF8A6B]"
+                        ? "text-role-on-accent"
                         : item.highlight
-                          ? "text-[#E14D2A]"
-                          : "text-[#8A857B] group-hover:text-[#141416]"
+                          ? "text-role-accent"
+                          : "text-muted-foreground group-hover:text-foreground"
                     }`}
                   />
                   <span>{item.label}</span>
@@ -117,7 +117,7 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
                 {item.badge !== undefined && (
                   <span
                     className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                      isActive ? "bg-[#E14D2A] text-white" : "bg-[#141416] text-white"
+                      isActive ? "bg-surface text-foreground" : "bg-role-accent text-role-on-accent"
                     }`}
                   >
                     {item.badge}
@@ -129,12 +129,12 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
         </nav>
       </div>
 
-      <div className="p-4 bg-[#EFECE4] rounded-2xl border border-[#E5DFD3] mt-6">
-        <p className="text-xs text-[#141416] font-extrabold">24/7 Concierge Support</p>
-        <p className="text-[11px] text-[#66635B] mt-0.5">Dispatch help & dispute protection</p>
+      <div className="p-4 bg-secondary rounded-2xl border border-border mt-6">
+        <p className="text-xs text-foreground font-extrabold">24/7 Concierge Support</p>
+        <p className="text-[11px] text-muted-foreground mt-0.5">Dispatch help &amp; dispute protection</p>
         <a
           href="mailto:support@ecivres.local"
-          className="mt-2 inline-block text-xs font-bold text-[#E14D2A] hover:underline"
+          className="mt-2 inline-block text-xs font-bold text-role-accent hover:underline"
         >
           support@ecivres.local
         </a>
@@ -144,17 +144,17 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
 
   return (
     <>
-      <aside className="hidden md:flex flex-col w-64 bg-[#FAF8F4] border-r border-[#E5DFD3] shrink-0 min-h-[calc(100vh-65px)]">
+      <aside className="hidden md:flex flex-col w-64 bg-sidebar border-r border-sidebar-border shrink-0 min-h-[calc(100vh-65px)]">
         {sidebarContent}
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="fixed inset-0 bg-[#141416]/55 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#141819]/60 backdrop-blur-xs transition-opacity"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 w-72 max-w-[82vw] bg-[#FAF8F4] h-full shadow-2xl flex flex-col">
+          <aside className="relative z-10 w-72 max-w-[82vw] bg-sidebar h-full shadow-2xl flex flex-col">
             {sidebarContent}
           </aside>
         </div>

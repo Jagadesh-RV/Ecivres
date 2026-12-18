@@ -56,7 +56,7 @@ export const WorkflowBuilderView: React.FC<WorkflowBuilderViewProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white shadow-xl">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#E14D2A]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-role-accent">
             <Zap className="w-4 h-4" />
             <span>Automations & Workflow Canvas</span>
           </div>
@@ -64,7 +64,7 @@ export const WorkflowBuilderView: React.FC<WorkflowBuilderViewProps> = ({
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-md"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141416] hover:bg-role-accent text-white text-xs font-bold transition-all shadow-md"
         >
           <Plus className="w-4 h-4" />
           <span>New Workflow Rule</span>
@@ -83,11 +83,11 @@ export const WorkflowBuilderView: React.FC<WorkflowBuilderViewProps> = ({
             </div>
 
             <div className="p-3 rounded-xl bg-[#141416] border border-[#26282E] space-y-2 text-xs">
-              <div className="flex items-center gap-2 text-[#E14D2A] font-semibold">
+              <div className="flex items-center gap-2 text-role-accent font-semibold">
                 <span>WHEN:</span>
                 <span className="text-[#E5DFD3]">{r.trigger}</span>
               </div>
-              <ArrowDown className="w-4 h-4 text-[#57534E] mx-auto" />
+              <ArrowDown className="w-4 h-4 text-text-secondary mx-auto" />
               <div className="flex items-center gap-2 text-emerald-400 font-semibold">
                 <span>THEN:</span>
                 <span className="text-[#E5DFD3]">{r.action}</span>
@@ -106,22 +106,22 @@ export const WorkflowBuilderView: React.FC<WorkflowBuilderViewProps> = ({
           >
             <h3 className="text-lg font-bold">Create Automation Rule</h3>
             <div>
-              <label className="text-xs text-[#8A857B] block mb-1">Rule Title</label>
+              <label className="text-xs text-muted-foreground block mb-1">Rule Title</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Auto-refund on cancellation"
-                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-role-accent"
                 required
               />
             </div>
             <div>
-              <label className="text-xs text-[#8A857B] block mb-1">Trigger Event</label>
+              <label className="text-xs text-muted-foreground block mb-1">Trigger Event</label>
               <select
                 value={trigger}
                 onChange={(e) => setTrigger(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-role-accent"
               >
                 <option value="BOOKING_CREATED">When Booking Created</option>
                 <option value="SERVICE_COMPLETED">When Service Completed</option>
@@ -129,11 +129,11 @@ export const WorkflowBuilderView: React.FC<WorkflowBuilderViewProps> = ({
               </select>
             </div>
             <div>
-              <label className="text-xs text-[#8A857B] block mb-1">Action to Take</label>
+              <label className="text-xs text-muted-foreground block mb-1">Action to Take</label>
               <select
                 value={action}
                 onChange={(e) => setAction(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-role-accent"
               >
                 <option value="AUTO_ACCEPT">Auto Accept Booking</option>
                 <option value="ISSUE_REFUND">Issue Full Refund</option>
@@ -150,7 +150,7 @@ export const WorkflowBuilderView: React.FC<WorkflowBuilderViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-xs font-semibold"
+                className="flex-1 py-2 rounded-xl bg-[#141416] hover:bg-role-accent text-xs font-semibold"
               >
                 Save Rule
               </button>

@@ -37,28 +37,28 @@ export const ServiceCompletionDialog: React.FC<ServiceCompletionDialogProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#EFECE4] animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex justify-between items-center pb-4 border-b border-[#EFECE4]">
+      <div className="bg-card rounded-2xl max-w-md w-full p-6 shadow-2xl border border-divider animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex justify-between items-center pb-4 border-b border-divider">
           <div>
-            <h3 className="text-lg font-bold text-[#141416]">Confirm Service Completion</h3>
-            <p className="text-xs text-[#66635B]">{serviceName || `Booking ID: ${bookingId}`}</p>
+            <h3 className="text-lg font-bold text-foreground">Confirm Service Completion</h3>
+            <p className="text-xs text-muted-foreground">{serviceName || `Booking ID: ${bookingId}`}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#8A857B] hover:text-[#57534E] text-lg font-bold p-1 rounded-lg hover:bg-[#EFECE4]"
+            className="text-muted-foreground hover:text-text-secondary text-lg font-bold p-1 rounded-lg hover:bg-secondary"
           >
             &times;
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800">
+          <div className="bg-[var(--status-success-soft)] border border-[var(--status-success)]/30 rounded-xl p-3 text-xs text-[var(--status-success)]">
             <span className="font-bold block mb-1">Service Fulfillment Verification</span>
             Marking this booking as completed will confirm service delivery, update payout balance, and trigger review eligibility.
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#3F3C36] mb-1">
+            <label className="block text-xs font-semibold text-text-secondary mb-1">
               Completion Notes / Comments (Optional)
             </label>
             <textarea
@@ -66,15 +66,15 @@ export const ServiceCompletionDialog: React.FC<ServiceCompletionDialogProps> = (
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Completed all requested repair tasks and verified operational status."
-              className="w-full px-3 py-2 border border-[#DDD6C8] rounded-lg text-xs focus:ring-2 focus:ring-[#141416]/20 focus:border-[#141416]"
+              className="w-full px-3 py-2 border border-border-strong rounded-lg text-xs focus:ring-2 focus:ring-[#141416]/20 focus:border-role-accent"
             />
           </div>
 
-          <div className="pt-4 border-t border-[#EFECE4] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-divider flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-[#57534E] hover:bg-[#EFECE4] rounded-lg transition-colors"
+              className="px-4 py-2 text-xs font-semibold text-text-secondary hover:bg-secondary rounded-lg transition-colors"
             >
               Cancel
             </button>

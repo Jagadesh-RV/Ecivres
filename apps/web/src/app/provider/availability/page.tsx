@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { client } from "../../../lib/axios";
 import { AvailabilityPicker, DaySchedule } from "../../../components/provider/AvailabilityPicker";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function ProviderAvailabilityPage() {
   const [schedule, setSchedule] = useState<DaySchedule[]>([]);
@@ -32,7 +33,7 @@ export default function ProviderAvailabilityPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#141416]"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-role-accent"></div>
       </div>
     );
   }
@@ -40,12 +41,14 @@ export default function ProviderAvailabilityPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-[#141416]">Operating Schedule & Time Slot Generator</h2>
-        <p className="text-xs text-[#66635B] mt-1">Configure weekly working hours and auto-generate client booking slots.</p>
+        <h2 className="text-xl font-bold text-foreground">Operating Schedule &amp; Workspace Preferences</h2>
+        <p className="text-xs text-muted-foreground mt-1">Configure weekly working hours, theme appearance, and auto-generated client booking slots.</p>
       </div>
 
-      <div className="p-4 bg-[#FFF1ED] border border-[#FAD4C8] rounded-xl text-xs text-[#141416]">
-        💡 <strong>Pro Tip:</strong> Setting precise operating hours automatically adjusts customer booking slots and prevents double-booking.
+      <ThemeToggle variant="segmented" />
+
+      <div className="p-4 bg-role-surface border border-role-accent/25 rounded-xl text-xs text-foreground">
+        <strong>Scheduling Note:</strong> Setting precise operating hours automatically adjusts customer booking slots and prevents double-booking.
       </div>
 
       <AvailabilityPicker initialSchedule={schedule} onSave={handleSaveSchedule} />

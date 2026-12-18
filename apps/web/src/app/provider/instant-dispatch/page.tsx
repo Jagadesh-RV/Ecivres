@@ -295,7 +295,7 @@ export default function ProviderInstantDispatchPage() {
             )}
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
-            <Zap className="h-5 w-5 text-[#E14D2A]" />
+            <Zap className="h-5 w-5 text-role-accent" />
             Instant Dispatch Console
           </h1>
           <p className="text-xs sm:text-sm text-[#A19E95]">
@@ -306,7 +306,7 @@ export default function ProviderInstantDispatchPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             size="sm"
-            className="bg-teal-500 hover:bg-teal-400 text-[#141416] font-bold rounded-full"
+            className="bg-teal-500 hover:bg-teal-400 text-foreground font-bold rounded-full"
             onClick={() => handleToggleStatus("ONLINE")}
           >
             Go Online
@@ -331,8 +331,8 @@ export default function ProviderInstantDispatchPage() {
       </div>
 
       {dashboard?.provider && dashboard.provider.isVerified === false && (
-        <div className="rounded-2xl bg-red-50 border border-red-300 p-4 flex items-start gap-3 text-red-900">
-          <ShieldAlert className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+        <div className="rounded-2xl bg-[var(--status-error-soft)] border border-[var(--status-error)]/40 p-4 flex items-start gap-3 text-[var(--status-error)]">
+          <ShieldAlert className="h-5 w-5 text-[var(--status-error)] shrink-0 mt-0.5" />
           <div className="text-xs space-y-1">
             <p className="font-extrabold">Verification Pending — Live Requests Blocked</p>
             <p>
@@ -350,7 +350,7 @@ export default function ProviderInstantDispatchPage() {
       {incomingOffer && (
         <div className="rounded-3xl obsidian-panel text-[#FAF8F4] border-2 border-[#E14D2A] shadow-2xl p-6 space-y-5 animate-in fade-in duration-200">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E14D2A] text-white text-xs font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-role-accent text-white text-xs font-extrabold uppercase tracking-wider">
               <Radio className="h-3.5 w-3.5 animate-ping" />
               Incoming Instant Request
             </span>
@@ -397,7 +397,7 @@ export default function ProviderInstantDispatchPage() {
             <Button
               size="lg"
               onClick={() => handleAccept(incomingOffer.offerId)}
-              className="flex-1 bg-teal-500 hover:bg-teal-400 text-[#141416] font-extrabold text-base"
+              className="flex-1 bg-teal-500 hover:bg-teal-400 text-foreground font-extrabold text-base"
             >
               <CheckCircle2 className="h-5 w-5" />
               ACCEPT REQUEST
@@ -406,7 +406,7 @@ export default function ProviderInstantDispatchPage() {
               size="lg"
               variant="outline"
               onClick={() => handleDecline(incomingOffer.offerId)}
-              className="flex-1 border-[#E14D2A]/40 bg-[#2A1510] text-[#FF8A6B] hover:bg-[#E14D2A] hover:text-white"
+              className="flex-1 border-[#E14D2A]/40 bg-[#2A1510] text-[#FF8A6B] hover:bg-role-accent hover:text-white"
             >
               <XCircle className="h-5 w-5" />
               DECLINE
@@ -417,34 +417,34 @@ export default function ProviderInstantDispatchPage() {
 
       {/* GPS & PREFERENCES GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-xs space-y-4">
+        <div className="bg-card rounded-3xl border border-border p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#141416] flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#E14D2A]" />
+            <h3 className="text-base font-extrabold text-foreground flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-role-accent" />
               Live Location Broadcaster
             </h3>
-            <span className="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold text-[var(--status-success)] bg-[var(--status-success-soft)] border border-[var(--status-success)]/30 px-2.5 py-0.5 rounded-full">
               60s Auto Heartbeat
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-[#66635B] block mb-1">Latitude</label>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Latitude</label>
               <input
                 type="text"
                 value={lat}
                 onChange={(e) => setLat(e.target.value)}
-                className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums focus:bg-white focus:outline-none focus:border-[#141416]"
+                className="w-full h-10 px-3 text-sm rounded-xl border border-border-strong bg-secondary text-foreground tabular-nums focus:bg-card focus:outline-none focus:border-role-accent"
               />
             </div>
             <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-[#66635B] block mb-1">Longitude</label>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Longitude</label>
               <input
                 type="text"
                 value={lng}
                 onChange={(e) => setLng(e.target.value)}
-                className="w-full h-10 px-3 text-sm rounded-xl border border-[#DDD6C8] bg-[#FAF8F4]/70 text-[#141416] tabular-nums focus:bg-white focus:outline-none focus:border-[#141416]"
+                className="w-full h-10 px-3 text-sm rounded-xl border border-border-strong bg-secondary text-foreground tabular-nums focus:bg-card focus:outline-none focus:border-role-accent"
               />
             </div>
           </div>
@@ -459,8 +459,8 @@ export default function ProviderInstantDispatchPage() {
             </Button>
           </div>
 
-          <div className="pt-3 border-t border-[#EFECE4]">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8A857B] mb-2">
+          <div className="pt-3 border-t border-divider">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2">
               Quick City Test Presets:
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -473,7 +473,7 @@ export default function ProviderInstantDispatchPage() {
                     setLng(p.lng);
                     handleUpdateGps(false, p.lat, p.lng);
                   }}
-                  className="px-3 py-1.5 text-[11px] font-semibold bg-[#FAF8F4] hover:bg-[#141416] hover:text-[#FAF8F4] text-[#57534E] border border-[#E5DFD3] rounded-full transition-colors cursor-pointer"
+                  className="px-3 py-1.5 text-[11px] font-semibold bg-secondary hover:bg-[#141416] hover:text-[#FAF8F4] text-text-secondary border border-border rounded-full transition-colors cursor-pointer"
                 >
                   {p.label}
                 </button>
@@ -482,13 +482,13 @@ export default function ProviderInstantDispatchPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-xs space-y-4">
-          <h3 className="text-base font-extrabold text-[#141416]">Dispatch Coverage & Telemetry</h3>
+        <div className="bg-card rounded-3xl border border-border p-6 shadow-xs space-y-4">
+          <h3 className="text-base font-extrabold text-foreground">Dispatch Coverage & Telemetry</h3>
 
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-[#66635B]">Service Radius</span>
-              <span className="text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-2.5 py-0.5 rounded-full tabular-nums font-bold">
+              <span className="text-muted-foreground">Service Radius</span>
+              <span className="text-role-accent bg-role-surface border border-role-accent/25 px-2.5 py-0.5 rounded-full tabular-nums font-bold">
                 {radiusKm} km
               </span>
             </div>
@@ -498,19 +498,19 @@ export default function ProviderInstantDispatchPage() {
               max={40}
               value={radiusKm}
               onChange={(e) => setRadiusKm(Number(e.target.value) || 10)}
-              className="w-full accent-[#E14D2A] cursor-pointer"
+              className="w-full accent-[var(--role-accent)] cursor-pointer"
             />
           </div>
 
-          <label className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DFD3] cursor-pointer">
-            <span className="text-xs font-semibold text-[#141416]">
+          <label className="flex items-center justify-between p-3.5 rounded-2xl bg-secondary border border-border cursor-pointer">
+            <span className="text-xs font-semibold text-foreground">
               Available 24/7 (Override Weekly Hours)
             </span>
             <input
               type="checkbox"
               checked={available24x7}
               onChange={(e) => setAvailable24x7(e.target.checked)}
-              className="h-4 w-4 accent-[#E14D2A] rounded"
+              className="h-4 w-4 accent-[var(--role-accent)] rounded"
             />
           </label>
 
@@ -524,22 +524,22 @@ export default function ProviderInstantDispatchPage() {
             Save Dispatch Preferences
           </Button>
 
-          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#EFECE4] text-center">
-            <div className="p-3 rounded-2xl bg-[#FAF8F4] border border-[#EFECE4]">
-              <span className="text-[11px] font-semibold text-[#66635B] block">Acceptance</span>
-              <strong className="text-base font-extrabold text-[#141416] tabular-nums">
+          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-divider text-center">
+            <div className="p-3 rounded-2xl bg-secondary border border-divider">
+              <span className="text-[11px] font-semibold text-muted-foreground block">Acceptance</span>
+              <strong className="text-base font-extrabold text-foreground tabular-nums">
                 {dashboard?.provider?.acceptanceRate ?? 100}%
               </strong>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAF8F4] border border-[#EFECE4]">
-              <span className="text-[11px] font-semibold text-[#66635B] block">Completed</span>
-              <strong className="text-base font-extrabold text-[#141416] tabular-nums">
+            <div className="p-3 rounded-2xl bg-secondary border border-divider">
+              <span className="text-[11px] font-semibold text-muted-foreground block">Completed</span>
+              <strong className="text-base font-extrabold text-foreground tabular-nums">
                 {dashboard?.provider?.completedInstantJobs ?? 0}
               </strong>
             </div>
-            <div className="p-3 rounded-2xl bg-teal-50 border border-teal-200">
-              <span className="text-[11px] font-semibold text-teal-700 block">Instant Net</span>
-              <strong className="text-base font-extrabold text-teal-800 tabular-nums">
+            <div className="p-3 rounded-2xl bg-[var(--status-success-soft)] border border-[var(--status-success)]/30">
+              <span className="text-[11px] font-semibold text-[var(--status-success)] block">Instant Net</span>
+              <strong className="text-base font-extrabold text-[var(--status-success)] tabular-nums">
                 ₹{dashboard?.metrics?.netInstantEarnings ?? 0}
               </strong>
             </div>
@@ -548,12 +548,12 @@ export default function ProviderInstantDispatchPage() {
       </div>
 
       {/* ACTIVE & QUEUED JOBS */}
-      <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-xs space-y-4">
+      <div className="bg-card rounded-3xl border border-border p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-extrabold text-[#141416]">
+          <h3 className="text-base font-extrabold text-foreground">
             Active & Queued Instant Jobs ({dashboard?.activeJobs?.length || 0}/3)
           </h3>
-          <span className="text-xs text-[#66635B]">Max 3 concurrent jobs supported</span>
+          <span className="text-xs text-muted-foreground">Max 3 concurrent jobs supported</span>
         </div>
 
         {dashboard?.activeJobs?.length ? (
@@ -561,19 +561,19 @@ export default function ProviderInstantDispatchPage() {
             {dashboard.activeJobs.map((job: any) => (
               <div
                 key={job.id}
-                className="p-4 rounded-2xl border border-[#E5DFD3] bg-[#FAF8F4] flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-4 rounded-2xl border border-border bg-secondary flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <strong className="text-sm font-extrabold text-[#141416]">{job.service?.name}</strong>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#141416] text-[#FAF8F4] text-[10px] font-bold uppercase">
+                    <strong className="text-sm font-extrabold text-foreground">{job.service?.name}</strong>
+                    <span className="px-2.5 py-0.5 rounded-full bg-role-accent text-role-on-accent text-[10px] font-bold uppercase">
                       {job.status}
                     </span>
                   </div>
-                  <p className="text-xs text-[#57534E]">
+                  <p className="text-xs text-text-secondary">
                     Address: {job.customerAddress} {job.landmark ? `(${job.landmark})` : ""}
                   </p>
-                  <p className="text-xs text-[#66635B] tabular-nums">
+                  <p className="text-xs text-muted-foreground tabular-nums">
                     Client: {job.customer?.customerProfile?.firstName || job.customer?.email} ·
                     Total: ₹{job.estimatedTotal} ({job.paymentMethod})
                   </p>
@@ -608,21 +608,21 @@ export default function ProviderInstantDispatchPage() {
             ))}
           </div>
         ) : (
-          <p className="text-xs text-[#8A857B] py-4">
+          <p className="text-xs text-muted-foreground py-4">
             No active instant jobs currently in your queue. Stay online to receive nearby requests.
           </p>
         )}
       </div>
 
       {dashboard?.completedJobs?.length > 0 && (
-        <div className="bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-xs space-y-3">
-          <h3 className="text-base font-extrabold text-[#141416]">Recent Completed Instant Jobs</h3>
-          <div className="divide-y divide-[#EFECE4] text-xs">
+        <div className="bg-card rounded-3xl border border-border p-6 shadow-xs space-y-3">
+          <h3 className="text-base font-extrabold text-foreground">Recent Completed Instant Jobs</h3>
+          <div className="divide-y divide-divider text-xs">
             {dashboard.completedJobs.map((job: any) => (
               <div key={job.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <strong className="text-[#141416]">{job.service?.name}</strong> — ₹{job.estimatedTotal} ({job.paymentMethod})
-                  <span className="ml-2 text-[#66635B]">
+                  <strong className="text-foreground">{job.service?.name}</strong> — ₹{job.estimatedTotal} ({job.paymentMethod})
+                  <span className="ml-2 text-muted-foreground">
                     Payment: {job.booking?.payment?.status || "PENDING"}
                   </span>
                 </div>

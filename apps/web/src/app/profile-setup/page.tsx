@@ -67,22 +67,22 @@ function ProfileSetupForm() {
 
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center p-4 sm:p-8 hero-mesh">
-      <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E5DFD3] shadow-xl shadow-black/5 p-7 sm:p-10 space-y-6">
+      <div className="w-full max-w-xl rounded-3xl bg-card border border-border shadow-xl shadow-black/5 p-7 sm:p-10 space-y-6">
         <div className="space-y-1.5 text-center sm:text-left">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-brass bg-secondary border border-border px-3 py-1 rounded-full">
             <Sparkles className="h-3.5 w-3.5" /> Account Onboarding
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141416]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
             Complete Your Workspace Profile
           </h1>
-          <p className="text-xs sm:text-sm text-[#66635B]">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Choose whether you want to book services or offer services on EcivreS.
           </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {error && (
-            <div className="p-3.5 text-xs sm:text-sm font-medium text-red-700 bg-red-50 rounded-xl border border-red-200">
+            <div className="p-3.5 text-xs sm:text-sm font-medium text-[var(--status-error)] bg-[var(--status-error-soft)] rounded-xl border border-[var(--status-error)]/30">
               {error}
             </div>
           )}
@@ -95,13 +95,13 @@ function ProfileSetupForm() {
                   onClick={() => setRole("CUSTOMER")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     role === "CUSTOMER"
-                      ? "border-[#E14D2A] bg-[#FFF1ED]/70 ring-2 ring-[#E14D2A]/20"
-                      : "border-[#E5DFD3] bg-white hover:border-[#141416]/30"
+                      ? "border-[#527C7A] bg-[#EAF2F0] dark:bg-[#182727] ring-2 ring-[#527C7A]/25"
+                      : "border-border bg-surface hover:border-border-strong"
                   }`}
                 >
-                  <UserCheck className={`h-5 w-5 mb-2 ${role === "CUSTOMER" ? "text-[#E14D2A]" : "text-[#66635B]"}`} />
-                  <p className="text-sm font-bold text-[#141416]">Customer Account</p>
-                  <p className="text-xs text-[#66635B] mt-0.5">Book instant & scheduled pros</p>
+                  <UserCheck className={`h-5 w-5 mb-2 ${role === "CUSTOMER" ? "text-[#527C7A] dark:text-[#8FBAB4]" : "text-muted-foreground"}`} />
+                  <p className="text-sm font-bold text-foreground">Customer Account</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Book instant &amp; scheduled pros</p>
                 </button>
               )}
               {!user?.hasProviderProfile && (
@@ -110,13 +110,13 @@ function ProfileSetupForm() {
                   onClick={() => setRole("PROVIDER")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     role === "PROVIDER"
-                      ? "border-[#141416] bg-[#F4EFE6] ring-2 ring-[#141416]/15"
-                      : "border-[#E5DFD3] bg-white hover:border-[#141416]/30"
+                      ? "border-[#647D63] bg-[#EDF2E9] dark:bg-[#1B251B] ring-2 ring-[#647D63]/25"
+                      : "border-border bg-surface hover:border-border-strong"
                   }`}
                 >
-                  <Briefcase className={`h-5 w-5 mb-2 ${role === "PROVIDER" ? "text-[#141416]" : "text-[#66635B]"}`} />
-                  <p className="text-sm font-bold text-[#141416]">Service Provider</p>
-                  <p className="text-xs text-[#66635B] mt-0.5">List services & accept dispatch</p>
+                  <Briefcase className={`h-5 w-5 mb-2 ${role === "PROVIDER" ? "text-[#647D63] dark:text-[#A2BD98]" : "text-muted-foreground"}`} />
+                  <p className="text-sm font-bold text-foreground">Service Provider</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">List services &amp; accept dispatch</p>
                 </button>
               )}
             </div>
@@ -124,11 +124,11 @@ function ProfileSetupForm() {
 
           {role === "PROVIDER" && (
             <div className="space-y-1.5">
-              <Label htmlFor="businessName" className="text-xs font-semibold text-[#3F3C36]">
+              <Label htmlFor="businessName" className="text-xs font-semibold text-text-secondary">
                 Business / Brand Name
               </Label>
               <div className="relative">
-                <Building2 className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Building2 className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="businessName"
                   placeholder="e.g. Swift Packers & Movers"
@@ -141,7 +141,7 @@ function ProfileSetupForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="firstName" className="text-xs font-semibold text-[#3F3C36]">
+              <Label htmlFor="firstName" className="text-xs font-semibold text-text-secondary">
                 First Name
               </Label>
               <Input
@@ -149,10 +149,10 @@ function ProfileSetupForm() {
                 {...register("firstName")}
                 className={`h-11 rounded-xl ${errors.firstName ? "border-red-500" : ""}`}
               />
-              {errors.firstName && <p className="text-xs text-red-600">{errors.firstName.message}</p>}
+              {errors.firstName && <p className="text-xs text-[var(--status-error)]">{errors.firstName.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="lastName" className="text-xs font-semibold text-[#3F3C36]">
+              <Label htmlFor="lastName" className="text-xs font-semibold text-text-secondary">
                 Last Name
               </Label>
               <Input
@@ -160,16 +160,16 @@ function ProfileSetupForm() {
                 {...register("lastName")}
                 className={`h-11 rounded-xl ${errors.lastName ? "border-red-500" : ""}`}
               />
-              {errors.lastName && <p className="text-xs text-red-600">{errors.lastName.message}</p>}
+              {errors.lastName && <p className="text-xs text-[var(--status-error)]">{errors.lastName.message}</p>}
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="phone" className="text-xs font-semibold text-[#3F3C36]">
+            <Label htmlFor="phone" className="text-xs font-semibold text-text-secondary">
               Phone Number
             </Label>
             <div className="relative">
-              <Phone className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Phone className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 id="phone"
                 placeholder="+91 98765 43210"
@@ -177,15 +177,15 @@ function ProfileSetupForm() {
                 className={`h-11 pl-10 rounded-xl ${errors.phone ? "border-red-500" : ""}`}
               />
             </div>
-            {errors.phone && <p className="text-xs text-red-600">{errors.phone.message}</p>}
+            {errors.phone && <p className="text-xs text-[var(--status-error)]">{errors.phone.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="address" className="text-xs font-semibold text-[#3F3C36]">
+            <Label htmlFor="address" className="text-xs font-semibold text-text-secondary">
               City / Primary Address (Optional)
             </Label>
             <div className="relative">
-              <MapPin className="h-4 w-4 text-[#8A857B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MapPin className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 id="address"
                 placeholder="Street, Area, City"
@@ -210,7 +210,7 @@ export default function ProfileSetupPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[calc(100vh-140px)] items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#141416]" />
+          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-role-accent" />
         </div>
       }
     >

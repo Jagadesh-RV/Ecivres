@@ -38,8 +38,8 @@ export function FavoriteButton({ serviceId, initialIsFavorite = false, onToggle 
       aria-label="Save to Favorites"
       className={`p-2.5 rounded-full transition-all border ${
         isFavorite
-          ? "bg-red-50 text-red-500 border-red-200"
-          : "bg-white/80 text-[#8A857B] border-[#E5DFD3] hover:text-red-500 hover:bg-white"
+          ? "bg-[var(--status-error-soft)] text-red-500 border-[var(--status-error)]/30"
+          : "bg-white/80 text-muted-foreground border-border hover:text-red-500 hover:bg-card"
       }`}
     >
       <Heart className={`h-4 w-4 ${isFavorite ? "fill-red-500" : ""}`} />

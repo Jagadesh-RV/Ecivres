@@ -62,7 +62,7 @@ export default function CustomerAddressesPage() {
       />
 
       {error && (
-        <div className="p-3.5 text-xs font-medium bg-red-50 text-red-700 rounded-xl border border-red-200">
+        <div className="p-3.5 text-xs font-medium bg-[var(--status-error-soft)] text-[var(--status-error)] rounded-xl border border-[var(--status-error)]/30">
           {error}
         </div>
       )}

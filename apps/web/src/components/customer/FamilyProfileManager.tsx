@@ -43,15 +43,15 @@ export const FamilyProfileManager: React.FC<FamilyProfileManagerProps> = ({
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Users className="w-6 h-6 text-[#E14D2A]" />
+            <Users className="w-6 h-6 text-role-accent" />
             <span>Family Profiles & Dependents</span>
           </h2>
-          <p className="text-xs text-[#8A857B]">Book services directly on behalf of family members or elderly parents.</p>
+          <p className="text-xs text-muted-foreground">Book services directly on behalf of family members or elderly parents.</p>
         </div>
 
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-semibold shadow-lg shadow-[#141416]/15 transition-all"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141416] hover:bg-role-accent text-white text-xs font-semibold shadow-lg shadow-[#141416]/15 transition-all"
         >
           <UserPlus className="w-4 h-4" />
           <span>Add Member</span>
@@ -73,13 +73,13 @@ export const FamilyProfileManager: React.FC<FamilyProfileManagerProps> = ({
               </div>
               <button
                 onClick={() => onRemoveMember?.(m.id)}
-                className="text-[#66635B] hover:text-rose-400 transition-colors"
+                className="text-muted-foreground hover:text-rose-400 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
 
-            {m.phone && <div className="text-xs text-[#8A857B]">📞 {m.phone}</div>}
+            {m.phone && <div className="text-xs text-muted-foreground">📞 {m.phone}</div>}
 
             {m.emergencyContact && (
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-400 bg-amber-500/10 p-2 rounded-lg border border-amber-500/20">
@@ -100,22 +100,22 @@ export const FamilyProfileManager: React.FC<FamilyProfileManagerProps> = ({
           >
             <h3 className="text-lg font-bold">Add Family Member</h3>
             <div>
-              <label className="text-xs text-[#8A857B] block mb-1">Full Name</label>
+              <label className="text-xs text-muted-foreground block mb-1">Full Name</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Eleanor Vance"
-                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-role-accent"
                 required
               />
             </div>
             <div>
-              <label className="text-xs text-[#8A857B] block mb-1">Relationship</label>
+              <label className="text-xs text-muted-foreground block mb-1">Relationship</label>
               <select
                 value={relationship}
                 onChange={(e) => setRelationship(e.target.value as any)}
-                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-role-accent"
               >
                 <option value="SPOUSE">Spouse</option>
                 <option value="PARENT">Parent</option>
@@ -124,13 +124,13 @@ export const FamilyProfileManager: React.FC<FamilyProfileManagerProps> = ({
               </select>
             </div>
             <div>
-              <label className="text-xs text-[#8A857B] block mb-1">Phone Number (Optional)</label>
+              <label className="text-xs text-muted-foreground block mb-1">Phone Number (Optional)</label>
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 555 019 2831"
-                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-[#141416]"
+                className="w-full px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-sm text-white focus:outline-none focus:border-role-accent"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export const FamilyProfileManager: React.FC<FamilyProfileManagerProps> = ({
                 id="emergency"
                 checked={emergencyContact}
                 onChange={(e) => setEmergencyContact(e.target.checked)}
-                className="rounded border-[#2C2E35] bg-[#1F2127] text-[#E14D2A] focus:ring-0"
+                className="rounded border-[#2C2E35] bg-[#1F2127] text-role-accent focus:ring-0"
               />
               <label htmlFor="emergency" className="text-xs text-[#C5C1B8]">
                 Designate as Emergency Contact
@@ -155,7 +155,7 @@ export const FamilyProfileManager: React.FC<FamilyProfileManagerProps> = ({
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-xs font-semibold"
+                className="flex-1 py-2 rounded-xl bg-[#141416] hover:bg-role-accent text-xs font-semibold"
               >
                 Add Member
               </button>

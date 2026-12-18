@@ -53,46 +53,46 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-[#E5DFD3] max-w-md w-full p-6 shadow-xl space-y-6">
-        <div className="flex items-center justify-between border-b border-[#EFECE4] pb-4">
+      <div className="bg-card rounded-2xl border border-border max-w-md w-full p-6 shadow-xl space-y-6">
+        <div className="flex items-center justify-between border-b border-divider pb-4">
           <div>
-            <h3 className="text-lg font-bold text-[#141416]">Secure Payment Checkout</h3>
-            <p className="text-xs text-[#66635B]">Powered by Stripe Encrypted Gateway</p>
+            <h3 className="text-lg font-bold text-foreground">Secure Payment Checkout</h3>
+            <p className="text-xs text-muted-foreground">Powered by Stripe Encrypted Gateway</p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#8A857B] hover:text-[#57534E] font-bold text-lg"
+            className="text-muted-foreground hover:text-text-secondary font-bold text-lg"
           >
             ✕
           </button>
         </div>
 
-        <div className="bg-[#FAF8F4] p-4 rounded-xl border border-[#E5DFD3] space-y-2">
-          <div className="flex justify-between text-xs font-semibold text-[#57534E]">
+        <div className="bg-secondary p-4 rounded-xl border border-border space-y-2">
+          <div className="flex justify-between text-xs font-semibold text-text-secondary">
             <span>Service:</span>
-            <span className="text-[#141416] font-bold">{serviceName}</span>
+            <span className="text-foreground font-bold">{serviceName}</span>
           </div>
-          <div className="flex justify-between text-sm font-bold text-[#141416] pt-2 border-t border-[#E5DFD3]">
+          <div className="flex justify-between text-sm font-bold text-foreground pt-2 border-t border-border">
             <span>Total Payable:</span>
-            <span className="text-[#E14D2A] font-extrabold text-lg">${amount.toFixed(2)}</span>
+            <span className="text-role-accent font-extrabold text-lg">${amount.toFixed(2)}</span>
           </div>
         </div>
 
         <form onSubmit={handlePay} className="space-y-4">
           {error && (
-            <div className="p-3 text-xs text-red-700 bg-red-50 rounded-lg border border-red-200">
+            <div className="p-3 text-xs text-[var(--status-error)] bg-[var(--status-error-soft)] rounded-lg border border-[var(--status-error)]/30">
               {error}
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#3F3C36]">Card Number</label>
+            <label className="text-xs font-semibold text-text-secondary">Card Number</label>
             <input
               type="text"
               placeholder="4242 •••• •••• 4242"
               value={cardNumber}
               onChange={(e) => setCardNumber(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
+              className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
               maxLength={19}
               required
             />
@@ -100,25 +100,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#3F3C36]">Expiry (MM/YY)</label>
+              <label className="text-xs font-semibold text-text-secondary">Expiry (MM/YY)</label>
               <input
                 type="text"
                 placeholder="12/28"
                 value={expiry}
                 onChange={(e) => setExpiry(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
+                className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
                 maxLength={5}
                 required
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#3F3C36]">CVC</label>
+              <label className="text-xs font-semibold text-text-secondary">CVC</label>
               <input
                 type="text"
                 placeholder="123"
                 value={cvc}
                 onChange={(e) => setCvc(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
+                className="w-full px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25"
                 maxLength={4}
                 required
               />
@@ -129,7 +129,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <Button type="button" variant="outline" onClick={onClose} disabled={isProcessing}>
               Cancel
             </Button>
-            <Button type="submit" disabled={isProcessing} className="bg-[#141416] hover:bg-[#C93F1E]">
+            <Button type="submit" disabled={isProcessing} className="bg-[#141416] hover:bg-role-strong">
               {isProcessing ? "Processing..." : `Pay $${amount.toFixed(2)}`}
             </Button>
           </div>

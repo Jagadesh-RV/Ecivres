@@ -23,7 +23,7 @@ export const CountrySelectorWidget: React.FC = () => {
       <div className="flex items-center gap-2 px-3 py-1.5 bg-[#141416] border border-[#2C2E35] rounded-lg text-xs font-semibold text-[#E5DFD3] cursor-pointer hover:bg-[#1F2127] transition">
         <span>{selectedCountry.flag}</span>
         <span>{selectedCountry.name}</span>
-        <span className="text-[#8A857B] font-mono">({selectedCountry.currency})</span>
+        <span className="text-muted-foreground font-mono">({selectedCountry.currency})</span>
       </div>
     </div>
   );

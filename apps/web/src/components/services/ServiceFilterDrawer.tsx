@@ -38,14 +38,14 @@ export function ServiceFilterDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-md bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+      <div className="relative z-10 w-full max-w-md bg-card h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b">
             <div className="flex items-center gap-2">
               <Filter className="h-5 w-5 text-primary" />
               <h3 className="text-lg font-bold">Filter & Sort Catalog</h3>
             </div>
-            <button onClick={onClose} className="p-1 text-[#8A857B] hover:text-[#57534E]">
+            <button onClick={onClose} className="p-1 text-muted-foreground hover:text-text-secondary">
               <X className="h-5 w-5" />
             </button>
           </div>

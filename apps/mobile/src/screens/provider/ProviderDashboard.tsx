@@ -5,11 +5,14 @@ import { useAuthStore } from '../../stores/authStore';
 import { reviewService } from '../../services/api/reviewService';
 import { serviceService } from '../../services/api/serviceService';
 import { bookingService } from '../../services/api/bookingService';
+import { useAppTheme } from '../../stores/themeStore';
+import { ThemeModeSelector } from '../../components/ui';
 
 export const ProviderDashboard = () => {
   const logout = useAuthStore(state => state.logout);
   const user = useAuthStore(state => state.user);
   const navigation = useNavigation<any>();
+  const { colors } = useAppTheme('provider');
   const [stats, setStats] = useState({ averageRating: 0, totalReviews: 0 });
   const [services, setServices] = useState<any[]>([]);
   const [bookings, setBookings] = useState<any[]>([]);
@@ -67,27 +70,27 @@ export const ProviderDashboard = () => {
   const pendingBookings = bookings.filter(b => b.status === 'PENDING');
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.headerCard}>
-        <Text style={styles.headerBadge}>PARTNER COMMAND CONSOLE</Text>
+    <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.headerCard, { backgroundColor: '#252B2C' }]}>
+        <Text style={[styles.headerBadge, { color: '#A2BD98' }]}>PROVIDER · SAGE &amp; MOSS</Text>
         <Text style={styles.welcomeText}>Welcome back!</Text>
         <Text style={styles.emailText}>{user?.email}</Text>
         <TouchableOpacity
           activeOpacity={0.85}
-          style={styles.dispatchHeroBtn}
+          style={[styles.dispatchHeroBtn, { backgroundColor: colors.primary }]}
           onPress={() => navigation.navigate('ProviderInstantDispatch')}
         >
-          <Text style={styles.dispatchHeroBtnText}>⚡ Open Instant Dispatch Console</Text>
+          <Text style={[styles.dispatchHeroBtnText, { color: colors.onPrimary }]}>Open Instant Dispatch Console</Text>
         </TouchableOpacity>
       </View>
 
       <View style={styles.statsContainer}>
-        <View style={styles.statBox}>
-          {loading ? <ActivityIndicator color="#4F46E5" /> : <Text style={styles.statValue}>{stats.averageRating.toFixed(1)}</Text>}
-          <Text style={styles.statLabel}>Avg Rating</Text>
+        <View style={[styles.statBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          {loading ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.statValue, { color: colors.text }]}>{stats.averageRating.toFixed(1)}</Text>}
+          <Text style={[styles.statLabel, { color: colors.textMuted }]}>Avg Rating</Text>
         </View>
-        <View style={styles.statBox}>
-          {loading ? <ActivityIndicator color="#4F46E5" /> : <Text style={styles.statValue}>{stats.totalReviews}</Text>}
+        <View style={[styles.statBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          {loading ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.statValue, { color: colors.text }]}>{stats.totalReviews}</Text>}
           <Text style={styles.statLabel}>Total Reviews</Text>
         </View>
       </View>
@@ -168,8 +171,12 @@ export const ProviderDashboard = () => {
         )}
       </View>
 
-      <TouchableOpacity style={styles.logoutButton} onPress={logout}>
-        <Text style={styles.logoutText}>Logout</Text>
+      <View style={{ marginTop: 12 }}>
+        <ThemeModeSelector />
+      </View>
+
+      <TouchableOpacity style={[styles.logoutButton, { borderColor: colors.danger, backgroundColor: colors.dangerSoft }]} onPress={logout}>
+        <Text style={[styles.logoutText, { color: colors.danger }]}>Logout</Text>
       </TouchableOpacity>
     </ScrollView>
   );

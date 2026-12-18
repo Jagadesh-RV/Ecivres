@@ -34,7 +34,7 @@ export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
   return (
     <div className="w-full space-y-3">
       <form onSubmit={handleSubmit} className="relative flex items-center">
-        <div className="absolute left-4 text-[#E14D2A]">
+        <div className="absolute left-4 text-role-accent">
           <Sparkles className="w-5 h-5 animate-pulse" />
         </div>
         <input
@@ -42,7 +42,7 @@ export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder='Try "AC repair near me tomorrow morning" or "Plumber under $100"'
-          className="w-full pl-12 pr-32 py-4 bg-[#141416]/90 border border-[#E14D2A]/30 focus:border-[#141416] rounded-2xl text-white placeholder-slate-400 shadow-xl focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/20 text-sm font-medium transition-all"
+          className="w-full pl-12 pr-32 py-4 bg-[#141416]/90 border border-[#E14D2A]/30 focus:border-role-accent rounded-2xl text-white placeholder-slate-400 shadow-xl focus:outline-none focus:ring-2 focus:ring-ring/25 text-sm font-medium transition-all"
         />
         <button
           type="submit"
@@ -57,7 +57,7 @@ export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
       {/* Extracted AI Tags Bar */}
       {parsedQuery && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#8A857B] font-medium mr-1">AI Extracted Filters:</span>
+          <span className="text-muted-foreground font-medium mr-1">AI Extracted Filters:</span>
           {parsedQuery.categoryKeyword && (
             <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E14D2A]/10 border border-[#E14D2A]/30 text-[#FF8A6B] font-medium">
               <Tag className="w-3 h-3" />

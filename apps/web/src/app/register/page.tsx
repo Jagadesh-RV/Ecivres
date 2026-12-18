@@ -54,27 +54,27 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-[calc(100vh-140px)] grid grid-cols-1 lg:grid-cols-12 hero-mesh">
-      <div className="hidden lg:flex lg:col-span-5 obsidian-panel text-[#FAF8F4] p-12 flex-col justify-between border-r border-[#26282E]">
+      <div className="hidden lg:flex lg:col-span-5 ink-panel p-12 flex-col justify-between border-r border-[#2B3435]">
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#E14D2A]/15 border border-[#E14D2A]/30 px-3.5 py-1 text-xs font-bold text-[#FF8A6B]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-bold text-[#C7A77B]">
             <Sparkles className="h-3.5 w-3.5" /> Join EcivreS Marketplace
           </div>
-          <h2 className="text-4xl font-extrabold tracking-[-0.03em] leading-tight">
+          <h2 className="text-4xl font-extrabold tracking-[-0.03em] leading-tight text-[#F1F0EA]">
             Create your account in under 60 seconds.
           </h2>
-          <p className="text-[#A19E95] text-sm leading-relaxed">
-            Book verified home & business pros on demand or onboard your service brand onto live wave dispatch.
+          <p className="text-[#C7C9C4] text-sm leading-relaxed">
+            Book verified home &amp; business pros on demand or onboard your service brand onto live wave dispatch.
           </p>
         </div>
 
-        <div className="space-y-3 text-sm text-[#D6D2C9]">
+        <div className="space-y-3 text-sm text-[#EAE4D9]">
           {[
             "1 → 40 km real-time instant matching or scheduled slots",
             "Create Customer or Provider profiles with custom categories",
             "Post-service Cash & Stripe checkout built in",
           ].map((item) => (
             <div key={item} className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#8FBAB4] shrink-0" />
               <span>{item}</span>
             </div>
           ))}
@@ -82,85 +82,85 @@ export default function RegisterPage() {
       </div>
 
       <div className="lg:col-span-7 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md rounded-3xl bg-white border border-[#E5DFD3] shadow-xl shadow-black/5 p-7 sm:p-9 space-y-6">
+        <div className="w-full max-w-md rounded-3xl bg-card border border-border shadow-xl shadow-black/5 p-7 sm:p-9 space-y-6">
           <div className="space-y-1.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#141416]">Create your account</h1>
-            <p className="text-sm text-[#66635B]">Enter your details below to begin onboarding.</p>
+            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">Create your account</h1>
+            <p className="text-sm text-muted-foreground">Enter your details below to begin onboarding.</p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {error && (
-              <div className="p-3.5 text-xs sm:text-sm font-medium text-red-700 bg-red-50 rounded-xl border border-red-200">
+              <div className="p-3.5 text-xs sm:text-sm font-medium text-[var(--status-error)] bg-[var(--status-error-soft)] rounded-xl border border-[var(--status-error)]/30">
                 {error}
               </div>
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="name" className="text-xs font-bold text-[#141416]">
+              <Label htmlFor="name" className="text-xs font-bold text-foreground">
                 Full Name
               </Label>
               <div className="relative">
-                <User className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="name"
                   type="text"
                   placeholder="Alex Morgan"
                   {...register("name")}
-                  className={`h-11 pl-10 rounded-xl border-[#DDD6C8] ${errors.name ? "border-red-500" : ""}`}
+                  className={`h-11 pl-10 rounded-xl ${errors.name ? "border-[var(--status-error)]" : ""}`}
                 />
               </div>
-              {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
+              {errors.name && <p className="text-xs text-[var(--status-error)]">{errors.name.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-bold text-[#141416]">
+              <Label htmlFor="email" className="text-xs font-bold text-foreground">
                 Email Address
               </Label>
               <div className="relative">
-                <Mail className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="email"
                   type="email"
                   placeholder="you@example.com"
                   {...register("email")}
-                  className={`h-11 pl-10 rounded-xl border-[#DDD6C8] ${errors.email ? "border-red-500" : ""}`}
+                  className={`h-11 pl-10 rounded-xl ${errors.email ? "border-[var(--status-error)]" : ""}`}
                 />
               </div>
-              {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
+              {errors.email && <p className="text-xs text-[var(--status-error)]">{errors.email.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-bold text-[#141416]">
+              <Label htmlFor="password" className="text-xs font-bold text-foreground">
                 Password
               </Label>
               <div className="relative">
-                <Lock className="h-4 w-4 text-[#66635B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   {...register("password")}
-                  className={`h-11 pl-10 pr-10 rounded-xl border-[#DDD6C8] ${errors.password ? "border-red-500" : ""}`}
+                  className={`h-11 pl-10 pr-10 rounded-xl ${errors.password ? "border-[var(--status-error)]" : ""}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((p) => !p)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#66635B] hover:text-[#141416] cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              {errors.password && <p className="text-xs text-red-600">{errors.password.message}</p>}
+              {errors.password && <p className="text-xs text-[var(--status-error)]">{errors.password.message}</p>}
             </div>
 
-            <Button type="submit" variant="accent" size="lg" className="w-full h-11 text-sm mt-2" disabled={isSubmitting}>
+            <Button type="submit" variant="brand" size="lg" className="w-full h-11 text-sm mt-2" disabled={isSubmitting}>
               {isSubmitting ? "Creating account..." : "Create Account & Continue"}
               <ArrowRight className="h-4 w-4" />
             </Button>
 
-            <p className="text-xs sm:text-sm text-center text-[#66635B] pt-2">
+            <p className="text-xs sm:text-sm text-center text-muted-foreground pt-2">
               Already have an account?{" "}
-              <Link href="/login/customer" className="text-[#E14D2A] hover:underline font-bold">
+              <Link href="/login/customer" className="text-brand-brass hover:underline font-bold">
                 Sign in
               </Link>
             </p>

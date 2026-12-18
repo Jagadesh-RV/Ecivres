@@ -41,7 +41,7 @@ export function AutonomousControlCenter() {
           <h2 className="text-2xl font-bold tracking-tight text-blue-400">
             Autonomous Ecosystem Control Center
           </h2>
-          <p className="text-sm text-[#8A857B]">
+          <p className="text-sm text-muted-foreground">
             Real-time closed-loop decision engine, guardrails & kill-switch management
           </p>
         </div>
@@ -70,7 +70,7 @@ export function AutonomousControlCenter() {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
-          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
             Decisions (24h)
           </p>
           <p className="text-3xl font-extrabold text-blue-400 mt-1">
@@ -80,7 +80,7 @@ export function AutonomousControlCenter() {
         </div>
 
         <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
-          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
             Active Anomalies
           </p>
           <p className="text-3xl font-extrabold text-amber-400 mt-1">
@@ -90,24 +90,24 @@ export function AutonomousControlCenter() {
         </div>
 
         <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
-          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
             Remediation Rate
           </p>
           <p className="text-3xl font-extrabold text-emerald-400 mt-1">
             {state.remediationSuccessRate}%
           </p>
-          <span className="text-xs text-[#8A857B] mt-1 inline-block">Closed-loop verified</span>
+          <span className="text-xs text-muted-foreground mt-1 inline-block">Closed-loop verified</span>
         </div>
 
         <div className="bg-[#1C1D22]/60 p-4 rounded-lg border border-[#2C2E35]/50">
-          <p className="text-xs text-[#8A857B] uppercase tracking-wider font-semibold">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
             Model Drift Health
           </p>
           <p className="text-xl font-bold text-emerald-400 mt-2 flex items-center gap-2">
             <span className="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping" />
             {state.modelDriftStatus}
           </p>
-          <span className="text-xs text-[#8A857B] mt-1 inline-block">PSI: 0.042 (Normal)</span>
+          <span className="text-xs text-muted-foreground mt-1 inline-block">PSI: 0.042 (Normal)</span>
         </div>
       </div>
 
@@ -122,7 +122,7 @@ export function AutonomousControlCenter() {
               className={`px-4 py-2 text-xs font-semibold rounded-md transition-all ${
                 state.systemMode === mode
                   ? 'bg-[#141416] text-white shadow-md'
-                  : 'bg-[#1F2127] text-[#8A857B] hover:bg-[#2C2E35] hover:text-white'
+                  : 'bg-[#1F2127] text-muted-foreground hover:bg-[#2C2E35] hover:text-white'
               } ${state.globalKillSwitch ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               {mode.replace('_', ' ')}

@@ -7,6 +7,33 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text-primary: var(--foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--muted-foreground);
+  --color-border-default: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-divider: var(--divider);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-brass: var(--brand-brass);
+  --color-brand-porcelain: var(--brand-porcelain);
+  --color-brand-stone: var(--brand-stone);
+  --color-role-accent: var(--role-accent);
+  --color-role-strong: var(--role-accent-strong);
+  --color-role-soft: var(--role-accent-soft);
+  --color-role-surface: var(--role-accent-surface);
+  --color-role-deep: var(--role-accent-deep);
+  --color-role-on-accent: var(--role-on-accent);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --color-status-info: var(--status-info);
+  --color-status-online: var(--status-online);
+  --color-status-offline: var(--status-offline);
+  --color-status-emergency: var(--status-emergency);
+
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --font-heading: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -48,39 +75,265 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: #F6F3EC;
-  --foreground: #141416;
+/* ============================================================================
+   EcivreS — Global Porcelain & Ink Design Tokens (Light Default)
+   ============================================================================ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --brand-ink: #252B2C;
+  --brand-brass: #A1845C;
+  --brand-porcelain: #EAE4D9;
+  --brand-stone: #777E7B;
+
+  --background: #F8F7F4;
+  --foreground: #252B2C;
+  --surface: #FFFFFF;
+  --surface-secondary: #EEECE6;
+  --surface-elevated: #FFFFFF;
+  --text-secondary: #4E5554;
+  --muted-foreground: #777E7B;
+
   --card: #FFFFFF;
-  --card-foreground: #141416;
+  --card-foreground: #252B2C;
   --popover: #FFFFFF;
-  --popover-foreground: #141416;
-  --primary: #141416;
-  --primary-foreground: #FAF8F4;
-  --secondary: #ECE7DC;
-  --secondary-foreground: #141416;
-  --muted: #EFECE4;
-  --muted-foreground: #66635B;
-  --accent: #E14D2A;
-  --accent-foreground: #FFFFFF;
-  --destructive: #D92D20;
-  --border: #E5DFD3;
-  --input: #DDD6C8;
-  --ring: #E14D2A;
-  --chart-1: #E14D2A;
-  --chart-2: #0D9488;
-  --chart-3: #D97706;
-  --chart-4: #141416;
-  --chart-5: #7C3AED;
+  --popover-foreground: #252B2C;
+
+  --border: #E2DDD3;
+  --border-strong: #C8C1B4;
+  --divider: #EAE4D9;
+  --input: #D5CFC4;
+  --ring: var(--role-accent);
+
+  --secondary: #EEECE6;
+  --secondary-foreground: #252B2C;
+  --muted: #EEECE6;
+
+  /* Default Role Palette: Brand (Porcelain & Ink) */
+  --role-accent: #252B2C;
+  --role-accent-strong: #A1845C;
+  --role-accent-soft: #EAE4D9;
+  --role-accent-surface: #F3EFE7;
+  --role-accent-deep: #181C1D;
+  --role-on-accent: #F8F7F4;
+
+  --primary: var(--role-accent);
+  --primary-foreground: var(--role-on-accent);
+  --accent: var(--role-accent);
+  --accent-foreground: var(--role-on-accent);
+
+  /* Semantic Status Tokens (Light) */
+  --status-success: #21845B;
+  --status-success-soft: #E3F3EC;
+  --status-warning: #A96F22;
+  --status-warning-soft: #F8EFE0;
+  --status-error: #C24F4F;
+  --status-error-soft: #FBEAEA;
+  --status-info: #477BA9;
+  --status-info-soft: #E7F0F8;
+  --status-online: #26865C;
+  --status-offline: #858C8C;
+  --status-emergency: #A93232;
+  --status-emergency-soft: #FADEDE;
+  --destructive: #C24F4F;
+
+  --chart-1: #527C7A;
+  --chart-2: #647D63;
+  --chart-3: #606B8C;
+  --chart-4: #96764D;
+  --chart-5: #806A7B;
   --radius: 0.75rem;
-  --sidebar: #FAF8F4;
-  --sidebar-foreground: #141416;
-  --sidebar-primary: #141416;
-  --sidebar-primary-foreground: #FAF8F4;
-  --sidebar-accent: #EFEAE0;
-  --sidebar-accent-foreground: #141416;
-  --sidebar-border: #E5DFD3;
-  --sidebar-ring: #E14D2A;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #252B2C;
+  --sidebar-primary: var(--role-accent);
+  --sidebar-primary-foreground: var(--role-on-accent);
+  --sidebar-accent: var(--role-accent-surface);
+  --sidebar-accent-foreground: var(--role-accent-deep);
+  --sidebar-border: #E2DDD3;
+  --sidebar-ring: var(--role-accent);
+}
+
+/* ============================================================================
+   EcivreS — Global Porcelain & Ink Design Tokens (Dark Mode)
+   ============================================================================ */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #141819;
+  --foreground: #F1F0EA;
+  --surface: #1C2223;
+  --surface-secondary: #252D2E;
+  --surface-elevated: #222A2B;
+  --text-secondary: #C7C9C4;
+  --muted-foreground: #949B98;
+
+  --card: #1C2223;
+  --card-foreground: #F1F0EA;
+  --popover: #222A2B;
+  --popover-foreground: #F1F0EA;
+
+  --border: #2B3435;
+  --border-strong: #3F4A4C;
+  --divider: #252D2E;
+  --input: #354042;
+  --ring: var(--role-accent);
+
+  --secondary: #252D2E;
+  --secondary-foreground: #F1F0EA;
+  --muted: #252D2E;
+
+  /* Default Brand Role in Dark Mode */
+  --role-accent: #C7A77B;
+  --role-accent-strong: #D8BE95;
+  --role-accent-soft: #2B261E;
+  --role-accent-surface: #211E19;
+  --role-accent-deep: #EAE4D9;
+  --role-on-accent: #141819;
+
+  /* Semantic Status Tokens (Dark) */
+  --status-success: #65C394;
+  --status-success-soft: #163025;
+  --status-warning: #E8B66D;
+  --status-warning-soft: #332717;
+  --status-error: #EF8585;
+  --status-error-soft: #361C1D;
+  --status-info: #83B4DF;
+  --status-info-soft: #182B3A;
+  --status-online: #65C394;
+  --status-offline: #9AA3A2;
+  --status-emergency: #F07878;
+  --status-emergency-soft: #3B1B1D;
+  --destructive: #EF8585;
+
+  --chart-1: #8FBAB4;
+  --chart-2: #A2BD98;
+  --chart-3: #A4AED2;
+  --chart-4: #C7A77B;
+  --chart-5: #C2A9BB;
+
+  --sidebar: #1C2223;
+  --sidebar-foreground: #F1F0EA;
+  --sidebar-border: #2B3435;
+}
+
+/* ============================================================================
+   Role Accent Overrides (Light + Dark)
+   ============================================================================ */
+:root[data-role="customer"],
+[data-theme="light"][data-role="customer"] {
+  --role-accent: #527C7A;
+  --role-accent-strong: #719995;
+  --role-accent-soft: #DCEAE7;
+  --role-accent-surface: #EAF2F0;
+  --role-accent-deep: #263D3C;
+  --role-on-accent: #FFFFFF;
+}
+.dark[data-role="customer"],
+[data-theme="dark"][data-role="customer"] {
+  --role-accent: #8FBAB4;
+  --role-accent-strong: #A8CCC7;
+  --role-accent-soft: #1F3433;
+  --role-accent-surface: #182727;
+  --role-accent-deep: #DCEAE7;
+  --role-on-accent: #141819;
+}
+
+:root[data-role="provider"],
+[data-theme="light"][data-role="provider"] {
+  --role-accent: #647D63;
+  --role-accent-strong: #849B7B;
+  --role-accent-soft: #E0E9DC;
+  --role-accent-surface: #EDF2E9;
+  --role-accent-deep: #354735;
+  --role-on-accent: #FFFFFF;
+}
+.dark[data-role="provider"],
+[data-theme="dark"][data-role="provider"] {
+  --role-accent: #A2BD98;
+  --role-accent-strong: #B7CEA9;
+  --role-accent-soft: #233123;
+  --role-accent-surface: #1B251B;
+  --role-accent-deep: #E0E9DC;
+  --role-on-accent: #141819;
+}
+
+:root[data-role="admin"],
+[data-theme="light"][data-role="admin"] {
+  --role-accent: #606B8C;
+  --role-accent-strong: #828DAE;
+  --role-accent-soft: #E1E5F0;
+  --role-accent-surface: #EEF0F6;
+  --role-accent-deep: #343D58;
+  --role-on-accent: #FFFFFF;
+}
+.dark[data-role="admin"],
+[data-theme="dark"][data-role="admin"] {
+  --role-accent: #A4AED2;
+  --role-accent-strong: #BAC3E1;
+  --role-accent-soft: #23283A;
+  --role-accent-surface: #1B1F2C;
+  --role-accent-deep: #E1E5F0;
+  --role-on-accent: #141819;
+}
+
+:root[data-role="super_admin"],
+[data-theme="light"][data-role="super_admin"] {
+  --role-accent: #96764D;
+  --role-accent-strong: #B39770;
+  --role-accent-soft: #EEE5D7;
+  --role-accent-surface: #F4EEE5;
+  --role-accent-deep: #4B3C2B;
+  --role-on-accent: #FFFFFF;
+}
+.dark[data-role="super_admin"],
+[data-theme="dark"][data-role="super_admin"] {
+  --role-accent: #C7A77B;
+  --role-accent-strong: #D8BC95;
+  --role-accent-soft: #342A1E;
+  --role-accent-surface: #251F17;
+  --role-accent-deep: #EEE5D7;
+  --role-on-accent: #141819;
+}
+
+:root[data-role="operations"],
+[data-theme="light"][data-role="operations"] {
+  --role-accent: #806A7B;
+  --role-accent-strong: #A18A9C;
+  --role-accent-soft: #EAE1E8;
+  --role-accent-surface: #F2EDF1;
+  --role-accent-deep: #493B48;
+  --role-on-accent: #FFFFFF;
+}
+.dark[data-role="operations"],
+[data-theme="dark"][data-role="operations"] {
+  --role-accent: #C2A9BB;
+  --role-accent-strong: #D4BFD0;
+  --role-accent-soft: #31252F;
+  --role-accent-surface: #241C23;
+  --role-accent-deep: #EAE1E8;
+  --role-on-accent: #141819;
+}
+
+:root[data-role="enterprise"],
+[data-theme="light"][data-role="enterprise"] {
+  --role-accent: #A1845C;
+  --role-accent-strong: #B69B75;
+  --role-accent-soft: #EDE6D8;
+  --role-accent-surface: #F5F1E8;
+  --role-accent-deep: #4E3E29;
+  --role-on-accent: #FFFFFF;
+}
+.dark[data-role="enterprise"],
+[data-theme="dark"][data-role="enterprise"] {
+  --role-accent: #C7A97E;
+  --role-accent-strong: #D9BE96;
+  --role-accent-soft: #342C20;
+  --role-accent-surface: #252018;
+  --role-accent-deep: #EDE6D8;
+  --role-on-accent: #141819;
 }
 
 @layer base {
@@ -89,17 +342,18 @@
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   ::selection {
-    background-color: #E14D2A;
-    color: #FFFFFF;
+    background-color: var(--role-accent);
+    color: var(--role-on-accent);
   }
 
   input,
   select,
   textarea {
-    accent-color: #E14D2A;
+    accent-color: var(--role-accent);
   }
 
   input:-webkit-autofill,
@@ -107,33 +361,41 @@
   input:-webkit-autofill:focus,
   textarea:-webkit-autofill,
   select:-webkit-autofill {
-    -webkit-text-fill-color: #141416;
-    -webkit-box-shadow: 0 0 0 1000px #FAF8F4 inset;
+    -webkit-text-fill-color: var(--foreground);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-secondary) inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 }
 
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(20, 20, 22, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--foreground) 10%, transparent) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .hero-mesh {
-  background-color: #F6F3EC;
+  background-color: var(--background);
   background-image:
-    radial-gradient(at 12% 18%, rgba(225, 77, 42, 0.12) 0px, transparent 48%),
-    radial-gradient(at 88% 15%, rgba(13, 148, 136, 0.1) 0px, transparent 44%),
-    radial-gradient(at 52% 90%, rgba(20, 20, 22, 0.06) 0px, transparent 55%);
+    radial-gradient(at 12% 18%, color-mix(in srgb, var(--role-accent) 12%, transparent) 0px, transparent 48%),
+    radial-gradient(at 88% 15%, color-mix(in srgb, var(--brand-brass) 11%, transparent) 0px, transparent 46%),
+    radial-gradient(at 52% 90%, color-mix(in srgb, var(--foreground) 4%, transparent) 0px, transparent 55%);
 }
 
 .glass-panel {
-  background: rgba(246, 243, 236, 0.88);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-.obsidian-panel {
-  background: linear-gradient(145deg, #17181C 0%, #0F1013 100%);
+.obsidian-panel,
+.ink-panel {
+  background: linear-gradient(145deg, #252B2C 0%, #191D1E 100%);
+  color: #F1F0EA;
+}
+
+.dark .obsidian-panel,
+.dark .ink-panel {
+  background: linear-gradient(145deg, #1C2223 0%, #15191A 100%);
+  color: #F1F0EA;
 }
 
 .elevated-card {
@@ -142,8 +404,8 @@
 
 .elevated-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -12px rgba(20, 20, 22, 0.14);
-  border-color: #141416;
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--brand-ink) 18%, transparent);
+  border-color: var(--role-accent);
 }
 
 ::-webkit-scrollbar {
@@ -152,60 +414,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F6F3EC;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5CEBE;
+  background: var(--border-strong);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #141416;
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
+  background: var(--role-accent);
 }

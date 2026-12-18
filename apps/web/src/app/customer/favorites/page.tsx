@@ -31,7 +31,7 @@ export default function CustomerFavoritesPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#141416]"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-role-accent"></div>
       </div>
     );
   }
@@ -39,8 +39,8 @@ export default function CustomerFavoritesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-[#141416]">Saved Favorites</h2>
-        <p className="text-xs text-[#66635B] mt-1">Quickly access and re-book your favorite service providers.</p>
+        <h2 className="text-xl font-bold text-foreground">Saved Favorites</h2>
+        <p className="text-xs text-muted-foreground mt-1">Quickly access and re-book your favorite service providers.</p>
       </div>
 
       <FavoriteServicesGrid services={favorites} onRemoveFavorite={handleRemoveFavorite} />

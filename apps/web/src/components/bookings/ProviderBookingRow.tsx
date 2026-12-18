@@ -18,9 +18,9 @@ export function ProviderBookingRow({ booking, onUpdateStatus, isUpdating }: Prov
   const getStatusColor = () => {
     if (isPending) return "bg-yellow-100 text-yellow-800 border-yellow-200";
     if (isConfirmed) return "bg-blue-100 text-blue-800 border-blue-200";
-    if (isCompleted) return "bg-green-100 text-green-800 border-green-200";
-    if (isCancelled) return "bg-red-100 text-red-800 border-red-200";
-    return "bg-[#EFECE4] text-[#1C1D22] border-[#E5DFD3]";
+    if (isCompleted) return "bg-green-100 text-green-800 border-[var(--status-success)]/30";
+    if (isCancelled) return "bg-red-100 text-[var(--status-error)] border-[var(--status-error)]/30";
+    return "bg-secondary text-foreground border-border";
   };
 
   const customerName = booking.customer?.customerProfile
@@ -36,7 +36,7 @@ export function ProviderBookingRow({ booking, onUpdateStatus, isUpdating }: Prov
           </Badge>
           {booking.payment && (
             <Badge className={booking.payment.status === "SUCCESS"
-              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+              ? "bg-emerald-100 text-[var(--status-success)] border-[var(--status-success)]/30"
               : "bg-orange-100 text-orange-800 border-orange-200"
             }>
               {booking.payment.status === "SUCCESS" ? "Paid" : "Awaiting Payment"}
@@ -88,12 +88,12 @@ export function ProviderBookingRow({ booking, onUpdateStatus, isUpdating }: Prov
           </>
         )}
         {isCompleted && (
-          <span className="text-sm text-green-600 font-medium px-2 py-1 bg-green-50 rounded-md">
+          <span className="text-sm text-green-600 font-medium px-2 py-1 bg-[var(--status-success-soft)] rounded-md">
             Completed Successfully
           </span>
         )}
         {isCancelled && (
-          <span className="text-sm text-red-600 font-medium px-2 py-1 bg-red-50 rounded-md">
+          <span className="text-sm text-[var(--status-error)] font-medium px-2 py-1 bg-[var(--status-error-soft)] rounded-md">
             Cancelled
           </span>
         )}

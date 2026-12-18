@@ -13,7 +13,7 @@ export const PublicHeroWidget: React.FC = () => {
         Book top-tier verified providers, earn 10% cash back with VIP loyalty, and manage home maintenance automatically with AI.
       </p>
       <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-        <a href="/register" className="px-8 py-4 bg-sky-500 hover:bg-sky-400 text-[#141416] font-bold rounded-xl shadow-lg hover:shadow-sky-500/20 transition duration-200 text-base">
+        <a href="/register" className="px-8 py-4 bg-sky-500 hover:bg-sky-400 text-foreground font-bold rounded-xl shadow-lg hover:shadow-sky-500/20 transition duration-200 text-base">
           Get Started Instant $15 Credit
         </a>
         <a href="#how-it-works" className="px-8 py-4 bg-[#1F2127] hover:bg-[#2C2E35] text-[#E5DFD3] font-semibold rounded-xl border border-[#2C2E35] transition duration-200 text-base">

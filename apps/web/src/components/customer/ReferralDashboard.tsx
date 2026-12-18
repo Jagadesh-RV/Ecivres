@@ -39,7 +39,7 @@ export const ReferralDashboard: React.FC<ReferralDashboardProps> = ({
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#E14D2A] via-purple-900 to-[#0F1013] p-8 border border-[#E14D2A]/50 shadow-2xl text-white">
         <div className="relative z-10 max-w-xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E14D2A]/15 border border-[#E14D2A]/50 text-[#FF8A6B] text-xs font-semibold">
-            <Gift className="w-4 h-4 text-[#E14D2A]" />
+            <Gift className="w-4 h-4 text-role-accent" />
             <span>EcivreS Referral Rewards Program</span>
           </div>
           <h2 className="text-3xl font-extrabold tracking-tight">
@@ -56,7 +56,7 @@ export const ReferralDashboard: React.FC<ReferralDashboardProps> = ({
             </div>
             <button
               onClick={handleCopy}
-              className="px-5 py-3 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white font-medium text-sm transition-all flex items-center gap-2 shadow-lg shadow-[#141416]/15"
+              className="px-5 py-3 rounded-xl bg-[#141416] hover:bg-role-accent text-white font-medium text-sm transition-all flex items-center gap-2 shadow-lg shadow-[#141416]/15"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Copied!' : 'Copy Code'}</span>
@@ -68,11 +68,11 @@ export const ReferralDashboard: React.FC<ReferralDashboardProps> = ({
       {/* Metrics Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-6 rounded-2xl bg-[#141416]/80 border border-[#26282E] flex items-center gap-4">
-          <div className="p-3.5 rounded-xl bg-[#E14D2A]/10 text-[#E14D2A]">
+          <div className="p-3.5 rounded-xl bg-[#E14D2A]/10 text-role-accent">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-xs text-[#8A857B] font-medium">Successful Referrals</div>
+            <div className="text-xs text-muted-foreground font-medium">Successful Referrals</div>
             <div className="text-2xl font-bold text-white mt-0.5">{totalReferrals} Friends</div>
           </div>
         </div>
@@ -82,7 +82,7 @@ export const ReferralDashboard: React.FC<ReferralDashboardProps> = ({
             <DollarSign className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-xs text-[#8A857B] font-medium">Total Rewards Earned</div>
+            <div className="text-xs text-muted-foreground font-medium">Total Rewards Earned</div>
             <div className="text-2xl font-bold text-white mt-0.5">${totalEarnings.toFixed(2)}</div>
           </div>
         </div>
@@ -92,7 +92,7 @@ export const ReferralDashboard: React.FC<ReferralDashboardProps> = ({
             <Award className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-xs text-[#8A857B] font-medium">Current Status</div>
+            <div className="text-xs text-muted-foreground font-medium">Current Status</div>
             <div className="text-2xl font-bold text-purple-400 mt-0.5">VIP Ambassador</div>
           </div>
         </div>
@@ -107,12 +107,12 @@ export const ReferralDashboard: React.FC<ReferralDashboardProps> = ({
             value={inputCode}
             onChange={(e) => setInputCode(e.target.value)}
             placeholder="Enter referral code (e.g. REF-X9Y8Z7)"
-            className="flex-1 px-4 py-2.5 bg-[#141416] border border-[#2C2E35] focus:border-[#141416] rounded-xl text-white text-sm focus:outline-none"
+            className="flex-1 px-4 py-2.5 bg-[#141416] border border-[#2C2E35] focus:border-role-accent rounded-xl text-white text-sm focus:outline-none"
           />
           <button
             type="submit"
             disabled={!inputCode.trim()}
-            className="px-5 py-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] disabled:opacity-50 text-white font-medium text-sm transition-colors"
+            className="px-5 py-2.5 rounded-xl bg-[#141416] hover:bg-role-accent disabled:opacity-50 text-white font-medium text-sm transition-colors"
           >
             Redeem $15
           </button>

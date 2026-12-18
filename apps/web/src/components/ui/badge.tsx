@@ -16,15 +16,15 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
 }) => {
   const variantStyles = {
-    primary: 'bg-[#141416] text-[#FAF8F4] border border-[#141416]',
-    default: 'bg-[#FFF1ED] text-[#C93F1E] border border-[#FAD4C8]',
-    secondary: 'bg-[#F4EFE6] text-[#57534E] border border-[#E5DFD3]',
-    success: 'bg-teal-50 text-teal-800 border border-teal-200',
-    warning: 'bg-amber-50 text-amber-800 border border-amber-200',
-    danger: 'bg-red-50 text-red-700 border border-red-200',
-    destructive: 'bg-red-50 text-red-700 border border-red-200',
-    info: 'bg-sky-50 text-sky-800 border border-sky-200',
-    outline: 'border border-[#DDD6C8] text-[#141416] bg-white',
+    primary: 'bg-role-accent text-role-on-accent border border-role-accent',
+    default: 'bg-role-soft text-role-deep border border-role-accent/25',
+    secondary: 'bg-secondary text-text-secondary border border-border',
+    success: 'bg-[var(--status-success-soft)] text-[var(--status-success)] border border-[var(--status-success)]/30',
+    warning: 'bg-[var(--status-warning-soft)] text-[var(--status-warning)] border border-[var(--status-warning)]/30',
+    danger: 'bg-[var(--status-error-soft)] text-[var(--status-error)] border border-[var(--status-error)]/30',
+    destructive: 'bg-[var(--status-error-soft)] text-[var(--status-error)] border border-[var(--status-error)]/30',
+    info: 'bg-[var(--status-info-soft)] text-[var(--status-info)] border border-[var(--status-info)]/30',
+    outline: 'border border-border-strong text-foreground bg-surface',
   };
 
   const sizeStyles = {
