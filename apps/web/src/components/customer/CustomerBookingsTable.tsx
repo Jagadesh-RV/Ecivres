@@ -2,13 +2,20 @@
 
 import React, { useState } from "react";
 import { Badge } from "../ui/badge";
-import { Calendar, Clock, Building2 } from "lucide-react";
+import { Calendar, Clock, Building2, MapPin } from "lucide-react";
 
 export interface BookingItem {
   id: string;
   status: "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
   scheduledAt: string;
   bookingType?: string;
+  problemDescription?: string | null;
+  photoUrls?: string[] | null;
+  serviceAddress?: string | null;
+  landmark?: string | null;
+  instructions?: string | null;
+  customerLat?: number | null;
+  customerLng?: number | null;
   service: {
     id: string;
     name: string;
@@ -100,12 +107,39 @@ export const CustomerBookingsTable: React.FC<CustomerBookingsTableProps> = ({
             <tbody className="divide-y divide-divider">
               {filteredBookings.map((b) => (
                 <tr key={b.id} className="hover:bg-secondary transition-colors">
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4 space-y-1.5 max-w-xs">
                     <div className="font-bold text-foreground">{b.service?.name || "Service"}</div>
                     {b.bookingType === "INSTANT" && (
                       <span className="text-[10px] font-bold uppercase text-[var(--status-warning)] bg-[var(--status-warning-soft)] px-2 py-0.5 rounded-full">
                         ⚡ Instant
                       </span>
+                    )}
+                    {b.problemDescription && (
+                      <p className="text-xs text-text-secondary line-clamp-2">{b.problemDescription}</p>
+                    )}
+                    {b.serviceAddress && (
+                      <p className="text-[11px] text-muted-foreground inline-flex items-start gap-1">
+                        <MapPin className="h-3 w-3 text-role-accent shrink-0 mt-0.5" />
+                        <span>
+                          {b.serviceAddress}
+                          {b.landmark ? ` (${b.landmark})` : ""}
+                        </span>
+                      </p>
+                    )}
+                    {Array.isArray(b.photoUrls) && b.photoUrls.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {b.photoUrls.slice(0, 4).map((url, idx) => (
+                          <a
+                            key={idx}
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="h-8 w-8 rounded-md overflow-hidden border border-border block"
+                          >
+                            <img src={url} alt={`Issue ${idx + 1}`} className="h-full w-full object-cover" />
+                          </a>
+                        ))}
+                      </div>
                     )}
                   </td>
                   <td className="px-5 py-4 text-text-secondary">
