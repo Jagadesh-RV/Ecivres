@@ -23,8 +23,8 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#121316]">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#E14D2A]"></div>
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-role-accent"></div>
       </div>
     );
   }
@@ -35,7 +35,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
     user?.role === "PROVIDER";
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       <ProviderHeader onToggleMobileMenu={() => setMobileOpen(!mobileOpen)} />
       <div className="flex flex-1 relative">
         <ProviderSidebar
@@ -44,10 +44,10 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         />
         <main className="flex-1 p-4 sm:p-6 max-w-7xl mx-auto w-full min-w-0 overflow-x-hidden">
           {isAuthenticated && user && !hasProviderAccess ? (
-            <div className="max-w-lg mx-auto mt-10 bg-white border border-amber-200 rounded-xl p-6 shadow-sm space-y-4">
-              <h2 className="text-lg font-bold text-[#141416]">Provider Profile Required</h2>
-              <p className="text-sm text-[#57534E]">
-                Your current account (<span className="font-medium">{user.email}</span>) does not
+            <div className="max-w-lg mx-auto mt-10 bg-card border border-[var(--status-warning)]/35 rounded-2xl p-6 shadow-sm space-y-4">
+              <h2 className="text-lg font-bold text-foreground">Provider Profile Required</h2>
+              <p className="text-sm text-text-secondary">
+                Your current account (<span className="font-medium text-foreground">{user.email}</span>) does not
                 have an active Provider profile yet. Complete Provider onboarding to publish and
                 manage services.
               </p>

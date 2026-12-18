@@ -67,22 +67,22 @@ function ProfileSetupForm() {
 
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center p-4 sm:p-8 hero-mesh">
-      <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E5DFD3] shadow-xl shadow-black/5 p-7 sm:p-10 space-y-6">
+      <div className="w-full max-w-xl rounded-3xl bg-card border border-border shadow-xl shadow-black/5 p-7 sm:p-10 space-y-6">
         <div className="space-y-1.5 text-center sm:text-left">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E14D2A] bg-[#FFF1ED] border border-[#FAD4C8] px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-brass bg-secondary border border-border px-3 py-1 rounded-full">
             <Sparkles className="h-3.5 w-3.5" /> Account Onboarding
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141416]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
             Complete Your Workspace Profile
           </h1>
-          <p className="text-xs sm:text-sm text-[#66635B]">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Choose whether you want to book services or offer services on EcivreS.
           </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {error && (
-            <div className="p-3.5 text-xs sm:text-sm font-medium text-red-700 bg-red-50 rounded-xl border border-red-200">
+            <div className="p-3.5 text-xs sm:text-sm font-medium text-[var(--status-error)] bg-[var(--status-error-soft)] rounded-xl border border-[var(--status-error)]/30">
               {error}
             </div>
           )}
@@ -95,13 +95,13 @@ function ProfileSetupForm() {
                   onClick={() => setRole("CUSTOMER")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     role === "CUSTOMER"
-                      ? "border-[#E14D2A] bg-[#FFF1ED]/70 ring-2 ring-[#E14D2A]/20"
-                      : "border-[#E5DFD3] bg-white hover:border-[#141416]/30"
+                      ? "border-[#527C7A] bg-[#EAF2F0] dark:bg-[#182727] ring-2 ring-[#527C7A]/25"
+                      : "border-border bg-surface hover:border-border-strong"
                   }`}
                 >
-                  <UserCheck className={`h-5 w-5 mb-2 ${role === "CUSTOMER" ? "text-[#E14D2A]" : "text-[#66635B]"}`} />
-                  <p className="text-sm font-bold text-[#141416]">Customer Account</p>
-                  <p className="text-xs text-[#66635B] mt-0.5">Book instant & scheduled pros</p>
+                  <UserCheck className={`h-5 w-5 mb-2 ${role === "CUSTOMER" ? "text-[#527C7A] dark:text-[#8FBAB4]" : "text-muted-foreground"}`} />
+                  <p className="text-sm font-bold text-foreground">Customer Account</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Book instant &amp; scheduled pros</p>
                 </button>
               )}
               {!user?.hasProviderProfile && (
@@ -110,13 +110,13 @@ function ProfileSetupForm() {
                   onClick={() => setRole("PROVIDER")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     role === "PROVIDER"
-                      ? "border-[#141416] bg-[#F4EFE6] ring-2 ring-[#141416]/15"
-                      : "border-[#E5DFD3] bg-white hover:border-[#141416]/30"
+                      ? "border-[#647D63] bg-[#EDF2E9] dark:bg-[#1B251B] ring-2 ring-[#647D63]/25"
+                      : "border-border bg-surface hover:border-border-strong"
                   }`}
                 >
-                  <Briefcase className={`h-5 w-5 mb-2 ${role === "PROVIDER" ? "text-[#141416]" : "text-[#66635B]"}`} />
-                  <p className="text-sm font-bold text-[#141416]">Service Provider</p>
-                  <p className="text-xs text-[#66635B] mt-0.5">List services & accept dispatch</p>
+                  <Briefcase className={`h-5 w-5 mb-2 ${role === "PROVIDER" ? "text-[#647D63] dark:text-[#A2BD98]" : "text-muted-foreground"}`} />
+                  <p className="text-sm font-bold text-foreground">Service Provider</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">List services &amp; accept dispatch</p>
                 </button>
               )}
             </div>
