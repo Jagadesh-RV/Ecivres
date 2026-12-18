@@ -2,17 +2,21 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Button, ScreenContainer } from '../../components/ui';
-import { colors, typography, spacing, radius } from '../../theme';
+import { EcivreSLogo } from '../../components/brand/EcivreSLogo';
+import { useAppTheme } from '../../stores/themeStore';
+import { typography, spacing } from '../../theme';
 
 export const WelcomeScreen = () => {
   const navigation = useNavigation<any>();
+  const { colors } = useAppTheme('brand');
 
   return (
     <ScreenContainer>
       <View style={styles.header}>
-        <View style={styles.logoPlaceholder} />
-        <Text style={styles.title}>EcivreS</Text>
-        <Text style={styles.subtitle}>Services, Simplified.</Text>
+        <EcivreSLogo variant="full" size={96} subtitle="DISCOVER · CONNECT · TRADE" />
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+          Services. Opportunities. Everything in one place.
+        </Text>
       </View>
       
       <View style={styles.footer}>
@@ -38,23 +42,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logoPlaceholder: {
-    width: 100,
-    height: 100,
-    borderRadius: radius.xl,
-    backgroundColor: colors.primary,
-    marginBottom: spacing.xl,
-  },
-  title: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.xxxl,
-    color: colors.primary,
-    marginBottom: spacing.xs,
-  },
   subtitle: {
     fontFamily: typography.fontFamily.medium,
-    fontSize: typography.fontSize.md,
-    color: colors.textMuted,
+    fontSize: typography.fontSize.sm,
+    marginTop: spacing.md,
+    textAlign: 'center',
   },
   footer: {
     paddingBottom: spacing.xl,

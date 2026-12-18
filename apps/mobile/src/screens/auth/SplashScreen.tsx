@@ -1,12 +1,15 @@
 import React from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
-import { colors, typography, spacing } from '../../theme';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
+import { EcivreSLogo } from '../../components/brand/EcivreSLogo';
 
 export const SplashScreen = () => {
+  const { colors, brand } = useAppTheme('brand');
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>EcivreS</Text>
-      <ActivityIndicator size="large" color={colors.primary} style={styles.loader} />
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <EcivreSLogo variant="full" size={88} subtitle="DISCOVER · CONNECT · TRADE" />
+      <ActivityIndicator size="large" color={brand.antiqueBrass} style={styles.loader} />
     </View>
   );
 };
@@ -14,14 +17,8 @@ export const SplashScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  title: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.xxxl,
-    color: colors.primary,
   },
   loader: {
     marginTop: spacing.xl,

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 import { ScreenContainer, Card, Badge, ThemeModeSelector } from '../../components/ui';
+import { EcivreSEmblemSvg } from '../../components/brand/EcivreSLogo';
 import { typography, spacing } from '../../theme';
 import { useAppTheme } from '../../stores/themeStore';
 import client from '../../services/api/client';
@@ -33,9 +34,12 @@ export const AdminHomeScreen = () => {
   return (
     <ScreenContainer style={styles.container}>
       <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
-        <View style={styles.header}>
-          <Text style={[styles.title, { color: colors.text }]}>Governance Console</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>System activity &amp; platform performance</Text>
+        <View style={[styles.header, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
+          <EcivreSEmblemSvg size={36} appIcon />
+          <View>
+            <Text style={[styles.title, { color: colors.text }]}>Governance Console</Text>
+            <Text style={[styles.subtitle, { color: colors.textMuted }]}>System activity &amp; platform performance</Text>
+          </View>
         </View>
 
         <ThemeModeSelector />

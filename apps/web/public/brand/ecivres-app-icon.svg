@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-labelledby="ecivres-app-icon-title">
+  <title id="ecivres-app-icon-title">EcivreS App Icon</title>
+  <defs>
+    <linearGradient id="bgSquircle" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232A2B" />
+      <stop offset="55%" stop-color="#171C1D" />
+      <stop offset="100%" stop-color="#0E1213" />
+    </linearGradient>
+    <radialGradient id="glowCenter" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#C7A77B" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#141819" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="creamWingAI" x1="28" y1="18" x2="84" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF9F0" />
+      <stop offset="55%" stop-color="#E7CEAA" />
+      <stop offset="100%" stop-color="#A68253" />
+    </linearGradient>
+    <linearGradient id="brassSwoopAI" x1="14" y1="88" x2="104" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A673D" />
+      <stop offset="32%" stop-color="#D8B88C" />
+      <stop offset="56%" stop-color="#FFF2DA" />
+      <stop offset="82%" stop-color="#C7A77B" />
+      <stop offset="100%" stop-color="#8A673D" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#bgSquircle)" stroke="#A1845C" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="6" y="6" width="108" height="108" rx="24" fill="url(#glowCenter)" stroke="#EAE4D9" stroke-opacity="0.08" stroke-width="1" />
+
+  <g transform="translate(3 3) scale(0.95)">
+    <ellipse cx="59" cy="62" rx="45" ry="19" transform="rotate(-26 59 62)" stroke="url(#brassSwoopAI)" stroke-width="3" opacity="0.88" />
+
+    <path d="M 27 54 C 31 32, 54 19, 86 17 C 79 27, 75 31, 61 36 C 48 41, 41 48, 37 58 Z" fill="url(#creamWingAI)" />
+    <path d="M 28 73 C 33 88, 45 96, 56 105 C 53 97, 57 93, 66 94 C 81 94, 93 83, 98 69 C 87 77, 76 80, 62 79 C 47 78, 38 73, 35 67 Z" fill="#1E2526" stroke="#A1845C" stroke-width="0.9" />
+    <path d="M 17 70 C 27 51, 52 40, 89 31 C 78 39, 68 45, 51 52 C 37 58, 28 65, 22 75 Z" fill="url(#brassSwoopAI)" />
+
+    <path d="M 48.5 58 C 48.5 52.2, 56.5 52.2, 56.5 58" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M 44.5 58 H 60.5 L 62.2 76.8 C 62.3 78.1, 61.3 79.2, 60 79.2 H 45 C 43.7 79.2, 42.7 78.1, 42.8 76.8 Z" fill="#FFFFFF" />
+
+    <path d="M 60.5 60.5 L 72.5 50.5 L 84.5 60.5 L 82.6 62.5 L 72.5 54.1 L 62.4 62.5 Z" fill="#FFFFFF" />
+    <rect x="78.5" y="52.4" width="2.8" height="5" rx="0.5" fill="#FFFFFF" />
+    <path d="M 64.5 61.2 L 72.5 54.5 L 80.5 61.2 V 75.5 C 80.5 76.4, 79.8 77.1, 78.9 77.1 H 66.1 C 65.2 77.1, 64.5 76.4, 64.5 75.5 Z" fill="#EAE4D9" />
+    <rect x="69.1" y="64" width="2.6" height="2.6" rx="0.4" fill="#171C1D" />
+    <rect x="73.1" y="64" width="2.6" height="2.6" rx="0.4" fill="#171C1D" />
+    <rect x="69.1" y="67.8" width="2.6" height="2.6" rx="0.4" fill="#171C1D" />
+    <rect x="73.1" y="67.8" width="2.6" height="2.6" rx="0.4" fill="#171C1D" />
+
+    <g transform="rotate(-26 59 62)">
+      <path d="M 104 62 A 45 19 0 0 1 14 62" stroke="url(#brassSwoopAI)" stroke-width="3" stroke-linecap="butt" />
+      <path d="M 41 79.4 A 45 19 0 0 1 19.2 70.1" stroke="#FFFBF2" stroke-width="1.4" stroke-linecap="round" opacity="0.95" />
+    </g>
+
+    <path d="M 88 12 L 90.3 18.7 L 97 21 L 90.3 23.3 L 88 30 L 85.7 23.3 L 79 21 L 85.7 18.7 Z" fill="url(#brassSwoopAI)" />
+    <path d="M 92 80 L 93.4 84 L 97.4 85.4 L 93.4 86.8 L 92 90.8 L 90.6 86.8 L 86.6 85.4 L 90.6 84 Z" fill="url(#brassSwoopAI)" opacity="0.92" />
+  </g>
+</svg>

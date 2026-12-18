@@ -7,6 +7,7 @@ import { serviceService } from '../../services/api/serviceService';
 import { bookingService } from '../../services/api/bookingService';
 import { useAppTheme } from '../../stores/themeStore';
 import { ThemeModeSelector } from '../../components/ui';
+import { EcivreSEmblemSvg } from '../../components/brand/EcivreSLogo';
 
 export const ProviderDashboard = () => {
   const logout = useAuthStore(state => state.logout);
@@ -72,7 +73,10 @@ export const ProviderDashboard = () => {
   return (
     <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.headerCard, { backgroundColor: '#252B2C' }]}>
-        <Text style={[styles.headerBadge, { color: '#A2BD98' }]}>PROVIDER · SAGE &amp; MOSS</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+          <Text style={[styles.headerBadge, { marginBottom: 0, color: '#A2BD98' }]}>PROVIDER · SAGE &amp; MOSS</Text>
+          <EcivreSEmblemSvg size={32} tone="dark" />
+        </View>
         <Text style={styles.welcomeText}>Welcome back!</Text>
         <Text style={styles.emailText}>{user?.email}</Text>
         <TouchableOpacity

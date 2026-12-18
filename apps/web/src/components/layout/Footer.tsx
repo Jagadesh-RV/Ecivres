@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { EcivreSLogo } from "../brand/EcivreSLogo";
 
 export function Footer() {
   const pathname = usePathname();
@@ -21,9 +22,9 @@ export function Footer() {
     <footer className="border-t border-border bg-secondary py-10 mt-auto">
       <div className="container mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
         <div className="flex flex-col sm:flex-row items-center gap-2.5">
-          <span className="font-extrabold tracking-tight text-foreground">EcivreS</span>
+          <EcivreSLogo variant="compact" size="xs" showTagline={false} />
           <span className="hidden sm:inline text-border-strong">•</span>
-          <p className="text-xs sm:text-sm">© {currentYear} EcivreS Marketplace. Porcelain &amp; Ink Architecture.</p>
+          <p className="text-xs sm:text-sm">© {currentYear} EcivreS Marketplace. Discover · Connect · Trade.</p>
           <span className="hidden sm:inline text-border-strong">•</span>
           <span className="inline-flex items-center gap-1.5 text-[11px] bg-surface border border-border px-2.5 py-0.5 rounded-full text-foreground font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-online)] inline-block animate-pulse" />
