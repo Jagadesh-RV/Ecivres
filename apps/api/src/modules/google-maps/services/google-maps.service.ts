@@ -8,13 +8,21 @@ import {
 export class GoogleMapsService {
   private readonly logger = new Logger(GoogleMapsService.name);
 
+  private isLiveMapsEnabled(): boolean {
+    if (process.env.ENABLE_LIVE_NOMINATIM === 'true') {
+      return true;
+    }
+    return process.env.NODE_ENV !== 'test' && process.env.DISABLE_LIVE_NOMINATIM !== 'true';
+  }
+
   async autocompletePlaces(query: string) {
     this.logger.log(`Fetching Places autocomplete suggestions for: ${query}`);
-    if (process.env.ENABLE_LIVE_NOMINATIM === 'true' && query?.trim()) {
+    if (this.isLiveMapsEnabled() && query?.trim()) {
       try {
         const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${encodeURIComponent(query)}`;
         const res = await fetch(url, {
           headers: { 'User-Agent': 'EcivresMarketplace/1.0' },
+          signal: AbortSignal.timeout(4000),
         });
         if (res.ok) {
           const items: any[] = await res.json();
@@ -40,11 +48,12 @@ export class GoogleMapsService {
 
   async geocodeAddress(address: string) {
     this.logger.log(`Geocoding address: ${address}`);
-    if (process.env.ENABLE_LIVE_NOMINATIM === 'true' && address?.trim()) {
+    if (this.isLiveMapsEnabled() && address?.trim()) {
       try {
         const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(address)}`;
         const res = await fetch(url, {
           headers: { 'User-Agent': 'EcivresMarketplace/1.0' },
+          signal: AbortSignal.timeout(4000),
         });
         if (res.ok) {
           const items: any[] = await res.json();
@@ -72,11 +81,12 @@ export class GoogleMapsService {
 
   async reverseGeocode(latitude: number, longitude: number) {
     this.logger.log(`Reverse geocoding coordinates: (${latitude}, ${longitude})`);
-    if (process.env.ENABLE_LIVE_NOMINATIM === 'true') {
+    if (this.isLiveMapsEnabled()) {
       try {
         const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`;
         const res = await fetch(url, {
           headers: { 'User-Agent': 'EcivresMarketplace/1.0' },
+          signal: AbortSignal.timeout(4000),
         });
         if (res.ok) {
           const data: any = await res.json();
@@ -102,13 +112,57 @@ export class GoogleMapsService {
 
   async calculateRoute(originLat: number, originLng: number, destLat: number, destLng: number) {
     this.logger.log(`Calculating Routes API navigation from (${originLat}, ${originLng}) to (${destLat}, ${destLng})`);
-    const distanceKm = haversineDistanceKm(originLat, originLng, destLat, destLng);
-    const durationMinutes = estimateTravelMinutes(distanceKm);
+    const fallbackDistanceKm = haversineDistanceKm(originLat, originLng, destLat, destLng);
+    const fallbackDurationMinutes = estimateTravelMinutes(fallbackDistanceKm);
+    const fallbackRouteCoords = [
+      { lat: originLat, lng: originLng },
+      { lat: destLat, lng: destLng },
+    ];
+
+    if (
+      this.isLiveMapsEnabled() &&
+      Number.isFinite(originLat) &&
+      Number.isFinite(originLng) &&
+      Number.isFinite(destLat) &&
+      Number.isFinite(destLng)
+    ) {
+      try {
+        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${originLng},${originLat};${destLng},${destLat}?overview=full&geometries=geojson`;
+        const res = await fetch(osrmUrl, {
+          headers: { 'User-Agent': 'EcivresMarketplace/1.0' },
+          signal: AbortSignal.timeout(4000),
+        });
+        if (res.ok) {
+          const data: any = await res.json();
+          const primary = data?.routes?.[0];
+          const coords = primary?.geometry?.coordinates;
+          if (primary && Array.isArray(coords) && coords.length >= 2) {
+            return {
+              origin: { latitude: originLat, longitude: originLng },
+              destination: { latitude: destLat, longitude: destLng },
+              distanceKm: Number(((primary.distance || 0) / 1000).toFixed(2)) || fallbackDistanceKm,
+              durationMinutes: Math.max(1, Math.round((primary.duration || 0) / 60)) || fallbackDurationMinutes,
+              routeCoords: coords.map((pair: [number, number]) => ({
+                lat: pair[1],
+                lng: pair[0],
+              })),
+              provider: 'OSRM',
+              polylineEncoded: 'osrm-geojson',
+            };
+          }
+        }
+      } catch (err: any) {
+        this.logger.warn(`OSRM route lookup fallback: ${err?.message || err}`);
+      }
+    }
+
     return {
       origin: { latitude: originLat, longitude: originLng },
       destination: { latitude: destLat, longitude: destLng },
-      distanceKm,
-      durationMinutes,
+      distanceKm: fallbackDistanceKm,
+      durationMinutes: fallbackDurationMinutes,
+      routeCoords: fallbackRouteCoords,
+      provider: 'HAVERSINE',
       polylineEncoded: 'a~4gF_u~xV~B?v@wB',
     };
   }
