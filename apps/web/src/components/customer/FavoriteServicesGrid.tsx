@@ -77,6 +77,7 @@ export const FavoriteServicesGrid: React.FC<FavoriteServicesGridProps> = ({
                     <RatingStars rating={item.provider.rating} />
                   </div>
                 )}
+                </div>
               </div>
 
               <div className="m-5 mt-5 pt-4 border-t border-divider flex items-center justify-between">
