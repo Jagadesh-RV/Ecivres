@@ -21,8 +21,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
     <div
       className={`rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 border ${
         isDark
-          ? "obsidian-panel text-[#FAF8F4] border-[#26282E] shadow-xl shadow-black/15"
-          : "bg-white text-[#141416] border-[#E5DFD3] shadow-[0_2px_12px_-4px_rgba(20,20,22,0.05)]"
+          ? "ink-panel border-[#2B3435] shadow-lg"
+          : "bg-card text-card-foreground border-border shadow-[0_2px_12px_-4px_rgba(37,43,44,0.06)]"
       }`}
     >
       <div className="space-y-1.5">
@@ -30,8 +30,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           <span
             className={`inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] ${
               isDark
-                ? "bg-[#E14D2A]/15 text-[#FF8A6B] border border-[#E14D2A]/30"
-                : "bg-[#F4EFE6] text-[#141416] border border-[#E5DFD3]"
+                ? "bg-white/10 text-brand-porcelain border border-white/15"
+                : "bg-role-soft text-role-deep border border-role-accent/25"
             }`}
           >
             {badge}
@@ -39,7 +39,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         )}
         <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.025em]">{title}</h2>
         {description && (
-          <p className={`text-xs sm:text-sm ${isDark ? "text-[#A19E95]" : "text-[#66635B]"}`}>
+          <p className={`text-xs sm:text-sm ${isDark ? "text-[#C7C9C4]" : "text-muted-foreground"}`}>
             {description}
           </p>
         )}
@@ -51,12 +51,12 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
 export const PageSkeleton: React.FC<{ rows?: number }> = ({ rows = 3 }) => (
   <div className="space-y-5 animate-pulse">
-    <div className="h-24 rounded-3xl bg-[#EAE4D7]" />
+    <div className="h-24 rounded-3xl bg-divider" />
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-36 rounded-2xl bg-[#EFEAE0]" />
+        <div key={i} className="h-36 rounded-2xl bg-secondary" />
       ))}
     </div>
-    <div className="h-64 rounded-2xl bg-[#EFEAE0]" />
+    <div className="h-64 rounded-2xl bg-secondary" />
   </div>
 );
