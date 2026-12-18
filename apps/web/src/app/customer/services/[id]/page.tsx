@@ -72,7 +72,9 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
   const [error, setError] = useState("");
 
   // Booking form fields
-  const [scheduledAt, setScheduledAt] = useState("");
+  const todayStr = new Date().toISOString().split("T")[0];
+  const [scheduledDate, setScheduledDate] = useState(todayStr);
+  const [scheduledTime, setScheduledTime] = useState("10:00");
   const [problemDescription, setProblemDescription] = useState("");
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
   const [photoUrlInput, setPhotoUrlInput] = useState("");
@@ -211,10 +213,33 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
     }
   };
 
+  const handleSelectMapPin = async (lat: number, lng: number) => {
+    setLatitude(lat);
+    setLongitude(lng);
+    setHasCustomPin(true);
+    setSelectedAddressId(undefined);
+    try {
+      const resp = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`,
+      );
+      if (resp.ok) {
+        const geo = await resp.json();
+        if (geo?.display_name) setServiceAddress(geo.display_name);
+      }
+    } catch {
+      // Allow manual address entry when reverse-geocode unavailable
+    }
+  };
+
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!scheduledAt) {
+    if (!scheduledDate || !scheduledTime) {
       setError("Please select a date and time for the appointment.");
+      return;
+    }
+    const parsedSchedule = new Date(`${scheduledDate}T${scheduledTime}:00`);
+    if (Number.isNaN(parsedSchedule.getTime())) {
+      setError("Please enter a valid appointment date and time.");
       return;
     }
     if (!problemDescription.trim() || problemDescription.trim().length < 5) {
@@ -231,7 +256,7 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
     try {
       await client.post("/bookings", {
         serviceId: resolvedParams.id,
-        scheduledAt: new Date(scheduledAt).toISOString(),
+        scheduledAt: parsedSchedule.toISOString(),
         problemDescription: problemDescription.trim(),
         photoUrls,
         serviceAddress: serviceAddress.trim(),
@@ -327,15 +352,46 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
 
           {/* 1. Date & Time */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label className="text-xs font-semibold text-text-secondary">Preferred Date &amp; Time *</label>
-              <input
-                type="datetime-local"
-                value={scheduledAt}
-                onChange={(e) => setScheduledAt(e.target.value)}
-                className="w-full h-10 px-3.5 text-sm text-foreground border border-border-strong bg-secondary rounded-xl focus:bg-card focus:outline-none focus:border-role-accent"
-                required
-              />
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="date"
+                  min={todayStr}
+                  value={scheduledDate}
+                  onChange={(e) => setScheduledDate(e.target.value)}
+                  className="w-full h-10 px-3 text-sm text-foreground border border-border-strong bg-secondary rounded-xl focus:bg-card focus:outline-none focus:border-role-accent"
+                  required
+                />
+                <input
+                  type="time"
+                  value={scheduledTime}
+                  onChange={(e) => setScheduledTime(e.target.value)}
+                  className="w-full h-10 px-3 text-sm text-foreground border border-border-strong bg-secondary rounded-xl focus:bg-card focus:outline-none focus:border-role-accent"
+                  required
+                />
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {[
+                  { label: "9:00 AM", val: "09:00" },
+                  { label: "11:00 AM", val: "11:00" },
+                  { label: "2:00 PM", val: "14:00" },
+                  { label: "5:00 PM", val: "17:00" },
+                ].map((slot) => (
+                  <button
+                    key={slot.val}
+                    type="button"
+                    onClick={() => setScheduledTime(slot.val)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${
+                      scheduledTime === slot.val
+                        ? "bg-role-accent text-role-on-accent border-role-accent"
+                        : "bg-card text-text-secondary border-border hover:border-role-accent"
+                    }`}
+                  >
+                    {slot.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-1.5">
@@ -519,13 +575,13 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
               centerLng={longitude}
               height={210}
               interactive
-              onSelectLocation={(lat, lng) => {
-                setLatitude(lat);
-                setLongitude(lng);
-                setHasCustomPin(true);
-                setSelectedAddressId(undefined);
-              }}
+              onSelectLocation={handleSelectMapPin}
             />
+            {hasCustomPin && (
+              <p className="text-[11px] font-semibold text-role-accent">
+                Pinned GPS Location: {latitude.toFixed(5)}, {longitude.toFixed(5)}
+              </p>
+            )}
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-text-secondary">Confirmed Street Address *</label>
