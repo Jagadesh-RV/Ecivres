@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import * as fs from 'fs/promises';
 import { StorageService } from './storage.service';
 import { ConfigService } from '@nestjs/config';
 import { BadRequestException } from '@nestjs/common';
@@ -59,6 +60,32 @@ describe('StorageService', () => {
       expect(result).toHaveProperty('uploadUrl');
       expect(result).toHaveProperty('publicUrl');
       expect(result.fileKey).toContain('profile/user-1/');
+    });
+  });
+
+  describe('uploadMediaObject', () => {
+    it('should upload validated image to local storage fallback when mock credentials active', async () => {
+      const tinyPngBase64 =
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+      const uploaded = await service.uploadMediaObject(
+        {
+          filename: 'proof.png',
+          contentType: 'image/png',
+          category: 'attachment',
+          dataUrl: tinyPngBase64,
+        },
+        'user-test-1',
+      );
+
+      expect(uploaded.storageMode).toBe('LOCAL');
+      expect(uploaded.url).toContain('/api/v1/storage/files/attachment/');
+
+      const resolved = await service.resolveLocalFilePath(
+        'attachment',
+        uploaded.key.split('/')[1],
+      );
+      expect(resolved).toContain('proof.png');
+      await fs.unlink(resolved).catch(() => undefined);
     });
   });
 });

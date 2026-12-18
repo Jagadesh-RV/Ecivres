@@ -1,7 +1,10 @@
-import { Injectable, BadRequestException, Logger } from '@nestjs/common';
+import { Injectable, BadRequestException, Logger, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import * as fs from 'fs/promises';
+import * as path from 'path';
+import { UploadMediaDto } from './dto/upload-media.dto';
 
 export interface PresignedUrlRequest {
   filename: string;
@@ -15,6 +18,8 @@ export class StorageService {
   private readonly logger = new Logger(StorageService.name);
   private s3Client: S3Client;
   private bucketName: string;
+  private hasLiveAwsCredentials: boolean;
+  private readonly localUploadsRoot = path.resolve(process.cwd(), 'uploads');
 
   private readonly ALLOWED_MIME_TYPES = [
     'image/jpeg',
@@ -27,7 +32,14 @@ export class StorageService {
   constructor(private configService: ConfigService) {
     const region = this.configService.get<string>('AWS_REGION') || 'us-east-1';
     const accessKeyId = this.configService.get<string>('AWS_ACCESS_KEY_ID') || 'mock_access_key';
-    const secretAccessKey = this.configService.get<string>('AWS_SECRET_ACCESS_KEY') || 'mock_secret_key';
+    const secretAccessKey =
+      this.configService.get<string>('AWS_SECRET_ACCESS_KEY') || 'mock_secret_key';
+
+    this.hasLiveAwsCredentials =
+      Boolean(accessKeyId) &&
+      Boolean(secretAccessKey) &&
+      !accessKeyId.includes('mock') &&
+      !secretAccessKey.includes('mock');
 
     this.bucketName = this.configService.get<string>('AWS_S3_BUCKET') || 'ecivres-uploads';
 
@@ -95,8 +107,76 @@ export class StorageService {
 
     try {
       return await getSignedUrl(this.s3Client, command, { expiresIn: 3600 });
-    } catch (err) {
+    } catch {
       return `https://${this.bucketName}.s3.amazonaws.com/${key}`;
+    }
+  }
+
+  async uploadMediaObject(dto: UploadMediaDto, userId: string) {
+    const base64Body = dto.dataUrl.includes(',')
+      ? dto.dataUrl.split(',')[1]
+      : dto.dataUrl;
+    if (!base64Body) {
+      throw new BadRequestException('Invalid media payload');
+    }
+
+    const buffer = Buffer.from(base64Body, 'base64');
+    if (buffer.length === 0) {
+      throw new BadRequestException('Empty media file payload');
+    }
+    this.validateFile(dto.contentType, buffer.length);
+
+    const safeOriginal = path.basename(dto.filename).replace(/[^a-zA-Z0-9._-]/g, '_');
+    const safeFileName = `${userId.slice(0, 8)}-${Date.now()}-${safeOriginal}`;
+    const objectKey = `${dto.category}/${safeFileName}`;
+
+    if (this.hasLiveAwsCredentials) {
+      try {
+        await this.s3Client.send(
+          new PutObjectCommand({
+            Bucket: this.bucketName,
+            Key: objectKey,
+            Body: buffer,
+            ContentType: dto.contentType,
+          }),
+        );
+        const cdnBase = this.configService.get<string>('CLOUDFRONT_CDN_URL');
+        const url = cdnBase
+          ? `${cdnBase.replace(/\/$/, '')}/${objectKey}`
+          : `https://${this.bucketName}.s3.amazonaws.com/${objectKey}`;
+        return { key: objectKey, url, storageMode: 'S3' as const, sizeBytes: buffer.length };
+      } catch (err) {
+        this.logger.warn(`S3 upload failed, falling back to local disk store: ${err}`);
+      }
+    }
+
+    const targetDir = path.join(this.localUploadsRoot, dto.category);
+    await fs.mkdir(targetDir, { recursive: true });
+    const targetPath = path.join(targetDir, safeFileName);
+    await fs.writeFile(targetPath, buffer);
+
+    return {
+      key: objectKey,
+      url: `/api/v1/storage/files/${dto.category}/${safeFileName}`,
+      storageMode: 'LOCAL' as const,
+      sizeBytes: buffer.length,
+    };
+  }
+
+  async resolveLocalFilePath(category: string, filename: string): Promise<string> {
+    if (!['profile', 'service', 'verification', 'attachment'].includes(category)) {
+      throw new BadRequestException('Invalid storage category');
+    }
+    const cleanName = path.basename(filename).replace(/[^a-zA-Z0-9._-]/g, '_');
+    const candidate = path.resolve(this.localUploadsRoot, category, cleanName);
+    if (!candidate.startsWith(this.localUploadsRoot)) {
+      throw new BadRequestException('Invalid file path');
+    }
+    try {
+      await fs.access(candidate);
+      return candidate;
+    } catch {
+      throw new NotFoundException('Media file not found');
     }
   }
 }

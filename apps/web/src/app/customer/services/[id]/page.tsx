@@ -25,6 +25,7 @@ import { RatingStars } from "../../../../components/ui/RatingStars";
 import { PageSkeleton } from "../../../../components/ui/page-header";
 import { InteractiveOsmMap } from "../../../../components/Maps/InteractiveOsmMap";
 import { PlacesAutocompleteInput } from "../../../../components/Maps/PlacesAutocompleteInput";
+import { uploadMediaFile } from "../../../../lib/storage";
 
 async function compressImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -130,8 +131,10 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
     }
 
     try {
-      const compressed = await Promise.all(files.slice(0, remaining).map(compressImageToDataUrl));
-      setPhotoUrls((prev) => [...prev, ...compressed].slice(0, 4));
+      const uploadedUrls = await Promise.all(
+        files.slice(0, remaining).map((file) => uploadMediaFile(file, "attachment")),
+      );
+      setPhotoUrls((prev) => [...prev, ...uploadedUrls].slice(0, 4));
     } catch {
       toast.error("Could not process one of the selected images.");
     } finally {

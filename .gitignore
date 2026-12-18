@@ -50,3 +50,7 @@ docker-data/
 backups/*.sql
 backups/*.sql.sha256
 !backups/.gitkeep
+
+# Uploaded media assets (local fallback storage)
+uploads/
+apps/api/uploads/
