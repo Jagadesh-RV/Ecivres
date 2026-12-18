@@ -2118,3 +2118,19 @@ model DispatchPolicyConfig {
   cancelPenaltyFee        Float    @default(50.0)
   updatedAt               DateTime @updatedAt
 }
+
+model ProviderPayoutRequest {
+  id              String    @id @default(uuid())
+  providerId      String
+  providerUserId  String
+  amount          Float
+  bankAccountName String
+  accountLast4    String
+  routingLast4    String?
+  status          String    @default("PENDING") // PENDING, APPROVED, COMPLETED, REJECTED
+  requestedAt     DateTime  @default(now())
+  processedAt     DateTime?
+
+  @@index([providerUserId, status])
+  @@index([providerId, requestedAt])
+}

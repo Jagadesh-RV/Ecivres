@@ -1,4 +1,4 @@
-﻿import { Controller, Post, Body, Get, Param, Query, UseGuards } from '@nestjs/common';
+﻿import { Controller, Post, Body, Get, Param, Headers, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -30,8 +30,11 @@ export class StripeConnectController {
   }
 
   @Post('webhooks/payout')
-  @ApiOperation({ summary: 'Stripe Payout and Account update webhook listener' })
-  async handleWebhook(@Body() payload: any) {
-    return this.webhookService.handlePayoutWebhook(payload);
+  @ApiOperation({ summary: 'Stripe Payout, PaymentIntent, and Account update webhook listener' })
+  async handleWebhook(
+    @Body() payload: any,
+    @Headers('stripe-signature') signature?: string,
+  ) {
+    return this.webhookService.handlePayoutWebhook(payload, signature);
   }
 }

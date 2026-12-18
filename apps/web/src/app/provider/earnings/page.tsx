@@ -21,10 +21,12 @@ export default function ProviderEarningsPage() {
     availableBalance: number;
     pendingAmount: number;
     paidOutAmount: number;
+    history?: any[];
   }>({
     availableBalance: 0,
     pendingAmount: 0,
     paidOutAmount: 0,
+    history: [],
   });
   const [transactions, setTransactions] = useState<TransactionRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -72,6 +74,34 @@ export default function ProviderEarningsPage() {
       />
 
       <ProviderEarningsGrid summary={summary} />
+
+      {Array.isArray(payoutSummary.history) && payoutSummary.history.length > 0 && (
+        <div className="bg-card rounded-2xl border border-border p-5 space-y-3">
+          <h3 className="text-sm font-extrabold text-foreground">Withdrawal &amp; Payout Requests</h3>
+          <div className="divide-y divide-divider">
+            {payoutSummary.history.map((item: any) => (
+              <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span className="font-bold text-foreground tabular-nums">
+                    ${Number(item.amount || 0).toFixed(2)}
+                  </span>{" "}
+                  <span className="text-muted-foreground">
+                    to {item.bankAccountName} (•••• {item.accountLast4})
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-muted-foreground">
+                    {new Date(item.requestedAt).toLocaleDateString()}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full font-bold bg-role-surface text-role-deep border border-role-accent/25">
+                    {item.status}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <TransactionHistoryTable transactions={transactions} showProviderName={false} />
 
