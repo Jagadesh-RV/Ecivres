@@ -161,6 +161,9 @@ model Booking {
   customerLng            Float?
   serviceAddress         String?
   landmark               String?
+  instructions           String?
+  problemDescription     String?
+  photoUrls              Json?
   scheduledAt            DateTime
   completedAt            DateTime?
   createdAt              DateTime      @default(now())

@@ -10,6 +10,7 @@ import { SecurityHeadersMiddleware } from './common/middleware/security-headers.
 import { CorrelationIdMiddleware } from './common/middleware/correlation-id.middleware';
 import helmet from 'helmet';
 import compression from 'compression';
+import { json, urlencoded } from 'express';
 import { validateProductionEnvironment } from './config/env-validation';
 
 async function bootstrap() {
@@ -17,6 +18,10 @@ async function bootstrap() {
   validateProductionEnvironment();
 
   const app = await NestFactory.create(AppModule);
+
+  // Support compressed photo attachments in scheduled & instant booking payloads
+  app.use(json({ limit: '5mb' }));
+  app.use(urlencoded({ extended: true, limit: '5mb' }));
 
   // Enable graceful shutdown lifecycle hooks for SIGTERM / SIGINT
   app.enableShutdownHooks();
