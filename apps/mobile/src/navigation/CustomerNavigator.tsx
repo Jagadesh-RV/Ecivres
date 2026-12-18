@@ -10,6 +10,7 @@ import { CustomerBookingsScreen } from '../screens/customer/CustomerBookingsScre
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { CustomerStackParamList } from './types';
 import { useAppTheme } from '../stores/themeStore';
+import { EcivreSEmblemSvg } from '../components/brand/EcivreSLogo';
 
 const Stack = createNativeStackNavigator<CustomerStackParamList>();
 
@@ -24,6 +25,7 @@ export const CustomerNavigator = () => {
         headerTitleStyle: { fontWeight: '800', color: colors.text },
         headerTintColor: colors.primary,
         headerShadowVisible: false,
+        headerRight: () => <EcivreSEmblemSvg size={28} appIcon />,
       }}
     >
       <Stack.Screen name="CustomerDashboard" component={CustomerDashboard} options={{ title: 'Dashboard' }} />

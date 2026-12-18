@@ -8,6 +8,7 @@ import { ProviderServiceFormScreen } from '../screens/provider/ProviderServiceFo
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { ProviderStackParamList } from './types';
 import { useAppTheme } from '../stores/themeStore';
+import { EcivreSEmblemSvg } from '../components/brand/EcivreSLogo';
 
 const Stack = createNativeStackNavigator<ProviderStackParamList>();
 
@@ -22,6 +23,7 @@ export const ProviderNavigator = () => {
         headerTitleStyle: { fontWeight: '800', color: colors.text },
         headerTintColor: colors.primary,
         headerShadowVisible: false,
+        headerRight: () => <EcivreSEmblemSvg size={28} appIcon />,
       }}
     >
       <Stack.Screen name="ProviderDashboard" component={ProviderDashboard} options={{ title: 'Provider Dashboard' }} />
