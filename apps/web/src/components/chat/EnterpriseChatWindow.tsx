@@ -78,7 +78,7 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
           <button className="p-2 rounded-xl bg-[#1F2127] hover:bg-[#2C2E35] text-[#C5C1B8]">
             <Video className="w-4 h-4" />
           </button>
-          <button className="p-2 rounded-xl bg-[#E14D2A]/15 text-[#E14D2A] border border-[#E14D2A]/30 flex items-center gap-1.5 text-xs font-semibold px-3">
+          <button className="p-2 rounded-xl bg-[#E14D2A]/15 text-role-accent border border-[#E14D2A]/30 flex items-center gap-1.5 text-xs font-semibold px-3">
             <Navigation className="w-3.5 h-3.5" />
             <span>Track Live</span>
           </button>
@@ -101,24 +101,24 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
             >
               {msg.type === 'VOICE' ? (
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-full bg-[#E14D2A] text-white">▶</div>
+                  <div className="p-2 rounded-full bg-role-accent text-white">▶</div>
                   <span>🎤 Voice Note (0:14)</span>
                 </div>
               ) : (
                 <span>{msg.content}</span>
               )}
             </div>
-            <span className="text-[10px] text-[#66635B] mt-1 px-1">{msg.timestamp}</span>
+            <span className="text-[10px] text-muted-foreground mt-1 px-1">{msg.timestamp}</span>
           </div>
         ))}
       </div>
 
       {/* Input Bar */}
       <form onSubmit={handleSend} className="p-3 bg-[#141416] border-t border-[#26282E] flex items-center gap-2">
-        <button type="button" className="p-2 text-[#8A857B] hover:text-white">
+        <button type="button" className="p-2 text-muted-foreground hover:text-white">
           <Paperclip className="w-4 h-4" />
         </button>
-        <button type="button" className="p-2 text-[#8A857B] hover:text-white">
+        <button type="button" className="p-2 text-muted-foreground hover:text-white">
           <Mic className="w-4 h-4" />
         </button>
         <input
@@ -126,11 +126,11 @@ export const EnterpriseChatWindow: React.FC<EnterpriseChatWindowProps> = ({
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Write a message..."
-          className="flex-1 bg-[#141416] border border-[#26282E] rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#141416]"
+          className="flex-1 bg-[#141416] border border-[#26282E] rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-role-accent"
         />
         <button
           type="submit"
-          className="p-2.5 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white transition-all shadow-md"
+          className="p-2.5 rounded-xl bg-[#141416] hover:bg-role-accent text-white transition-all shadow-md"
         >
           <Send className="w-4 h-4" />
         </button>

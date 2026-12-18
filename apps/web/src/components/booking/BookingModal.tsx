@@ -67,7 +67,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           {error && (
-            <div className="p-3 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg">
+            <div className="p-3 text-xs text-[var(--status-error)] bg-[var(--status-error-soft)] border border-[var(--status-error)]/30 rounded-lg">
               {error}
             </div>
           )}
@@ -81,7 +81,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-[#3F3C36]">Appointment Date</label>
+            <label className="text-xs font-semibold text-text-secondary">Appointment Date</label>
             <input
               type="date"
               min={new Date().toISOString().split("T")[0]}
@@ -93,7 +93,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-[#3F3C36]">Select Time Window</label>
+            <label className="text-xs font-semibold text-text-secondary">Select Time Window</label>
             <select
               value={timeSlot}
               onChange={(e) => setTimeSlot(e.target.value)}
@@ -109,7 +109,7 @@ export function BookingModal({ isOpen, onClose, service }: BookingModalProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-[#3F3C36]">Special Notes / Instructions (Optional)</label>
+            <label className="text-xs font-semibold text-text-secondary">Special Notes / Instructions (Optional)</label>
             <textarea
               rows={2}
               placeholder="e.g. Gate code, pet instructions, specific requests..."

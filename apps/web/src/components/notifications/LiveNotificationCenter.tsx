@@ -55,17 +55,17 @@ export const LiveNotificationCenter: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl border border-[#E5DFD3] p-6 text-center text-xs text-[#66635B]">
+      <div className="bg-card rounded-xl border border-border p-6 text-center text-xs text-muted-foreground">
         Loading notification feed...
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-      <div className="p-4 border-b border-[#E5DFD3] flex items-center justify-between">
+    <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+      <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-base font-bold text-[#141416]">Notifications & Alerts</h3>
+          <h3 className="text-base font-bold text-foreground">Notifications & Alerts</h3>
           {unreadCount > 0 && (
             <span className="px-2 py-0.5 bg-red-500 text-white font-bold text-[11px] rounded-full">
               {unreadCount} new
@@ -76,7 +76,7 @@ export const LiveNotificationCenter: React.FC = () => {
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllRead}
-            className="text-xs font-semibold text-[#E14D2A] hover:text-[#141416]"
+            className="text-xs font-semibold text-role-accent hover:text-foreground"
           >
             Mark all as read
           </button>
@@ -84,27 +84,27 @@ export const LiveNotificationCenter: React.FC = () => {
       </div>
 
       {notifications.length === 0 ? (
-        <div className="p-8 text-center text-xs text-[#66635B]">
+        <div className="p-8 text-center text-xs text-muted-foreground">
           No notifications yet. You&apos;ll receive live updates for booking events here.
         </div>
       ) : (
-        <div className="divide-y divide-[#EFECE4] max-h-[400px] overflow-y-auto">
+        <div className="divide-y divide-divider max-h-[400px] overflow-y-auto">
           {notifications.map((n) => (
             <div
               key={n.id}
               className={`p-4 flex items-start justify-between gap-3 transition-colors ${
-                !n.isRead ? "bg-[#FFF1ED]" : "hover:bg-[#FAF8F4]"
+                !n.isRead ? "bg-role-surface" : "hover:bg-secondary"
               }`}
             >
               <div className="space-y-1 flex-1">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold text-[#141416]">{n.title}</h4>
+                  <h4 className="text-xs font-bold text-foreground">{n.title}</h4>
                   {!n.isRead && (
                     <span className="w-2 h-2 rounded-full bg-[#141416]"></span>
                   )}
                 </div>
-                <p className="text-xs text-[#57534E]">{n.body}</p>
-                <span className="text-[10px] text-[#8A857B] block">
+                <p className="text-xs text-text-secondary">{n.body}</p>
+                <span className="text-[10px] text-muted-foreground block">
                   {new Date(n.createdAt).toLocaleString()}
                 </span>
               </div>
@@ -112,7 +112,7 @@ export const LiveNotificationCenter: React.FC = () => {
               {!n.isRead && (
                 <button
                   onClick={() => handleMarkAsRead(n.id)}
-                  className="text-[11px] font-semibold text-[#66635B] hover:text-[#141416] px-2 py-1 bg-white rounded border border-[#E5DFD3]"
+                  className="text-[11px] font-semibold text-muted-foreground hover:text-foreground px-2 py-1 bg-card rounded border border-border"
                 >
                   Mark read
                 </button>

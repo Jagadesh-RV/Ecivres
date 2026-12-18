@@ -33,7 +33,7 @@ export const EcivresWalletView: React.FC<EcivresWalletViewProps> = ({
         <div className="flex justify-between items-start">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#FF8A6B] uppercase tracking-wider">
-              <Wallet className="w-4 h-4 text-[#E14D2A]" />
+              <Wallet className="w-4 h-4 text-role-accent" />
               <span>EcivreS Digital Wallet Balance</span>
             </div>
             <div className="text-4xl font-extrabold tracking-tight">${balance.toFixed(2)}</div>
@@ -42,7 +42,7 @@ export const EcivresWalletView: React.FC<EcivresWalletViewProps> = ({
 
           <button
             onClick={() => onTopUp?.(50)}
-            className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#141416] hover:bg-[#E14D2A] text-white font-bold text-xs shadow-lg shadow-[#E14D2A]/20 transition-all"
+            className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#141416] hover:bg-role-accent text-white font-bold text-xs shadow-lg shadow-[#E14D2A]/20 transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Top Up $50</span>
@@ -64,11 +64,11 @@ export const EcivresWalletView: React.FC<EcivresWalletViewProps> = ({
               value={giftCode}
               onChange={(e) => setGiftCode(e.target.value)}
               placeholder="e.g. ECV-X89A12"
-              className="flex-1 px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-xs text-white uppercase focus:outline-none focus:border-[#141416]"
+              className="flex-1 px-4 py-2 rounded-xl bg-[#1F2127] border border-[#2C2E35] text-xs text-white uppercase focus:outline-none focus:border-role-accent"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-[#141416] hover:bg-role-accent text-white text-xs font-bold"
             >
               {redeemed ? 'Redeemed!' : 'Redeem'}
             </button>
@@ -78,10 +78,10 @@ export const EcivresWalletView: React.FC<EcivresWalletViewProps> = ({
         {/* Split Bill Info */}
         <div className="p-6 rounded-3xl bg-[#141416] border border-[#26282E] space-y-2">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#E14D2A]" />
+            <Users className="w-5 h-5 text-role-accent" />
             <span>Split Payment & EMI</span>
           </h3>
-          <p className="text-xs text-[#8A857B]">
+          <p className="text-xs text-muted-foreground">
             Split high-value service bills with roommates or choose 0% EMI installment plans over 3, 6, or 12 months.
           </p>
         </div>

@@ -33,11 +33,11 @@ export function MaintenanceModeToggleCard({ initialMaintenanceMode, onToggle }: 
   return (
     <div className="bg-card border rounded-2xl p-6 space-y-4">
       <div className="flex items-center gap-3">
-        <div className={`p-2.5 rounded-xl ${maintenanceMode ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700"}`}>
+        <div className={`p-2.5 rounded-xl ${maintenanceMode ? "bg-amber-100 text-[var(--status-warning)]" : "bg-emerald-100 text-[var(--status-success)]"}`}>
           <AlertTriangle className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="font-bold text-[#141416]">System Maintenance Mode</h3>
+          <h3 className="font-bold text-foreground">System Maintenance Mode</h3>
           <p className="text-xs text-muted-foreground">
             {maintenanceMode
               ? "Platform is currently in MAINTENANCE mode. New bookings are paused."

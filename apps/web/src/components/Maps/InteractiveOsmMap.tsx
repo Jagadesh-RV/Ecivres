@@ -118,7 +118,7 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
       <div
         onClick={handleMapClick}
         style={{ height }}
-        className={`relative w-full overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#EFECE4] select-none ${
+        className={`relative w-full overflow-hidden rounded-2xl border border-border bg-secondary select-none ${
           interactive ? "cursor-crosshair" : "cursor-default"
         }`}
       >
@@ -151,7 +151,7 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
                 left: -mapState.radiusPx,
                 top: -mapState.radiusPx,
               }}
-              className="absolute rounded-full border-2 border-[#E14D2A]/60 bg-[#E14D2A]/10 pointer-events-none"
+              className="absolute rounded-full border-2 border-[#527C7A]/60 bg-[#527C7A]/10 pointer-events-none"
             />
           )}
 
@@ -172,7 +172,7 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
                 y1={500}
                 x2={500 + assignedOffset.x}
                 y2={500 + assignedOffset.y}
-                stroke="#E14D2A"
+                stroke="#527C7A"
                 strokeWidth="3"
                 strokeDasharray="6 4"
               />
@@ -184,10 +184,10 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
             style={{ left: -14, top: -28 }}
             className="absolute z-20 flex flex-col items-center pointer-events-none"
           >
-            <div className="px-2.5 py-0.5 rounded-full bg-[#141416] text-[#FAF8F4] text-[10px] font-bold shadow-md mb-0.5 whitespace-nowrap">
+            <div className="px-2.5 py-0.5 rounded-full bg-[#252B2C] text-[#F8F7F4] text-[10px] font-bold shadow-md mb-0.5 whitespace-nowrap">
               Service Pin
             </div>
-            <div className="w-4 h-4 rounded-full bg-[#E14D2A] border-2 border-white shadow-lg" />
+            <div className="w-4 h-4 rounded-full bg-[#527C7A] border-2 border-white shadow-lg" />
           </div>
 
           {/* Approximate nearby providers (pre-acceptance privacy pins) */}
@@ -199,10 +199,10 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
                 style={{ left: pos.x - 16, top: pos.y - 16 }}
                 className="absolute z-10 flex flex-col items-center pointer-events-none"
               >
-                <div className="w-8 h-8 rounded-full bg-amber-400/35 border border-amber-500 flex items-center justify-center">
-                  <div className="w-3 h-3 rounded-full bg-amber-600 border border-white shadow" />
+                <div className="w-8 h-8 rounded-full bg-[#A1845C]/30 border border-[#A1845C] flex items-center justify-center">
+                  <div className="w-3 h-3 rounded-full bg-[#96764D] border border-white shadow" />
                 </div>
-                <span className="mt-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#141416] shadow border border-[#E5DFD3] whitespace-nowrap">
+                <span className="mt-0.5 px-2 py-0.5 rounded-full bg-card/95 text-[10px] font-bold text-foreground shadow border border-border whitespace-nowrap">
                   ~{p.distanceKm?.toFixed(1)} km · ★ {p.rating?.toFixed(1)}
                 </span>
               </div>
@@ -215,21 +215,21 @@ export const InteractiveOsmMap: React.FC<InteractiveOsmMapProps> = ({
               style={{ left: assignedOffset.x - 20, top: assignedOffset.y - 26 }}
               className="absolute z-30 flex flex-col items-center pointer-events-none"
             >
-              <div className="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-bold shadow-md whitespace-nowrap mb-0.5">
+              <div className="px-2.5 py-0.5 rounded-full bg-[#21845B] text-white text-[10px] font-bold shadow-md whitespace-nowrap mb-0.5">
                 {assignedProviderPin.label}
                 {assignedProviderPin.etaMinutes ? ` · ${assignedProviderPin.etaMinutes}m` : ""}
               </div>
-              <div className="w-4 h-4 rounded-full bg-teal-500 border-2 border-white shadow-lg animate-pulse" />
+              <div className="w-4 h-4 rounded-full bg-[#26865C] border-2 border-white shadow-lg animate-pulse" />
             </div>
           )}
         </div>
 
-        <div className="absolute bottom-2 left-2 z-30 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full text-[10px] font-medium text-[#141416] border border-[#E5DFD3]">
+        <div className="absolute bottom-2 left-2 z-30 bg-card/90 backdrop-blur-xs px-2.5 py-1 rounded-full text-[10px] font-medium text-foreground border border-border">
           {interactive
             ? "Click anywhere on map to adjust service pin"
             : `Live OpenStreetMap · ${centerLat.toFixed(4)}, ${centerLng.toFixed(4)}`}
         </div>
-        <div className="absolute bottom-2 right-2 z-30 bg-white/85 px-2 py-0.5 rounded-full text-[9px] text-[#66635B] border border-[#E5DFD3]">
+        <div className="absolute bottom-2 right-2 z-30 bg-card/85 px-2 py-0.5 rounded-full text-[9px] text-muted-foreground border border-border">
           © OpenStreetMap contributors
         </div>
       </div>

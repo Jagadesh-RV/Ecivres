@@ -50,11 +50,11 @@ export const SmartOperationsView: React.FC<SmartOperationsViewProps> = ({
 
             <div className="space-y-1">
               <div className="text-2xl font-extrabold text-white">{s.uptimePercentage}% Uptime</div>
-              <div className="text-[11px] text-[#E14D2A] font-semibold">P99 Latency: {s.p99LatencyMs} ms</div>
+              <div className="text-[11px] text-role-accent font-semibold">P99 Latency: {s.p99LatencyMs} ms</div>
             </div>
 
             <div className="space-y-1 pt-2 border-t border-[#26282E]">
-              <div className="flex justify-between text-[10px] text-[#8A857B]">
+              <div className="flex justify-between text-[10px] text-muted-foreground">
                 <span>Error Budget Remaining</span>
                 <span className="font-bold text-white">{s.errorBudgetRemainingPercentage}%</span>
               </div>

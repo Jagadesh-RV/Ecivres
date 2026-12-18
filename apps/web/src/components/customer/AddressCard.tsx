@@ -19,30 +19,30 @@ interface AddressCardProps {
 
 export const AddressCard: React.FC<AddressCardProps> = ({ address, onDelete }) => {
   return (
-    <div className="bg-white rounded-xl border border-[#E5DFD3] p-5 shadow-sm space-y-3 relative">
+    <div className="bg-card rounded-xl border border-border p-5 shadow-sm space-y-3 relative">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-[#C93F1E] bg-[#FFF1ED] px-2.5 py-1 rounded-full uppercase tracking-wider">
+        <span className="text-xs font-bold text-role-deep bg-role-surface px-2.5 py-1 rounded-full uppercase tracking-wider">
           {address.label}
         </span>
         {address.isDefault && (
-          <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+          <span className="text-xs font-semibold text-[var(--status-success)] bg-[var(--status-success-soft)] px-2.5 py-1 rounded-full">
             Default Location
           </span>
         )}
       </div>
 
       <div>
-        <p className="text-sm font-bold text-[#141416]">{address.streetAddress}</p>
-        <p className="text-xs text-[#66635B] mt-0.5">
+        <p className="text-sm font-bold text-foreground">{address.streetAddress}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">
           {address.city}, {address.state} {address.postalCode}
         </p>
       </div>
 
       {onDelete && !address.isDefault && (
-        <div className="pt-2 border-t border-[#EFECE4] text-right">
+        <div className="pt-2 border-t border-divider text-right">
           <button
             onClick={() => onDelete(address.id)}
-            className="text-xs font-semibold text-red-600 hover:underline"
+            className="text-xs font-semibold text-[var(--status-error)] hover:underline"
           >
             Remove Address
           </button>

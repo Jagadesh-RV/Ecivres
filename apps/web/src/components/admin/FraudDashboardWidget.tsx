@@ -19,15 +19,15 @@ export const FraudDashboardWidget: React.FC<FraudDashboardWidgetProps> = ({
       </div>
       <div className="grid grid-cols-3 gap-4 text-center">
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">Total Flagged</p>
+          <p className="text-xs text-muted-foreground">Total Flagged</p>
           <p className="text-xl font-bold text-red-400">{totalIncidentsCount}</p>
         </div>
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">High Risk Accounts</p>
+          <p className="text-xs text-muted-foreground">High Risk Accounts</p>
           <p className="text-xl font-bold text-amber-400">{highRiskUsersCount}</p>
         </div>
         <div className="p-3 bg-[#1F2127] rounded-lg">
-          <p className="text-xs text-[#8A857B]">Payment Anomaly</p>
+          <p className="text-xs text-muted-foreground">Payment Anomaly</p>
           <p className="text-xl font-bold text-emerald-400">{anomalyRatePercent}</p>
         </div>
       </div>

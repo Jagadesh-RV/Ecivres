@@ -89,7 +89,7 @@ export default function CustomerSupportPage() {
                   className={`p-4 rounded-xl border cursor-pointer transition-all ${
                     selectedTicket?.id === t.id
                       ? "border-primary bg-primary/5 shadow-xs"
-                      : "bg-card hover:border-[#DDD6C8]"
+                      : "bg-card hover:border-border-strong"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">

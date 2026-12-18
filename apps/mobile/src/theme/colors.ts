@@ -1,28 +1,31 @@
+import { ROLE_PALETTES, STATUS_PALETTES, SURFACE_PALETTES, BRAND_PALETTE } from './tokens';
+
 export const colors = {
-  primary: '#141416', // Deep Obsidian Ink
-  primaryDark: '#0C0D10',
-  primarySoft: '#EFECE4', // Warm Alabaster Highlight
-  secondary: '#E14D2A', // Signal Vermilion Accent
-  accent: '#0D9488', // Electric Jade
-  accentSoft: '#CCFBF1',
+  brand: BRAND_PALETTE,
+  primary: ROLE_PALETTES.customer.light.accent,
+  primaryDark: ROLE_PALETTES.customer.light.accentDeep,
+  primarySoft: ROLE_PALETTES.customer.light.accentSoft,
+  secondary: BRAND_PALETTE.antiqueBrass,
+  accent: ROLE_PALETTES.customer.light.accent,
+  accentSoft: ROLE_PALETTES.customer.light.accentSoft,
 
-  background: '#F6F3EC', // Warm Bone App Canvas
-  surface: '#FFFFFF',
-  surfaceHighlight: '#EFECE4',
+  background: SURFACE_PALETTES.light.background,
+  surface: SURFACE_PALETTES.light.surface,
+  surfaceHighlight: SURFACE_PALETTES.light.surfaceSecondary,
 
-  text: '#141416',
-  textSecondary: '#44403C',
-  textMuted: '#66635B',
-  textInverse: '#FAF8F4',
+  text: SURFACE_PALETTES.light.textPrimary,
+  textSecondary: SURFACE_PALETTES.light.textSecondary,
+  textMuted: SURFACE_PALETTES.light.textMuted,
+  textInverse: SURFACE_PALETTES.light.textInverse,
 
-  border: '#E5DFD3',
-  borderStrong: '#D2C9B8',
+  border: SURFACE_PALETTES.light.borderDefault,
+  borderStrong: SURFACE_PALETTES.light.borderStrong,
 
-  error: '#D92D20',
-  danger: '#D92D20',
-  dangerSoft: '#FEF2F2',
-  success: '#0D9488',
-  warning: '#D97706',
-  warningSoft: '#FFFBEB',
-  info: '#0284C7',
+  error: STATUS_PALETTES.light.error,
+  danger: STATUS_PALETTES.light.error,
+  dangerSoft: STATUS_PALETTES.light.errorSoft,
+  success: STATUS_PALETTES.light.success,
+  warning: STATUS_PALETTES.light.warning,
+  warningSoft: STATUS_PALETTES.light.warningSoft,
+  info: STATUS_PALETTES.light.info,
 };

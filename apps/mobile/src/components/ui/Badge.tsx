@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
-import { colors, typography, spacing } from '../../theme';
+import { typography, spacing } from '../../theme';
+import { useAppTheme } from '../../stores/themeStore';
 
 export interface BadgeProps {
   label: string;
@@ -15,21 +16,23 @@ export const Badge: React.FC<BadgeProps> = ({
   size = 'md',
   style,
 }) => {
+  const { colors } = useAppTheme();
+
   const getVariantStyles = (): { bg: ViewStyle; text: TextStyle } => {
     switch (variant) {
       case 'success':
-        return { bg: { backgroundColor: '#DCFCE7' }, text: { color: '#15803D' } };
+        return { bg: { backgroundColor: colors.successSoft }, text: { color: colors.success } };
       case 'warning':
-        return { bg: { backgroundColor: '#FEF3C7' }, text: { color: '#B45309' } };
+        return { bg: { backgroundColor: colors.warningSoft }, text: { color: colors.warning } };
       case 'danger':
-        return { bg: { backgroundColor: '#FEE2E2' }, text: { color: '#B91C1C' } };
+        return { bg: { backgroundColor: colors.dangerSoft }, text: { color: colors.danger } };
       case 'info':
-        return { bg: { backgroundColor: '#E0F2FE' }, text: { color: '#0369A1' } };
+        return { bg: { backgroundColor: colors.infoSoft }, text: { color: colors.info } };
       case 'secondary':
-        return { bg: { backgroundColor: '#F3F4F6' }, text: { color: '#4B5563' } };
+        return { bg: { backgroundColor: colors.surfaceSecondary }, text: { color: colors.textSecondary } };
       case 'primary':
       default:
-        return { bg: { backgroundColor: '#EEF2FF' }, text: { color: colors.primary } };
+        return { bg: { backgroundColor: colors.primarySoft }, text: { color: colors.primary } };
     }
   };
 

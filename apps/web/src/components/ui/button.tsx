@@ -4,23 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap transition-all duration-150 outline-none select-none cursor-pointer focus-visible:ring-3 focus-visible:ring-[#E14D2A]/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap transition-all duration-150 outline-none select-none cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/35 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-[#141416] text-[#FAF8F4] shadow-sm hover:bg-[#27282D] hover:shadow-md",
+          "bg-role-accent text-role-on-accent shadow-xs hover:bg-role-strong hover:shadow-sm",
         accent:
-          "bg-[#E14D2A] text-white shadow-sm shadow-[#E14D2A]/25 hover:bg-[#C93F1E] hover:shadow-md",
+          "bg-role-accent text-role-on-accent shadow-xs hover:bg-role-strong hover:shadow-sm",
+        brand:
+          "bg-brand-ink text-brand-porcelain shadow-xs hover:opacity-90 dark:bg-brand-brass dark:text-[#141819]",
         outline:
-          "border-[#DDD6C8] bg-white text-[#141416] shadow-2xs hover:bg-[#FAF8F4] hover:border-[#C9C0AE]",
+          "border-border bg-surface text-foreground shadow-2xs hover:bg-secondary hover:border-border-strong",
         secondary:
-          "bg-[#ECE7DC] text-[#141416] hover:bg-[#E2DBCD]",
+          "bg-secondary text-foreground hover:bg-border",
         ghost:
-          "text-[#57534E] hover:bg-[#ECE7DC]/70 hover:text-[#141416]",
+          "text-text-secondary hover:bg-secondary hover:text-foreground",
         destructive:
-          "bg-red-50 text-red-700 border-red-200 hover:bg-red-100 focus-visible:border-red-400 focus-visible:ring-red-200",
-        link: "text-[#E14D2A] underline-offset-4 hover:underline",
+          "bg-[var(--status-error-soft)] text-[var(--status-error)] border-[var(--status-error)]/30 hover:opacity-90",
+        link: "text-role-accent underline-offset-4 hover:underline",
       },
       size: {
         default:

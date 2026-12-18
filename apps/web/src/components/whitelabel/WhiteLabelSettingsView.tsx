@@ -32,7 +32,7 @@ export const WhiteLabelSettingsView: React.FC<WhiteLabelSettingsViewProps> = ({
     <div className="w-full p-6 rounded-3xl bg-[#141416] border border-[#26282E] text-white space-y-6 shadow-xl">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Palette className="w-5 h-5 text-[#E14D2A]" />
+          <Palette className="w-5 h-5 text-role-accent" />
           <h3 className="text-lg font-bold">White-Label Custom Branding</h3>
         </div>
         <span className="px-3 py-1 rounded-full bg-[#E14D2A]/15 text-[#FF8A6B] text-xs font-bold">
@@ -42,27 +42,27 @@ export const WhiteLabelSettingsView: React.FC<WhiteLabelSettingsViewProps> = ({
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="text-xs text-[#8A857B] block mb-1">Partner Marketplace Brand Name</label>
+          <label className="text-xs text-muted-foreground block mb-1">Partner Marketplace Brand Name</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-[#141416] border border-[#26282E] text-sm text-white focus:outline-none focus:border-[#141416]"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#141416] border border-[#26282E] text-sm text-white focus:outline-none focus:border-role-accent"
           />
         </div>
 
         <div>
-          <label className="text-xs text-[#8A857B] block mb-1">Custom Domain Mapping</label>
+          <label className="text-xs text-muted-foreground block mb-1">Custom Domain Mapping</label>
           <input
             type="text"
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-[#141416] border border-[#26282E] text-sm text-white focus:outline-none focus:border-[#141416]"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#141416] border border-[#26282E] text-sm text-white focus:outline-none focus:border-role-accent"
           />
         </div>
 
         <div>
-          <label className="text-xs text-[#8A857B] block mb-1">Primary Theme Color Hex</label>
+          <label className="text-xs text-muted-foreground block mb-1">Primary Theme Color Hex</label>
           <div className="flex gap-2">
             <input
               type="color"
@@ -81,7 +81,7 @@ export const WhiteLabelSettingsView: React.FC<WhiteLabelSettingsViewProps> = ({
 
         <button
           type="submit"
-          className="w-full py-3 rounded-2xl bg-[#141416] hover:bg-[#E14D2A] text-white text-xs font-bold transition-all shadow-lg flex items-center justify-center gap-2"
+          className="w-full py-3 rounded-2xl bg-[#141416] hover:bg-role-accent text-white text-xs font-bold transition-all shadow-lg flex items-center justify-center gap-2"
         >
           {saved ? <Check className="w-4 h-4 text-emerald-400" /> : <Settings2 className="w-4 h-4" />}
           <span>{saved ? 'Branding Configurations Saved' : 'Save White-Label Branding'}</span>

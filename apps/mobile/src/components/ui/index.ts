@@ -9,3 +9,4 @@ export * from './SearchBar';
 export * from './Card';
 export * from './Divider';
 export * from './EmptyState';
+export * from './ThemeModeSelector';

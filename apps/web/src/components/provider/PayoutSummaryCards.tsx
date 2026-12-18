@@ -31,32 +31,32 @@ export const PayoutSummaryCards: React.FC<PayoutSummaryCardsProps> = ({
         <button
           onClick={onRequestPayout}
           disabled={availableBalance < 10}
-          className="w-full py-2.5 bg-white hover:bg-[#FFF1ED] text-[#141416] font-bold text-xs rounded-xl shadow transition-colors disabled:opacity-50"
+          className="w-full py-2.5 bg-card hover:bg-role-surface text-foreground font-bold text-xs rounded-xl shadow transition-colors disabled:opacity-50"
         >
           Request Withdrawal
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl p-6 border border-[#E5DFD3] shadow-sm space-y-2">
+      <div className="bg-card rounded-2xl p-6 border border-border shadow-sm space-y-2">
         <div className="flex justify-between items-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#66635B]">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Pending Withdrawals
           </span>
           <span className="text-xl">⏳</span>
         </div>
-        <p className="text-2xl font-bold text-amber-600">${pendingAmount.toFixed(2)}</p>
-        <p className="text-xs text-[#8A857B]">Currently processing with banking network</p>
+        <p className="text-2xl font-bold text-[var(--status-warning)]">${pendingAmount.toFixed(2)}</p>
+        <p className="text-xs text-muted-foreground">Currently processing with banking network</p>
       </div>
 
-      <div className="bg-white rounded-2xl p-6 border border-[#E5DFD3] shadow-sm space-y-2">
+      <div className="bg-card rounded-2xl p-6 border border-border shadow-sm space-y-2">
         <div className="flex justify-between items-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#66635B]">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Lifetime Paid Out
           </span>
           <span className="text-xl">🏦</span>
         </div>
         <p className="text-2xl font-bold text-emerald-600">${paidOutAmount.toFixed(2)}</p>
-        <p className="text-xs text-[#8A857B]">Total funds successfully transferred</p>
+        <p className="text-xs text-muted-foreground">Total funds successfully transferred</p>
       </div>
     </div>
   );

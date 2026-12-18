@@ -51,8 +51,8 @@ export const ProviderBusinessSuite: React.FC<ProviderBusinessSuiteProps> = ({
       {/* Header Banner */}
       <div className="flex items-center justify-between p-6 rounded-3xl bg-[#141416] border border-[#26282E] shadow-xl">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#E14D2A]">
-            <Sparkles className="w-4 h-4 text-[#E14D2A]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-role-accent">
+            <Sparkles className="w-4 h-4 text-role-accent" />
             <span>EcivreS Business Suite</span>
           </div>
           <h2 className="text-2xl font-bold text-white">Enterprise Operations Center</h2>
@@ -66,7 +66,7 @@ export const ProviderBusinessSuite: React.FC<ProviderBusinessSuiteProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all ${
                 activeTab === tab
                   ? 'bg-[#141416] text-white shadow-md'
-                  : 'text-[#8A857B] hover:text-white'
+                  : 'text-muted-foreground hover:text-white'
               }`}
             >
               {tab}
@@ -80,24 +80,24 @@ export const ProviderBusinessSuite: React.FC<ProviderBusinessSuiteProps> = ({
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-2">
-              <span className="text-xs text-[#8A857B] font-medium">Daily Earnings</span>
+              <span className="text-xs text-muted-foreground font-medium">Daily Earnings</span>
               <div className="text-2xl font-extrabold text-white">${analytics.dailyEarnings}</div>
               <div className="text-[11px] text-emerald-400 font-semibold">↑ +12% vs yesterday</div>
             </div>
             <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-2">
-              <span className="text-xs text-[#8A857B] font-medium">Weekly Earnings</span>
+              <span className="text-xs text-muted-foreground font-medium">Weekly Earnings</span>
               <div className="text-2xl font-extrabold text-white">${analytics.weeklyEarnings}</div>
               <div className="text-[11px] text-emerald-400 font-semibold">↑ +8% vs last week</div>
             </div>
             <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-2">
-              <span className="text-xs text-[#8A857B] font-medium">Monthly Revenue</span>
+              <span className="text-xs text-muted-foreground font-medium">Monthly Revenue</span>
               <div className="text-2xl font-extrabold text-white">${analytics.monthlyEarnings}</div>
-              <div className="text-[11px] text-[#8A857B]">Projected: ${analytics.revenueForecastNextMonth}</div>
+              <div className="text-[11px] text-muted-foreground">Projected: ${analytics.revenueForecastNextMonth}</div>
             </div>
             <div className="p-5 rounded-2xl bg-[#141416] border border-[#26282E] space-y-2">
-              <span className="text-xs text-[#8A857B] font-medium">Occupancy Rate</span>
-              <div className="text-2xl font-extrabold text-[#E14D2A]">{analytics.occupancyRate}%</div>
-              <div className="text-[11px] text-[#8A857B]">Cancellation: {analytics.cancellationRate}%</div>
+              <span className="text-xs text-muted-foreground font-medium">Occupancy Rate</span>
+              <div className="text-2xl font-extrabold text-role-accent">{analytics.occupancyRate}%</div>
+              <div className="text-[11px] text-muted-foreground">Cancellation: {analytics.cancellationRate}%</div>
             </div>
           </div>
 
@@ -130,7 +130,7 @@ export const ProviderBusinessSuite: React.FC<ProviderBusinessSuiteProps> = ({
               + Add Employee
             </button>
           </div>
-          <p className="text-xs text-[#8A857B]">Manage employee schedules, shift assignments, and permissions.</p>
+          <p className="text-xs text-muted-foreground">Manage employee schedules, shift assignments, and permissions.</p>
         </div>
       )}
 
@@ -143,7 +143,7 @@ export const ProviderBusinessSuite: React.FC<ProviderBusinessSuiteProps> = ({
               + Log Supply Item
             </button>
           </div>
-          <p className="text-xs text-[#8A857B]">Track stock levels, minimum reorder thresholds, and tax write-offs.</p>
+          <p className="text-xs text-muted-foreground">Track stock levels, minimum reorder thresholds, and tax write-offs.</p>
         </div>
       )}
 
@@ -156,7 +156,7 @@ export const ProviderBusinessSuite: React.FC<ProviderBusinessSuiteProps> = ({
               + Upload Work Showcase
             </button>
           </div>
-          <p className="text-xs text-[#8A857B]">Showcase high-resolution before/after transformations and verified trade licenses.</p>
+          <p className="text-xs text-muted-foreground">Showcase high-resolution before/after transformations and verified trade licenses.</p>
         </div>
       )}
     </div>

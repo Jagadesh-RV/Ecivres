@@ -61,7 +61,7 @@ export function UserNav() {
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-red-600 focus:bg-red-50 focus:text-red-600">
+        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-[var(--status-error)] focus:bg-[var(--status-error-soft)] focus:text-[var(--status-error)]">
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>

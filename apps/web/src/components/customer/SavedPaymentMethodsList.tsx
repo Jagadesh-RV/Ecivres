@@ -41,22 +41,22 @@ export const SavedPaymentMethodsList: React.FC<SavedPaymentMethodsListProps> = (
       {methods.map((pm) => (
         <div
           key={pm.id}
-          className={`bg-white rounded-xl border p-5 shadow-sm space-y-3 transition-all ${
-            pm.isDefault ? "border-[#141416] ring-2 ring-[#FAD4C8]" : "border-[#E5DFD3]"
+          className={`bg-card rounded-xl border p-5 shadow-sm space-y-3 transition-all ${
+            pm.isDefault ? "border-role-accent ring-2 ring-[#FAD4C8]" : "border-border"
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3F3C36] bg-[#EFECE4] px-2.5 py-1 rounded-md">
+            <span className="text-xs font-bold text-text-secondary bg-secondary px-2.5 py-1 rounded-md">
               {getBrandIcon(pm.brand)}
             </span>
             {pm.isDefault ? (
-              <span className="text-[10px] font-bold text-[#C93F1E] bg-[#FFF1ED] px-2.5 py-0.5 rounded-full border border-[#FAD4C8]">
+              <span className="text-[10px] font-bold text-role-deep bg-role-surface px-2.5 py-0.5 rounded-full border border-role-accent/25">
                 Default Source
               </span>
             ) : (
               <button
                 onClick={() => onSetDefault(pm.id)}
-                className="text-xs font-semibold text-[#66635B] hover:text-[#E14D2A] underline"
+                className="text-xs font-semibold text-muted-foreground hover:text-role-accent underline"
               >
                 Set as Default
               </button>
@@ -64,10 +64,10 @@ export const SavedPaymentMethodsList: React.FC<SavedPaymentMethodsListProps> = (
           </div>
 
           <div>
-            <p className="text-base font-mono font-bold text-[#141416] tracking-wider">
+            <p className="text-base font-mono font-bold text-foreground tracking-wider">
               •••• •••• •••• {pm.last4}
             </p>
-            <div className="flex justify-between items-center text-xs text-[#66635B] mt-2">
+            <div className="flex justify-between items-center text-xs text-muted-foreground mt-2">
               <span>{pm.cardholderName}</span>
               <span>
                 Exp {String(pm.expMonth).padStart(2, "0")}/{pm.expYear}
@@ -75,10 +75,10 @@ export const SavedPaymentMethodsList: React.FC<SavedPaymentMethodsListProps> = (
             </div>
           </div>
 
-          <div className="pt-2 border-t border-[#EFECE4] flex justify-end">
+          <div className="pt-2 border-t border-divider flex justify-end">
             <button
               onClick={() => onDelete(pm.id)}
-              className="text-xs font-semibold text-red-600 hover:text-red-800"
+              className="text-xs font-semibold text-[var(--status-error)] hover:text-[var(--status-error)]"
             >
               Remove Card
             </button>

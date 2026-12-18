@@ -69,26 +69,26 @@ export const NotificationBellDropdown = () => {
       <button
         onClick={handleToggle}
         aria-label="Toggle notifications"
-        className="relative h-9 w-9 inline-flex items-center justify-center text-[#57534E] hover:text-[#141416] rounded-full border border-[#E5DFD3] bg-white hover:bg-[#FAF8F4] transition-colors cursor-pointer"
+        className="relative h-9 w-9 inline-flex items-center justify-center text-text-secondary hover:text-foreground rounded-full border border-border bg-surface hover:bg-secondary transition-colors cursor-pointer"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 bg-[#E14D2A] text-white text-[10px] font-extrabold h-4.5 min-w-4.5 px-1 rounded-full flex items-center justify-center ring-2 ring-[#FAF8F4] animate-pulse tabular-nums">
+          <span className="absolute -top-1 -right-1 bg-[var(--status-error)] text-white text-[10px] font-extrabold h-4.5 min-w-4.5 px-1 rounded-full flex items-center justify-center ring-2 ring-background animate-pulse tabular-nums">
             {unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-[#E5DFD3] shadow-2xl z-50 overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#EFECE4] flex items-center justify-between bg-[#FAF8F4]">
-            <span className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#141416]">
+        <div className="absolute right-0 mt-2 w-80 bg-popover rounded-2xl border border-border shadow-2xl z-50 overflow-hidden">
+          <div className="px-4 py-3 border-b border-divider flex items-center justify-between bg-secondary">
+            <span className="text-xs font-extrabold uppercase tracking-[0.06em] text-foreground">
               Notifications
             </span>
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E14D2A] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-role-accent hover:underline cursor-pointer"
               >
                 <CheckCheck className="h-3 w-3" />
                 Mark all read
@@ -96,9 +96,9 @@ export const NotificationBellDropdown = () => {
             )}
           </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-[#EFECE4]">
+          <div className="max-h-72 overflow-y-auto divide-y divide-divider">
             {notifications.length === 0 ? (
-              <div className="p-6 text-center text-xs text-[#8A857B]">
+              <div className="p-6 text-center text-xs text-muted-foreground">
                 No notifications right now.
               </div>
             ) : (
@@ -106,19 +106,19 @@ export const NotificationBellDropdown = () => {
                 <div
                   key={item.id}
                   className={`p-3.5 transition-colors ${
-                    item.isRead ? "bg-white" : "bg-[#FFF1ED]/60"
+                    item.isRead ? "bg-surface" : "bg-role-surface"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-bold text-[#141416]">{item.title}</p>
+                    <p className="text-xs font-bold text-foreground">{item.title}</p>
                     {!item.isRead && (
-                      <span className="h-2 w-2 rounded-full bg-[#E14D2A] shrink-0 mt-1" />
+                      <span className="h-2 w-2 rounded-full bg-role-accent shrink-0 mt-1" />
                     )}
                   </div>
-                  <p className="text-[11px] text-[#66635B] mt-0.5 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-text-secondary mt-0.5 line-clamp-2 leading-relaxed">
                     {item.body}
                   </p>
-                  <span className="text-[10px] text-[#8A857B] mt-1.5 block font-mono">
+                  <span className="text-[10px] text-muted-foreground mt-1.5 block font-mono">
                     {new Date(item.createdAt).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",

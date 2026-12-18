@@ -65,21 +65,21 @@ export const CouponInput: React.FC<CouponInputProps> = ({
 
   if (applied) {
     return (
-      <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between">
+      <div className="bg-[var(--status-success-soft)] border border-[var(--status-success)]/30 rounded-xl p-3.5 flex items-center justify-between">
         <div className="flex items-center space-x-2.5">
           <span className="text-emerald-600 text-base">🏷️</span>
           <div>
             <p className="text-xs font-bold text-emerald-900">
               Code &apos;{applied.code}&apos; Applied!
             </p>
-            <p className="text-xs text-emerald-700">
+            <p className="text-xs text-[var(--status-success)]">
               Saved ${applied.discountAmount.toFixed(2)} on this booking
             </p>
           </div>
         </div>
         <button
           onClick={handleRemove}
-          className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline"
+          className="text-xs font-semibold text-[var(--status-success)] hover:text-emerald-900 underline"
         >
           Remove
         </button>
@@ -95,13 +95,13 @@ export const CouponInput: React.FC<CouponInputProps> = ({
           placeholder="Promo code (e.g. WELCOME10)"
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          className="flex-1 px-3.5 py-2 text-xs border border-[#DDD6C8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 uppercase"
+          className="flex-1 px-3.5 py-2 text-xs border border-border-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E14D2A]/25 uppercase"
         />
         <Button type="submit" disabled={isValidating || !code.trim()} size="sm">
           {isValidating ? "Validating..." : "Apply"}
         </Button>
       </form>
-      {error && <p className="text-xs text-red-600 font-medium">{error}</p>}
+      {error && <p className="text-xs text-[var(--status-error)] font-medium">{error}</p>}
     </div>
   );
 };

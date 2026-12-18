@@ -9,17 +9,20 @@ import { ProviderDetailsScreen } from '../screens/customer/ProviderDetailsScreen
 import { CustomerBookingsScreen } from '../screens/customer/CustomerBookingsScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { CustomerStackParamList } from './types';
+import { useAppTheme } from '../stores/themeStore';
 
 const Stack = createNativeStackNavigator<CustomerStackParamList>();
 
 export const CustomerNavigator = () => {
+  const { colors } = useAppTheme('customer');
+
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        headerStyle: { backgroundColor: '#FAF8F4' },
-        headerTitleStyle: { fontWeight: '800', color: '#141416' },
-        headerTintColor: '#E14D2A',
+        headerStyle: { backgroundColor: colors.surface },
+        headerTitleStyle: { fontWeight: '800', color: colors.text },
+        headerTintColor: colors.primary,
         headerShadowVisible: false,
       }}
     >

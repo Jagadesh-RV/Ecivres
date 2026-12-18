@@ -58,22 +58,22 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
   const sidebarContent = (
     <div className="flex flex-col justify-between h-full p-4">
       <div className="space-y-5">
-        <div className="px-2 py-2 flex items-center justify-between border-b border-[#26282E]">
+        <div className="px-2 py-2 flex items-center justify-between border-b border-border">
           <div className="flex items-center gap-2.5">
-            <span className="h-8 w-8 rounded-xl bg-[#E14D2A] text-white flex items-center justify-center font-black text-xs">
+            <span className="h-8 w-8 rounded-xl bg-role-accent text-role-on-accent flex items-center justify-center font-black text-xs">
               E
             </span>
             <div>
-              <h2 className="text-xs font-extrabold text-[#FAF8F4] uppercase tracking-[0.08em] leading-none">
+              <h2 className="text-xs font-extrabold text-foreground uppercase tracking-[0.08em] leading-none">
                 EcivreS Pro
               </h2>
-              <span className="text-[10px] text-[#FF8A6B] font-semibold">Partner Workspace</span>
+              <span className="text-[10px] text-role-accent font-semibold">Partner · Sage &amp; Moss</span>
             </div>
           </div>
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
-              className="md:hidden text-[#A19E95] hover:text-white p-1"
+              className="md:hidden text-muted-foreground hover:text-foreground p-1"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -92,26 +92,26 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
                 onClick={onCloseMobile}
                 className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? "bg-[#E14D2A] text-white font-semibold shadow-sm"
+                    ? "bg-role-accent text-role-on-accent font-semibold shadow-xs"
                     : item.highlight
-                      ? "bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20"
-                      : "text-[#C5C1B8] hover:bg-[#1E2026] hover:text-white"
+                      ? "bg-role-surface text-role-deep border border-role-accent/25 hover:bg-role-soft"
+                      : "text-text-secondary hover:bg-secondary hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
                     className={`h-4 w-4 shrink-0 ${
                       isActive
-                        ? "text-white"
+                        ? "text-role-on-accent"
                         : item.highlight
-                          ? "text-amber-400"
-                          : "text-[#8A857B] group-hover:text-white"
+                          ? "text-role-accent"
+                          : "text-muted-foreground group-hover:text-foreground"
                     }`}
                   />
                   <span>{item.label}</span>
                 </div>
                 {item.badge !== undefined && (
-                  <span className="bg-amber-400 text-[#141416] text-[11px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-[var(--status-warning-soft)] text-[var(--status-warning)] text-[11px] font-bold px-2 py-0.5 rounded-full">
                     {item.badge}
                   </span>
                 )}
@@ -121,11 +121,11 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
         </nav>
       </div>
 
-      <div className="p-3.5 bg-[#1B1D22] rounded-2xl border border-[#2A2C34] mt-6 flex items-start gap-2.5">
-        <ShieldCheck className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+      <div className="p-3.5 bg-secondary rounded-2xl border border-border mt-6 flex items-start gap-2.5">
+        <ShieldCheck className="h-4 w-4 text-[var(--status-success)] shrink-0 mt-0.5" />
         <div>
-          <p className="text-xs text-[#FAF8F4] font-semibold">Partner Dispatch Suite</p>
-          <p className="text-[11px] text-[#A19E95] mt-0.5">Live GPS & Instant Payouts</p>
+          <p className="text-xs text-foreground font-semibold">Partner Dispatch Suite</p>
+          <p className="text-[11px] text-muted-foreground mt-0.5">Live GPS &amp; Instant Payouts</p>
         </div>
       </div>
     </div>
@@ -133,17 +133,17 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
 
   return (
     <>
-      <aside className="hidden md:flex flex-col w-64 bg-[#121316] text-white border-r border-[#26282E] shrink-0 min-h-[calc(100vh-65px)]">
+      <aside className="hidden md:flex flex-col w-64 bg-sidebar text-sidebar-foreground border-r border-sidebar-border shrink-0 min-h-[calc(100vh-65px)]">
         {sidebarContent}
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#141819]/60 backdrop-blur-xs transition-opacity"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 w-72 max-w-[82vw] bg-[#121316] text-white h-full shadow-2xl flex flex-col">
+          <aside className="relative z-10 w-72 max-w-[82vw] bg-sidebar text-sidebar-foreground h-full shadow-2xl flex flex-col">
             {sidebarContent}
           </aside>
         </div>
