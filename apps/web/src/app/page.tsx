@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { EcivreSLogo } from "@/components/brand/EcivreSLogo";
 import {
   ArrowRight,
   Calendar,
@@ -36,6 +37,10 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
+              <div className="flex justify-center lg:justify-start">
+                <EcivreSLogo variant="full" size="lg" />
+              </div>
+
               <div className="inline-flex items-center gap-2 rounded-full bg-surface border border-border px-4 py-1.5 text-xs font-bold text-foreground shadow-2xs">
                 <span className="h-2 w-2 rounded-full bg-brand-brass animate-pulse" />
                 PORCELAIN &amp; INK · 1 KM → 40 KM SMART DISPATCH

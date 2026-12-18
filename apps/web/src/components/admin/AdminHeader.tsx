@@ -4,6 +4,7 @@ import React from "react";
 import { Menu, ShieldCheck, LogOut } from "lucide-react";
 import { useAuthStore } from "../../stores/auth-store";
 import { ThemeToggle } from "../ui/ThemeToggle";
+import { EcivreSEmblemSvg } from "../brand/EcivreSLogo";
 
 interface AdminHeaderProps {
   onToggleMobileMenu?: () => void;
@@ -25,7 +26,8 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({ onToggleMobileMenu }) 
           </button>
         )}
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-xl bg-role-soft border border-role-accent/30 flex items-center justify-center">
+          <EcivreSEmblemSvg size={30} appIcon className="md:hidden" />
+          <div className="hidden md:flex h-8 w-8 rounded-xl bg-role-soft border border-role-accent/30 items-center justify-center">
             <ShieldCheck className="h-4 w-4 text-role-accent" />
           </div>
           <div>

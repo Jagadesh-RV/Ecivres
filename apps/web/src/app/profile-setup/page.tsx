@@ -12,6 +12,7 @@ import { useAuthStore } from "../../stores/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { EcivreSLogo } from "@/components/brand/EcivreSLogo";
 
 function ProfileSetupForm() {
   const router = useRouter();
@@ -68,10 +69,13 @@ function ProfileSetupForm() {
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center p-4 sm:p-8 hero-mesh">
       <div className="w-full max-w-xl rounded-3xl bg-card border border-border shadow-xl shadow-black/5 p-7 sm:p-10 space-y-6">
-        <div className="space-y-1.5 text-center sm:text-left">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-brass bg-secondary border border-border px-3 py-1 rounded-full">
-            <Sparkles className="h-3.5 w-3.5" /> Account Onboarding
-          </span>
+        <div className="space-y-3 text-center sm:text-left">
+          <EcivreSLogo variant="compact" size="sm" subtitle="Discover · Connect · Trade" className="mx-auto sm:mx-0" />
+          <div className="block">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-brass bg-secondary border border-border px-3 py-1 rounded-full">
+              <Sparkles className="h-3.5 w-3.5" /> Account Onboarding
+            </span>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
             Complete Your Workspace Profile
           </h1>

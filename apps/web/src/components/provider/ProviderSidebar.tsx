@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { EcivreSLogo } from "../brand/EcivreSLogo";
 
 export interface ProviderNavItem {
   label: string;
@@ -59,17 +60,7 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
     <div className="flex flex-col justify-between h-full p-4">
       <div className="space-y-5">
         <div className="px-2 py-2 flex items-center justify-between border-b border-border">
-          <div className="flex items-center gap-2.5">
-            <span className="h-8 w-8 rounded-xl bg-role-accent text-role-on-accent flex items-center justify-center font-black text-xs">
-              E
-            </span>
-            <div>
-              <h2 className="text-xs font-extrabold text-foreground uppercase tracking-[0.08em] leading-none">
-                EcivreS Pro
-              </h2>
-              <span className="text-[10px] text-role-accent font-semibold">Partner · Sage &amp; Moss</span>
-            </div>
-          </div>
+          <EcivreSLogo variant="compact" size="xs" subtitle="Partner · Sage & Moss" />
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
