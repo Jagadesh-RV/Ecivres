@@ -45,6 +45,10 @@ export const ServiceDetailsScreen = () => {
   const [latitude, setLatitude] = useState<number | undefined>(undefined);
   const [longitude, setLongitude] = useState<number | undefined>(undefined);
   const [paymentMethod, setPaymentMethod] = useState<'ONLINE' | 'CASH'>('ONLINE');
+  const [repeatFrequency, setRepeatFrequency] = useState<'ONE_TIME' | 'WEEKLY' | 'BIWEEKLY' | 'MONTHLY'>('ONE_TIME');
+  const [repeatCount, setRepeatCount] = useState(3);
+  const [addressQuery, setAddressQuery] = useState('');
+  const [searchingAddress, setSearchingAddress] = useState(false);
   const [locating, setLocating] = useState(false);
   const [bookingLoading, setBookingLoading] = useState(false);
 
@@ -158,7 +162,7 @@ export const ServiceDetailsScreen = () => {
 
     try {
       setBookingLoading(true);
-      await bookingService.createBooking({
+      const basePayload = {
         serviceId,
         scheduledAt: parsedDate.toISOString(),
         problemDescription: problemDescription.trim(),
@@ -169,10 +173,22 @@ export const ServiceDetailsScreen = () => {
         ...(latitude !== undefined && longitude !== undefined ? { latitude, longitude } : {}),
         ...(selectedAddressId ? { addressId: selectedAddressId } : {}),
         paymentMethod,
-      } as any);
-      Alert.alert('Success', 'Scheduled booking submitted with problem details and location!', [
-        { text: 'OK', onPress: () => navigation.goBack() },
-      ]);
+      };
+      if (repeatFrequency === 'ONE_TIME') {
+        await bookingService.createBooking(basePayload as any);
+        Alert.alert('Success', 'Scheduled booking submitted with problem details and location!', [
+          { text: 'OK', onPress: () => navigation.goBack() },
+        ]);
+      } else {
+        await client.post('/bookings/recurring', {
+          ...basePayload,
+          frequency: repeatFrequency,
+          occurrences: repeatCount,
+        });
+        Alert.alert('Success', `${repeatCount} ${repeatFrequency.toLowerCase()} bookings scheduled!`, [
+          { text: 'OK', onPress: () => navigation.goBack() },
+        ]);
+      }
     } catch (err: any) {
       Alert.alert('Booking Failed', err.response?.data?.message || err.message);
     } finally {
@@ -339,6 +355,47 @@ export const ServiceDetailsScreen = () => {
           </ScrollView>
         )}
 
+        <View style={styles.inlineRow}>
+          <TextInput
+            style={[styles.input, { flex: 1, marginBottom: 0, borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
+            placeholder="Search street, area, or city on OpenStreetMap"
+            placeholderTextColor={colors.textMuted}
+            value={addressQuery}
+            onChangeText={setAddressQuery}
+          />
+          <TouchableOpacity
+            style={[styles.smallBtn, { backgroundColor: colors.primarySoft, borderColor: colors.primary }]}
+            disabled={searchingAddress}
+            onPress={async () => {
+              const q = addressQuery.trim();
+              if (!q) return;
+              setSearchingAddress(true);
+              try {
+                const resp = await fetch(
+                  `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`,
+                );
+                const items = resp.ok ? await resp.json() : [];
+                if (Array.isArray(items) && items[0]) {
+                  setLatitude(Number(parseFloat(items[0].lat).toFixed(6)));
+                  setLongitude(Number(parseFloat(items[0].lon).toFixed(6)));
+                  setSelectedAddressId(undefined);
+                  if (items[0].display_name) setServiceAddress(items[0].display_name);
+                } else {
+                  Alert.alert('Not found', 'Try a nearby street, junction, or city.');
+                }
+              } catch {
+                Alert.alert('Map Lookup Unavailable', 'Enter your street address manually below.');
+              } finally {
+                setSearchingAddress(false);
+              }
+            }}
+          >
+            <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 12 }}>
+              {searchingAddress ? '...' : 'Pin'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         <TextInput
           style={[styles.input, { borderColor: colors.border, backgroundColor: colors.background, color: colors.text }]}
           placeholder="Door no., street name, area, city, postal code"
@@ -369,7 +426,55 @@ export const ServiceDetailsScreen = () => {
           </Text>
         )}
 
-        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Payment Preference</Text>
+        <Text style={[styles.fieldLabel, { color: colors.textSecondary, marginTop: 10 }]}>Repeat Schedule</Text>
+        <View style={styles.inlineRow}>
+          {(['ONE_TIME', 'WEEKLY', 'BIWEEKLY', 'MONTHLY'] as const).map((freq) => {
+            const active = repeatFrequency === freq;
+            return (
+              <TouchableOpacity
+                key={freq}
+                onPress={() => setRepeatFrequency(freq)}
+                style={[
+                  styles.payChip,
+                  {
+                    backgroundColor: active ? colors.primary : colors.surfaceSecondary,
+                    borderColor: active ? colors.primary : colors.border,
+                  },
+                ]}
+              >
+                <Text style={{ color: active ? colors.onPrimary : colors.text, fontSize: 11, fontWeight: '700' }}>
+                  {freq === 'ONE_TIME' ? 'Once' : freq === 'WEEKLY' ? 'Weekly' : freq === 'BIWEEKLY' ? 'Bi-weekly' : 'Monthly'}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+        {repeatFrequency !== 'ONE_TIME' && (
+          <View style={styles.inlineRow}>
+            {[2, 3, 4, 6].map((cnt) => {
+              const active = repeatCount === cnt;
+              return (
+                <TouchableOpacity
+                  key={cnt}
+                  onPress={() => setRepeatCount(cnt)}
+                  style={[
+                    styles.smallBtn,
+                    {
+                      backgroundColor: active ? colors.primary : colors.surfaceSecondary,
+                      borderColor: active ? colors.primary : colors.border,
+                    },
+                  ]}
+                >
+                  <Text style={{ color: active ? colors.onPrimary : colors.text, fontSize: 11, fontWeight: '700' }}>
+                    {cnt} visits
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        )}
+
+        <Text style={[styles.fieldLabel, { color: colors.textSecondary, marginTop: 10 }]}>Payment Preference</Text>
         <View style={styles.inlineRow}>
           {(['ONLINE', 'CASH'] as const).map((method) => {
             const active = paymentMethod === method;
