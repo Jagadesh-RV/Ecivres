@@ -5,6 +5,10 @@ import { ProviderInstantDispatchScreen } from '../screens/provider/ProviderInsta
 import { ProviderBookingsScreen } from '../screens/provider/ProviderBookingsScreen';
 import { ProviderServicesScreen } from '../screens/provider/ProviderServicesScreen';
 import { ProviderServiceFormScreen } from '../screens/provider/ProviderServiceFormScreen';
+import { ProviderAvailabilityScreen } from '../screens/provider/ProviderAvailabilityScreen';
+import { ProviderEarningsScreen } from '../screens/provider/ProviderEarningsScreen';
+import { ProviderPayoutScreen } from '../screens/provider/ProviderPayoutScreen';
+import { EditProfileScreen } from '../screens/profile/EditProfileScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { ProviderStackParamList } from './types';
 import { useAppTheme } from '../stores/themeStore';
@@ -26,11 +30,15 @@ export const ProviderNavigator = () => {
         headerRight: () => <EcivreSEmblemSvg size={28} appIcon />,
       }}
     >
-      <Stack.Screen name="ProviderDashboard" component={ProviderDashboard} options={{ title: 'Provider Dashboard' }} />
+      <Stack.Screen name="ProviderDashboard" component={ProviderDashboard} options={{ title: 'Provider Workspace' }} />
       <Stack.Screen name="ProviderInstantDispatch" component={ProviderInstantDispatchScreen} options={{ title: 'Instant Dispatch' }} />
-      <Stack.Screen name="ProviderBookings" component={ProviderBookingsScreen} options={{ title: 'Manage Bookings' }} />
-      <Stack.Screen name="ProviderServices" component={ProviderServicesScreen} options={{ title: 'Manage Services' }} />
-      <Stack.Screen name="ProviderServiceForm" component={ProviderServiceFormScreen} options={{ title: 'Service Details' }} />
+      <Stack.Screen name="ProviderBookings" component={ProviderBookingsScreen} options={{ title: 'Client Bookings' }} />
+      <Stack.Screen name="ProviderServices" component={ProviderServicesScreen} options={{ title: 'My Services' }} />
+      <Stack.Screen name="ProviderServiceForm" component={ProviderServiceFormScreen} options={{ title: 'Publish / Edit Service' }} />
+      <Stack.Screen name="ProviderAvailability" component={ProviderAvailabilityScreen} options={{ title: 'Operating Hours' }} />
+      <Stack.Screen name="ProviderEarnings" component={ProviderEarningsScreen} options={{ title: 'Revenue & Earnings' }} />
+      <Stack.Screen name="ProviderPayouts" component={ProviderPayoutScreen} options={{ title: 'Payouts' }} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: 'Partner Profile' }} />
       <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
     </Stack.Navigator>
   );

@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, RefreshControl, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { ScreenContainer, Card, Badge, ThemeModeSelector } from '../../components/ui';
 import { EcivreSEmblemSvg } from '../../components/brand/EcivreSLogo';
 import { typography, spacing } from '../../theme';
 import { useAppTheme } from '../../stores/themeStore';
+import { useAuthStore } from '../../stores/authStore';
 import client from '../../services/api/client';
 
 export const AdminHomeScreen = () => {
   const { colors } = useAppTheme('admin');
+  const logout = useAuthStore((state) => state.logout);
+  const navigation = useNavigation<any>();
   const [stats, setStats] = useState<any>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -65,6 +69,27 @@ export const AdminHomeScreen = () => {
             </Card>
           </View>
         )}
+
+        <View style={styles.actionsRow}>
+          <TouchableOpacity
+            style={[styles.navBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            onPress={() => navigation.navigate('AdminOverview')}
+          >
+            <Text style={[styles.navBtnText, { color: colors.text }]}>Platform Telemetry</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.navBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            onPress={() => navigation.navigate('Notifications')}
+          >
+            <Text style={[styles.navBtnText, { color: colors.text }]}>System Alerts</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.navBtn, { backgroundColor: colors.dangerSoft, borderColor: colors.danger }]}
+            onPress={logout}
+          >
+            <Text style={[styles.navBtnText, { color: colors.danger }]}>Sign Out</Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </ScreenContainer>
   );
@@ -107,5 +132,19 @@ const styles = StyleSheet.create({
   cardDesc: {
     fontFamily: typography.fontFamily.regular,
     fontSize: typography.fontSize.xs,
+  },
+  actionsRow: {
+    gap: spacing.sm,
+    paddingBottom: spacing.xl,
+  },
+  navBtn: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  navBtnText: {
+    fontWeight: '700',
+    fontSize: 14,
   },
 });

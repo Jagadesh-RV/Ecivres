@@ -7,6 +7,13 @@ export type CustomerStackParamList = {
   ProviderDetails: { providerId: string };
   CustomerBookings: undefined;
   Notifications: undefined;
+  CustomerFavorites: undefined;
+  CustomerAddresses: undefined;
+  CustomerPaymentMethods: undefined;
+  CustomerCoupons: undefined;
+  CustomerSettings: undefined;
+  EditProfile: undefined;
+  ReferralInvite: undefined;
 };
 
 export type ProviderStackParamList = {
@@ -16,5 +23,16 @@ export type ProviderStackParamList = {
   ProviderBookings: undefined;
   ProviderServices: undefined;
   ProviderServiceForm: { serviceId?: string };
+  ProviderAvailability: undefined;
+  ProviderEarnings: undefined;
+  ProviderPayouts: undefined;
+  EditProfile: undefined;
   Notifications: undefined;
+};
+
+export type AdminStackParamList = {
+  AdminHome: undefined;
+  AdminOverview: undefined;
+  Notifications: undefined;
+  CustomerSettings: undefined;
 };
