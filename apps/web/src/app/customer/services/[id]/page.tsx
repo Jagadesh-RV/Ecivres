@@ -24,6 +24,7 @@ import { Button } from "../../../../components/ui/button";
 import { RatingStars } from "../../../../components/ui/RatingStars";
 import { PageSkeleton } from "../../../../components/ui/page-header";
 import { InteractiveOsmMap } from "../../../../components/Maps/InteractiveOsmMap";
+import { PlacesAutocompleteInput } from "../../../../components/Maps/PlacesAutocompleteInput";
 
 async function compressImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -557,16 +558,24 @@ export default function ServiceDetailsPage({ params }: { params: Promise<{ id: s
               </div>
             )}
 
-            <div className="flex gap-2">
-              <input
-                type="text"
+            <div className="flex flex-col sm:flex-row gap-2">
+              <PlacesAutocompleteInput
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search area, street, or city on map..."
-                className="flex-1 h-9 px-3.5 text-xs text-foreground border border-border-strong bg-card rounded-xl focus:outline-none focus:border-role-accent"
+                onChangeText={setSearchQuery}
+                placeholder="Type street, area, or landmark for live suggestions..."
+                onSelectPlace={(place) => {
+                  setSearchQuery(place.description);
+                  setServiceAddress(place.description);
+                  if (typeof place.latitude === "number" && typeof place.longitude === "number") {
+                    setLatitude(place.latitude);
+                    setLongitude(place.longitude);
+                    setHasCustomPin(true);
+                    setSelectedAddressId(undefined);
+                  }
+                }}
               />
-              <Button type="button" variant="outline" size="sm" onClick={handleSearchLocation} disabled={isLocating}>
-                <Search className="h-3.5 w-3.5" /> Search Map
+              <Button type="button" variant="outline" size="sm" onClick={handleSearchLocation} disabled={isLocating} className="shrink-0 h-10">
+                <Search className="h-3.5 w-3.5" /> Pin Area
               </Button>
             </div>
 
