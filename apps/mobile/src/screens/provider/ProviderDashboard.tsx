@@ -167,6 +167,17 @@ export const ProviderDashboard = () => {
                 <Text style={[styles.bookingCustomer, { color: colors.textSecondary }]}>
                   Customer: {booking.customer?.email}
                 </Text>
+                {booking.problemDescription ? (
+                  <Text style={[styles.bookingTime, { color: colors.textSecondary }]}>
+                    Problem: {booking.problemDescription}
+                  </Text>
+                ) : null}
+                {booking.serviceAddress ? (
+                  <Text style={[styles.bookingTime, { color: colors.textMuted }]}>
+                    Location: {booking.serviceAddress}
+                    {booking.landmark ? ` • ${booking.landmark}` : ''}
+                  </Text>
+                ) : null}
               </View>
               <View style={styles.actionContainer}>
                 <TouchableOpacity
