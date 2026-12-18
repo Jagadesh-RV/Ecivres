@@ -304,9 +304,11 @@ export const CustomerInstantBookingScreen = () => {
                   key={addr.id}
                   style={styles.chip}
                   onPress={() => {
-                    setManualLocation({ latitude: addr.latitude, longitude: addr.longitude });
-                    setFormattedAddress(addr.addressLine || addr.formattedAddress);
-                    setLandmark(addr.landmark || '');
+                    if (typeof addr.latitude === 'number' && typeof addr.longitude === 'number' && (addr.latitude !== 0 || addr.longitude !== 0)) {
+                      setManualLocation({ latitude: addr.latitude, longitude: addr.longitude });
+                    }
+                    setFormattedAddress(addr.addressLine || addr.streetAddress || addr.formattedAddress || '');
+                    setLandmark(addr.landmark || addr.state || '');
                   }}
                 >
                   <Text style={styles.chipText}>{addr.label}</Text>

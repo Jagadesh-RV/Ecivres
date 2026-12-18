@@ -602,10 +602,12 @@ export default function CustomerInstantBookingPage() {
                       key={addr.id}
                       type="button"
                       onClick={() => {
-                        setLatitude(addr.latitude);
-                        setLongitude(addr.longitude);
-                        setCustomerAddress(addr.addressLine);
-                        setLandmark(addr.landmark || "");
+                        if (typeof addr.latitude === "number" && typeof addr.longitude === "number" && (addr.latitude !== 0 || addr.longitude !== 0)) {
+                          setLatitude(addr.latitude);
+                          setLongitude(addr.longitude);
+                        }
+                        setCustomerAddress(addr.addressLine || addr.streetAddress || "");
+                        setLandmark(addr.landmark || addr.state || "");
                       }}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-secondary hover:border-role-accent hover:bg-card text-xs font-semibold text-foreground transition-all cursor-pointer"
                     >
