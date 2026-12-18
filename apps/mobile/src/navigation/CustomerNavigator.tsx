@@ -8,6 +8,13 @@ import { ServiceDetailsScreen } from '../screens/customer/ServiceDetailsScreen';
 import { ProviderDetailsScreen } from '../screens/customer/ProviderDetailsScreen';
 import { CustomerBookingsScreen } from '../screens/customer/CustomerBookingsScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
+import { CustomerFavoritesScreen } from '../screens/customer/CustomerFavoritesScreen';
+import { CustomerAddressesScreen } from '../screens/customer/CustomerAddressesScreen';
+import { CustomerPaymentMethodsScreen } from '../screens/customer/CustomerPaymentMethodsScreen';
+import { CustomerCouponsScreen } from '../screens/customer/CustomerCouponsScreen';
+import { CustomerSettingsScreen } from '../screens/customer/CustomerSettingsScreen';
+import { EditProfileScreen } from '../screens/profile/EditProfileScreen';
+import { ReferralInviteScreen } from '../screens/growth/ReferralInviteScreen';
 import { CustomerStackParamList } from './types';
 import { useAppTheme } from '../stores/themeStore';
 import { EcivreSEmblemSvg } from '../components/brand/EcivreSLogo';
@@ -28,14 +35,21 @@ export const CustomerNavigator = () => {
         headerRight: () => <EcivreSEmblemSvg size={28} appIcon />,
       }}
     >
-      <Stack.Screen name="CustomerDashboard" component={CustomerDashboard} options={{ title: 'Dashboard' }} />
+      <Stack.Screen name="CustomerDashboard" component={CustomerDashboard} options={{ title: 'Customer Workspace' }} />
       <Stack.Screen name="CustomerInstantBooking" component={CustomerInstantBookingScreen} options={{ title: 'Book Instantly' }} />
       <Stack.Screen name="CategoryList" component={CategoryListScreen} options={{ title: 'Categories' }} />
-      <Stack.Screen name="ServiceList" component={ServiceListScreen} options={{ title: 'Services' }} />
+      <Stack.Screen name="ServiceList" component={ServiceListScreen} options={{ title: 'Schedule a Service' }} />
       <Stack.Screen name="ServiceDetails" component={ServiceDetailsScreen} options={{ title: 'Service Details' }} />
-      <Stack.Screen name="ProviderDetails" component={ProviderDetailsScreen} options={{ title: 'Provider Details' }} />
+      <Stack.Screen name="ProviderDetails" component={ProviderDetailsScreen} options={{ title: 'Provider Profile' }} />
       <Stack.Screen name="CustomerBookings" component={CustomerBookingsScreen} options={{ title: 'My Bookings' }} />
       <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
+      <Stack.Screen name="CustomerFavorites" component={CustomerFavoritesScreen} options={{ title: 'Saved Favorites' }} />
+      <Stack.Screen name="CustomerAddresses" component={CustomerAddressesScreen} options={{ title: 'Saved Addresses' }} />
+      <Stack.Screen name="CustomerPaymentMethods" component={CustomerPaymentMethodsScreen} options={{ title: 'Payment Methods' }} />
+      <Stack.Screen name="CustomerCoupons" component={CustomerCouponsScreen} options={{ title: 'Active Coupons' }} />
+      <Stack.Screen name="CustomerSettings" component={CustomerSettingsScreen} options={{ title: 'Account Settings' }} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: 'Edit Profile' }} />
+      <Stack.Screen name="ReferralInvite" component={ReferralInviteScreen} options={{ title: 'Invite & Earn' }} />
     </Stack.Navigator>
   );
 };
