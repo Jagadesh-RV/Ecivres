@@ -51,6 +51,7 @@ export const ProviderSidebar: React.FC<ProviderSidebarProps> = ({
     { label: "My Services", href: "/provider/services", icon: Wrench },
     { label: "Operating Hours", href: "/provider/availability", icon: Clock },
     { label: "Revenue & Payouts", href: "/provider/earnings", icon: Wallet },
+    { label: "KYC Verification", href: "/provider/kyc", icon: ShieldCheck },
     { label: "Client Reviews", href: "/provider/reviews", icon: Star },
     { label: "Partner Support", href: "/provider/support", icon: LifeBuoy },
     { label: "Add New Service", href: "/provider/services/create", icon: PlusCircle },

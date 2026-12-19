@@ -2,6 +2,7 @@
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PriorityDispatchService } from './services/priority-dispatch.service';
 import { DispatchSosDto } from './dto/dispatch-sos.dto';
 
@@ -14,8 +15,19 @@ export class EmergencySosController {
 
   @Post('dispatch')
   @ApiOperation({ summary: 'Dispatch rapid priority SOS emergency booking' })
-  async dispatchSos(@Body() dto: DispatchSosDto) {
-    return this.dispatchService.dispatchSos(dto.customerId, dto.serviceCategory, dto.latitude, dto.longitude);
+  async dispatchSos(@CurrentUser() user: any, @Body() dto: DispatchSosDto) {
+    return this.dispatchService.dispatchSos(
+      dto.customerId || user?.id || 'customer',
+      dto.serviceCategory,
+      dto.latitude,
+      dto.longitude,
+    );
+  }
+
+  @Get('active')
+  @ApiOperation({ summary: 'List active emergency SOS dispatch incidents' })
+  async listActive() {
+    return this.dispatchService.listActiveSos();
   }
 
   @Get(':id/tracking')

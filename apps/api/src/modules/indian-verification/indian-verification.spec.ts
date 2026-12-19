@@ -37,7 +37,7 @@ describe('IndianVerificationService', () => {
   });
 
   it('should validate PAN card format', async () => {
-    mockPrisma.indianVerificationRecord.update.mockResolvedValue({
+    mockPrisma.indianVerificationRecord.upsert.mockResolvedValue({
       providerId: 'prov_1',
       panNumber: 'ABCDE1234F',
       verificationStatus: 'PAN_VERIFIED',

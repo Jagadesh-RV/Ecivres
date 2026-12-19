@@ -28,6 +28,12 @@ export class IndianVerificationController {
     return this.verificationService.verifyGstin(body.providerId, body.gstin);
   }
 
+  @Post('verify-license')
+  @ApiOperation({ summary: 'Submit provider trade or municipal business license number' })
+  async verifyLicense(@Body() body: { providerId: string; licenseNumber: string }) {
+    return this.verificationService.verifyBusinessLicense(body.providerId, body.licenseNumber);
+  }
+
   @Get('status/:providerId')
   @ApiOperation({ summary: 'Get provider verification status summary' })
   async getStatus(@Param('providerId') providerId: string) {

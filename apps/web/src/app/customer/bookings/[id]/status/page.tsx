@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, FileText, Printer } from "lucide-react";
+import { ArrowLeft, FileText, Printer, ShieldAlert } from "lucide-react";
+import { toast } from "sonner";
 import { client } from "../../../../../lib/axios";
 import { Button } from "../../../../../components/ui/button";
 import { PageHeader, PageSkeleton } from "../../../../../components/ui/page-header";
@@ -16,6 +17,8 @@ export default function CustomerBookingStatusPage() {
 
   const [booking, setBooking] = useState<any>(null);
   const [invoice, setInvoice] = useState<any>(null);
+  const [sosRecord, setSosRecord] = useState<any>(null);
+  const [triggeringSos, setTriggeringSos] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -55,16 +58,50 @@ export default function CustomerBookingStatusPage() {
     );
   }
 
+  const handleEmergencySos = async () => {
+    setTriggeringSos(true);
+    try {
+      const res = await client.post("/emergency-sos/dispatch", {
+        customerId: booking.customerId || "customer",
+        serviceCategory: booking.service?.category?.name || booking.service?.name || "Safety Assistance",
+        latitude: typeof booking.customerLat === "number" ? booking.customerLat : 12.9716,
+        longitude: typeof booking.customerLng === "number" ? booking.customerLng : 77.5946,
+      });
+      setSosRecord(res.data);
+      toast.success(`Safety SOS alert ${res.data?.sosId || "dispatched"}! Operations team notified.`);
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || "Failed to dispatch Safety SOS");
+    } finally {
+      setTriggeringSos(false);
+    }
+  };
+
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => router.push("/customer/bookings")}
-        className="-ml-2"
-      >
-        <ArrowLeft className="h-4 w-4" /> Back to My Bookings
-      </Button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => router.push("/customer/bookings")}
+          className="-ml-2"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to My Bookings
+        </Button>
+
+        {booking.status !== "CANCELLED" && (
+          <Button
+            type="button"
+            variant="destructive"
+            size="sm"
+            onClick={handleEmergencySos}
+            disabled={triggeringSos}
+            className="rounded-full"
+          >
+            <ShieldAlert className="h-4 w-4" />
+            {triggeringSos ? "Dispatching SOS..." : sosRecord ? `SOS Active (${sosRecord.sosId})` : "Safety SOS"}
+          </Button>
+        )}
+      </div>
 
       <PageHeader
         badge="Reservation Telemetry"

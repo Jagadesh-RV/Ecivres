@@ -9,7 +9,9 @@ export class PriorityDispatchService {
 
   async dispatchSos(customerId: string, serviceCategory: string, latitude: number, longitude: number) {
     const sosId = `sos_${Date.now()}`;
-    this.logger.warn(`EMERGENCY SOS DISPATCH TRIGGERED ${sosId} for category ${serviceCategory} at (${latitude}, ${longitude})`);
+    this.logger.warn(
+      `EMERGENCY SOS DISPATCH TRIGGERED ${sosId} for category ${serviceCategory} at (${latitude}, ${longitude})`,
+    );
     return this.prisma.emergencySosBooking.create({
       data: {
         sosId,
@@ -23,15 +25,28 @@ export class PriorityDispatchService {
     });
   }
 
+  async listActiveSos() {
+    if (!(this.prisma as any).emergencySosBooking?.findMany) {
+      return [];
+    }
+    return this.prisma.emergencySosBooking.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 25,
+    });
+  }
+
   async trackResponder(sosId: string) {
     this.logger.log(`Fetching live responder geolocation tracking for SOS ${sosId}`);
+    const record = (this.prisma as any).emergencySosBooking?.findUnique
+      ? await this.prisma.emergencySosBooking.findUnique({ where: { sosId } }).catch(() => null)
+      : null;
     return {
       sosId,
-      status: 'EN_ROUTE',
+      status: record?.status || 'EN_ROUTE',
       responderId: 'resp_speedy_101',
       etaSeconds: 180,
-      currentLatitude: 37.7750,
-      currentLongitude: -122.4190,
+      currentLatitude: record?.latitude ?? 37.775,
+      currentLongitude: record?.longitude ?? -122.419,
     };
   }
 }
