@@ -16,6 +16,8 @@ import {
   Receipt,
   FileSearch,
   Settings,
+  LifeBuoy,
+  Briefcase,
   X,
 } from "lucide-react";
 import { EcivreSLogo } from "../brand/EcivreSLogo";
@@ -54,6 +56,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     { label: "Promotions & Coupons", href: "/admin/coupons", icon: Ticket },
     { label: "Review Moderation", href: "/admin/reviews", icon: ShieldAlert },
     { label: "Disputes & Support", href: "/admin/disputes", icon: Scale },
+    { label: "Operations Queue", href: "/ops", icon: LifeBuoy },
+    { label: "Enterprise B2B", href: "/enterprise", icon: Briefcase },
     { label: "Revenue & Analytics", href: "/admin/analytics", icon: BarChart3 },
     { label: "Transaction Ledger", href: "/admin/transactions", icon: Receipt },
     { label: "Security Audit Logs", href: "/admin/audit", icon: FileSearch },

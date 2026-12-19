@@ -33,4 +33,8 @@ export class EnterpriseOrganizationService {
   async getOrgById(orgId: string): Promise<EnterpriseOrg | null> {
     return this.orgsMap.get(orgId) || null;
   }
+
+  async listOrganizations(): Promise<EnterpriseOrg[]> {
+    return Array.from(this.orgsMap.values());
+  }
 }

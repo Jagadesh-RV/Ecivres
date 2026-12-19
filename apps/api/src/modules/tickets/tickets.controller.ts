@@ -21,20 +21,20 @@ export class SupportTicketsController {
   }
 
   @Get('admin/all')
-  @Roles('ADMIN')
+  @Roles('ADMIN', 'SUPER_ADMIN', 'OPERATIONS', 'SUPPORT')
   async getAllTickets() {
     return this.ticketsService.getAllTickets();
   }
 
   @Get(':id')
   async getTicketById(@Request() req: any, @Param('id') id: string) {
-    const isAdmin = req.user.role === 'ADMIN';
+    const isAdmin = ['ADMIN', 'SUPER_ADMIN', 'OPERATIONS', 'SUPPORT'].includes(req.user.role);
     return this.ticketsService.getTicketById(id, req.user.id, isAdmin);
   }
 
   @Patch(':id')
   async updateTicket(@Request() req: any, @Param('id') id: string, @Body() dto: UpdateTicketDto) {
-    const isAdmin = req.user.role === 'ADMIN';
+    const isAdmin = ['ADMIN', 'SUPER_ADMIN', 'OPERATIONS', 'SUPPORT'].includes(req.user.role);
     return this.ticketsService.updateTicket(id, req.user.id, isAdmin, dto);
   }
 }

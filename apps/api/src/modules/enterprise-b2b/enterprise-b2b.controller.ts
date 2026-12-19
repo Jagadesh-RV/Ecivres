@@ -41,4 +41,14 @@ export class EnterpriseB2bController {
   async createPoInvoice(@Body() body: { orgId: string; poNumber: string; amountUsd: number }) {
     return this.poBillingService.createPurchaseOrderInvoice(body.orgId, body.poNumber, body.amountUsd);
   }
+
+  @Get('overview')
+  @ApiOperation({ summary: 'List registered enterprise organizations and net-terms PO invoices' })
+  async getOverview() {
+    const [organizations, invoices] = await Promise.all([
+      this.orgService.listOrganizations(),
+      this.poBillingService.listInvoices(),
+    ]);
+    return { organizations, invoices };
+  }
 }

@@ -39,4 +39,8 @@ export class PurchaseOrderBillingService {
     this.logger.log(`Created PO Invoice ${invoice.id} for Org ${orgId}. Status: ${invoice.status}`);
     return invoice;
   }
+
+  async listInvoices(): Promise<PurchaseOrderInvoice[]> {
+    return Array.from(this.invoicesMap.values());
+  }
 }
