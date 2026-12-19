@@ -18,6 +18,44 @@ export class EmailService {
     const apiKey = this.emailConfigService.getApiKey();
 
     this.logger.log(`[Resend Email] Sending "${options.subject}" to ${options.to} via ${from}`);
+
+    const hasLiveResendKey =
+      Boolean(apiKey) &&
+      !apiKey.startsWith('re_test') &&
+      !apiKey.includes('mock') &&
+      process.env.NODE_ENV !== 'test';
+
+    if (hasLiveResendKey) {
+      try {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from,
+            to: [options.to],
+            subject: options.subject,
+            html: options.html,
+          }),
+          signal: AbortSignal.timeout(4000),
+        });
+        if (res.ok) {
+          const data: any = await res.json();
+          return {
+            id: data?.id || `resend-${Date.now()}`,
+            to: options.to,
+            subject: options.subject,
+            status: 'SENT',
+            provider: 'RESEND_LIVE',
+          };
+        }
+      } catch (err: any) {
+        this.logger.warn(`Resend live delivery error, falling back to log mode: ${err?.message || err}`);
+      }
+    }
+
     return {
       id: `resend-${Date.now()}`,
       to: options.to,
