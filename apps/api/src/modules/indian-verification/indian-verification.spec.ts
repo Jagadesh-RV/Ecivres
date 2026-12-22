@@ -1,4 +1,4 @@
-﻿import 'reflect-metadata';
+import 'reflect-metadata';
 import { Test, TestingModule } from '@nestjs/testing';
 import { IndianVerificationService } from './services/indian-verification.service';
 import { PrismaService } from '../../prisma/prisma.service';
